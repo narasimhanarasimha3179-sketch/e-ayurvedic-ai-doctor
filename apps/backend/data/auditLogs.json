@@ -1,0 +1,24 @@
+[
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "a4101b45-0ea3-4c86-be21-dbc9b0ab1450",
+    "ipAddress": "127.0.0.1",
+    "timestamp": "2026-11-24T14:33:00.512Z",
+    "_id": "98190180-766e-4f62-84e7-aacfc7cfcabc",
+    "createdAt": "2026-11-24T14:33:00.512Z",
+    "updatedAt": "2026-11-24T14:33:00.512Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "PATIENT_REGISTER",
+    "resourceType": "User",
+    "resourceId": "ed481d54-9e19-4c3f-b8b1-ea1cb83ceadd",
+    "ipAddress": "127.0.0.1",
+    "timestamp": "2026-11-24T14:33:00.767Z",
+    "_id": "521d69b3-f4b3-4a75-a395-de0abd302450",
+    "createdAt": "2026-11-24T14:33:00.767Z",
+    "updatedAt": "2026-11-24T14:33:00.767Z"
+  }
+]

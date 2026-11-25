@@ -1,0 +1,130 @@
+[
+  {
+    "botanicalName": "Withania somnifera",
+    "sanskritName": "Ashwagandha (अश्वगन्धा)",
+    "commonNames": [
+      "Indian Ginseng",
+      "Winter Cherry",
+      "Asgandh"
+    ],
+    "ayurvedicProperties": {
+      "rasa": [
+        "Tikta (Bitter)",
+        "Kashaya (Astringent)",
+        "Madhura (Sweet)"
+      ],
+      "guna": [
+        "Laghu (Light)",
+        "Snigdha (Unctuous)"
+      ],
+      "virya": "Ushna (Warm)",
+      "vipaka": "Madhura (Sweet)",
+      "prabhava": "Balya & Rasayana",
+      "doshaAction": "Pacifies Vata and Kapha, may mildly increase Pitta in excess"
+    },
+    "therapeuticUses": [
+      "Adaptogenic stress relief",
+      "Neuromuscular strengthening",
+      "Spermatogenesis and reproductive vitality",
+      "Joint pain and Vata stiffness relief"
+    ],
+    "partsUsed": [
+      "Root (Mula)"
+    ],
+    "morphologyDescription": "Small shrub reaching 35-75 cm in height with central stem, ovate leaves, greenish flowers, and orange-red berries when mature.",
+    "safetyWarnings": [
+      "Avoid in excessive Pitta conditions or hyperthyroidism without guidance",
+      "Exercise caution during pregnancy"
+    ],
+    "referenceImageUrls": [
+      "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500"
+    ],
+    "_id": "94d266c2-3a4b-4cb2-a2b1-d433e4e1ed7a",
+    "createdAt": "2026-11-24T14:30:25.298Z",
+    "updatedAt": "2026-11-24T14:30:25.298Z"
+  },
+  {
+    "botanicalName": "Ocimum sanctum",
+    "sanskritName": "Tulasi (तुलसी)",
+    "commonNames": [
+      "Holy Basil",
+      "Sacred Basil"
+    ],
+    "ayurvedicProperties": {
+      "rasa": [
+        "Katu (Pungent)",
+        "Tikta (Bitter)"
+      ],
+      "guna": [
+        "Laghu (Light)",
+        "Ruksha (Dry)",
+        "Tikshna (Sharp)"
+      ],
+      "virya": "Ushna (Warm)",
+      "vipaka": "Katu (Pungent)",
+      "doshaAction": "Pacifies Kapha and Vata, increases Pitta in high doses"
+    },
+    "therapeuticUses": [
+      "Respiratory disorders (Pratishyaya, Kasa, Shwasa)",
+      "Antimicrobial protection and fever alleviation",
+      "Digestive stimulation (Deepana, Pachana)",
+      "Cardioprotective and stress adaptive support"
+    ],
+    "partsUsed": [
+      "Leaves (Patra)",
+      "Seeds (Beeja)",
+      "Whole plant (Panchanga)"
+    ],
+    "morphologyDescription": "Erect, many-branched aromatic sub-shrub, 30-60 cm high with hairy stems and simple, opposite green or purple leaves.",
+    "safetyWarnings": [
+      "Avoid with anti-coagulant medications without monitoring"
+    ],
+    "referenceImageUrls": [
+      "https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?w=500"
+    ],
+    "_id": "2e69460f-aa20-4435-acf9-2c1ab2261ff4",
+    "createdAt": "2026-11-24T14:30:25.298Z",
+    "updatedAt": "2026-11-24T14:30:25.298Z"
+  },
+  {
+    "botanicalName": "Tinospora cordifolia",
+    "sanskritName": "Guduchi / Giloy (गुडूची)",
+    "commonNames": [
+      "Heart-leaved Moonseed",
+      "Amrita"
+    ],
+    "ayurvedicProperties": {
+      "rasa": [
+        "Tikta (Bitter)",
+        "Kashaya (Astringent)"
+      ],
+      "guna": [
+        "Laghu (Light)",
+        "Snigdha (Unctuous)"
+      ],
+      "virya": "Ushna (Warm - unique mild action)",
+      "vipaka": "Madhura (Sweet)",
+      "prabhava": "Rasayana & Vishaghna (Detoxifying)",
+      "doshaAction": "Tridosha shamaka (Balances Vata, Pitta, and Kapha simultaneously)"
+    },
+    "therapeuticUses": [
+      "Chronic and recurring fevers (Jvara)",
+      "Immune defense modulation",
+      "Liver detoxification and metabolic support",
+      "Gout and uric acid regulation (Vatarakta)"
+    ],
+    "partsUsed": [
+      "Stem (Kanda)"
+    ],
+    "morphologyDescription": "Large, deciduous extensively spreading climbing shrub with heart-shaped leaves and succulent bark.",
+    "safetyWarnings": [
+      "Monitor blood sugar when taken with anti-diabetic medications"
+    ],
+    "referenceImageUrls": [
+      "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500"
+    ],
+    "_id": "06d427b2-fc6a-4db9-818d-8143333aadcf",
+    "createdAt": "2026-11-24T14:30:25.298Z",
+    "updatedAt": "2026-11-24T14:30:25.298Z"
+  }
+]

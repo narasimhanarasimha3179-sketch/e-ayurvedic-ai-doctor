@@ -1,0 +1,31 @@
+{
+  "name": "e-ayurvedic-ai-doctor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-Powered Ayurvedic Healthcare, Patient Assistance and Online Doctor Consultation Platform",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=@e-ayurveda/backend",
+    "dev:web": "npm run dev --workspace=@e-ayurveda/web",
+    "dev:mobile": "npm run dev --workspace=@e-ayurveda/mobile",
+    "build:packages": "npm run build --workspace=@e-ayurveda/types && npm run build --workspace=@e-ayurveda/validation && npm run build --workspace=@e-ayurveda/shared",
+    "build:backend": "npm run build --workspace=@e-ayurveda/backend",
+    "build:web": "npm run build --workspace=@e-ayurveda/web",
+    "build": "npm run build:packages && npm run build:backend && npm run build:web",
+    "test:backend": "npm test --workspace=@e-ayurveda/backend",
+    "test": "npm run test:backend"
+  },
+  "keywords": [
+    "ayurveda",
+    "ai",
+    "telemedicine",
+    "rag",
+    "healthcare",
+    "monorepo"
+  ],
+  "author": "CSE Major Project Team",
+  "license": "ISC"
+}

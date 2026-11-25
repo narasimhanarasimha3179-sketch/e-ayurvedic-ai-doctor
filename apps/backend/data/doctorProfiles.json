@@ -1,0 +1,77 @@
+[
+  {
+    "userId": "de992305-b50d-4ca0-a2ff-78d71f1fe9f8",
+    "medicalRegistrationNumber": "AYUSH-KAR-2015-8849",
+    "stateMedicalCouncil": "Karnataka Ayurvedic and Unani Practitioners Board",
+    "yearOfRegistration": 2015,
+    "qualifications": [
+      {
+        "degree": "BAMS",
+        "institution": "Government Ayurvedic Medical College, Bengaluru",
+        "year": 2014
+      },
+      {
+        "degree": "MD (Kayachikitsa)",
+        "institution": "National Institute of Ayurveda, Jaipur",
+        "year": 2018
+      }
+    ],
+    "specializations": [
+      "Kayachikitsa (Internal Medicine)",
+      "Digestive Health",
+      "Metabolic Disorders"
+    ],
+    "experienceYears": 10,
+    "bio": "Senior Ayurvedic Physician specializing in chronic metabolic imbalances, gut health, Agni restoration, and holistic lifestyle management.",
+    "consultationFee": 400,
+    "languagesSpoken": [
+      "English",
+      "Kannada",
+      "Hindi"
+    ],
+    "verificationStatus": "approved",
+    "averageRating": 4.9,
+    "totalRatings": 128,
+    "profileImageUrl": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400",
+    "_id": "c1b22d92-82d2-4b0a-9f66-f0a530a4bef9",
+    "createdAt": "2026-11-24T14:30:24.806Z",
+    "updatedAt": "2026-11-24T14:30:24.806Z"
+  },
+  {
+    "userId": "85d94510-02d4-4818-bb77-a67722e7cab5",
+    "medicalRegistrationNumber": "AYUSH-KAR-2018-4421",
+    "stateMedicalCouncil": "Karnataka Ayurvedic and Unani Practitioners Board",
+    "yearOfRegistration": 2018,
+    "qualifications": [
+      {
+        "degree": "BAMS",
+        "institution": "SDM College of Ayurveda, Udupi",
+        "year": 2017
+      },
+      {
+        "degree": "MS (Panchakarma)",
+        "institution": "Gujarat Ayurved University, Jamnagar",
+        "year": 2021
+      }
+    ],
+    "specializations": [
+      "Panchakarma (Detoxification)",
+      "Joint & Musculoskeletal Care",
+      "Stress Management"
+    ],
+    "experienceYears": 7,
+    "bio": "Ayurvedic Consultant focused on classical detoxification protocols, rejuvenation therapy (Rasayana), and stress-induced dosha disorders.",
+    "consultationFee": 500,
+    "languagesSpoken": [
+      "English",
+      "Kannada"
+    ],
+    "verificationStatus": "approved",
+    "averageRating": 4.8,
+    "totalRatings": 94,
+    "profileImageUrl": "https://images.unsplash.com/photo-1594824813589-3d14902b4d96?w=400",
+    "_id": "75cecf5d-684f-45c8-8075-d5fadbbcb009",
+    "createdAt": "2026-11-24T14:30:25.050Z",
+    "updatedAt": "2026-11-24T14:30:25.050Z"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "userId": "0dae691d-2402-4156-a8da-9e0bcda32b2a",
+    "dateOfBirth": "1995-06-15",
+    "gender": "male",
+    "bloodGroup": "B+",
+    "address": {
+      "street": "42 MG Road, Indiranagar",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "postalCode": "560038",
+      "country": "India"
+    },
+    "emergencyContact": {
+      "name": "Sunita Verma",
+      "relationship": "Spouse",
+      "phoneNumber": "+91 91234 98765"
+    },
+    "prakritiResult": {
+      "primaryDosha": "Pitta-Vata",
+      "secondaryDosha": "Vata",
+      "vataScore": 6,
+      "pittaScore": 8,
+      "kaphaScore": 2,
+      "assessedAt": "2026-11-24T14:30:25.295Z"
+    },
+    "_id": "f5bdba2c-8c90-4ea8-a283-bee7ecc61371",
+    "createdAt": "2026-11-24T14:30:25.295Z",
+    "updatedAt": "2026-11-24T14:30:25.295Z"
+  },
+  {
+    "userId": "ed481d54-9e19-4c3f-b8b1-ea1cb83ceadd",
+    "emergencyContact": {
+      "name": "",
+      "relationship": "",
+      "phoneNumber": ""
+    },
+    "_id": "950b138c-37e4-4f62-bf73-2fbb71599d69",
+    "createdAt": "2026-11-24T14:33:00.766Z",
+    "updatedAt": "2026-11-24T14:33:00.766Z"
+  }
+]

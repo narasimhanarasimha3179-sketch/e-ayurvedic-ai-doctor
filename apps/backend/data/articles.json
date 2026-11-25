@@ -1,0 +1,40 @@
+[
+  {
+    "title": "Mastering Dinacharya: The Ayurvedic Blueprint for Daily Vitality",
+    "slug": "mastering-dinacharya-daily-vitality",
+    "content": "Dinacharya is the cornerstone of preventative health in Ayurvedic philosophy. Rooted in aligning personal biological clocks with natural solar rhythms, a mindful daily routine promotes stable energy, strong digestion (Agni), and mental clarity.\n\nKey practices include rising before sunrise, practicing tongue scraping (Jihwa Nirlekhana) to eliminate overnight toxins (Ama), oil pulling with cold-pressed sesame oil, and self-massage (Abhyanga) to nourish the nervous system and calm Vata dosha.",
+    "excerpt": "Discover the ancient daily routines described in classical texts that revitalize digestion, sleep, and emotional grounding.",
+    "category": "dinacharya",
+    "tags": [
+      "Dinacharya",
+      "Daily Regimen",
+      "Vata Balance",
+      "Preventative Care"
+    ],
+    "coverImageUrl": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600",
+    "isPublished": true,
+    "language": "en",
+    "_id": "e1617031-de89-4afc-bf36-230bef0bcd2d",
+    "createdAt": "2026-11-24T14:30:25.300Z",
+    "updatedAt": "2026-11-24T14:30:25.300Z"
+  },
+  {
+    "title": "Ritucharya: Adapting Your Diet and Routine to Seasonal Shifts",
+    "slug": "ritucharya-seasonal-wellness-guide",
+    "content": "Every seasonal transition brings distinct climatic influences that cause doshas to accumulate (Chaya), aggravate (Prakopa), or calm (Prashama).\n\nDuring seasonal transitions (Ritusandhi), deliberate modifications in diet and exercise ensure that the immune system remains resilient against opportunistic illnesses. Learn how to modulate your diet across the six Indian seasons (Shishira, Vasanta, Grishma, Varsha, Sharad, and Hemanta).",
+    "excerpt": "A practical guide to syncing your nutrition and lifestyle with seasonal changes to prevent doshic imbalance.",
+    "category": "ritucharya",
+    "tags": [
+      "Ritucharya",
+      "Seasons",
+      "Seasonal Diet",
+      "Immunity"
+    ],
+    "coverImageUrl": "https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=600",
+    "isPublished": true,
+    "language": "en",
+    "_id": "3618493c-e8ac-4c29-b306-39d612467a06",
+    "createdAt": "2026-11-24T14:30:25.300Z",
+    "updatedAt": "2026-11-24T14:30:25.300Z"
+  }
+]

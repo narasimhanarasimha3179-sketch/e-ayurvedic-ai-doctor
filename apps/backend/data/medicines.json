@@ -1,0 +1,143 @@
+[
+  {
+    "name": "Triphala Churna",
+    "sanskritName": "त्रिफला चूर्ण",
+    "commonName": "Triphala Powder",
+    "formulationType": "Churna",
+    "keyIngredients": [
+      "Amalaki (Emblica officinalis)",
+      "Bibhitaki (Terminalia bellirica)",
+      "Haritaki (Terminalia chebula)"
+    ],
+    "classicalIndications": [
+      "Constipation (Vibandha)",
+      "Eye disorders (Netra Roga)",
+      "Digestive sluggishness (Manda Agni)",
+      "Skin ailments (Kushtha)"
+    ],
+    "traditionalUses": "Classical tridosha balancing Rasayana for bowel regulation, ocular strength, gentle detoxification, and digestive harmony.",
+    "safetyPrecautions": [
+      "Avoid in acute diarrhea",
+      "Consult practitioner during pregnancy",
+      "Do not exceed recommended dosage"
+    ],
+    "contraindications": [
+      "Severe dehydration",
+      "Acute dysentery"
+    ],
+    "knownInteractions": [
+      "May increase absorption of other oral medications"
+    ],
+    "classicalReferenceSource": "Charaka Samhita, Chikitsa Sthana 1:3",
+    "standardDosageNotes": "3 to 6 grams with lukewarm water at bedtime or with honey/ghee according to physician guidance.",
+    "_id": "1a868333-7d7e-425c-8a95-946a66b7ace5",
+    "createdAt": "2026-11-24T14:30:25.296Z",
+    "updatedAt": "2026-11-24T14:30:25.296Z"
+  },
+  {
+    "name": "Ashwagandharishta",
+    "sanskritName": "अश्वगन्धारिष्ट",
+    "commonName": "Ashwagandha Fermented Tonic",
+    "formulationType": "Asava/Arishta",
+    "keyIngredients": [
+      "Ashwagandha (Withania somnifera)",
+      "Mushali (Curculigo orchioides)",
+      "Manjistha (Rubia cordifolia)",
+      "Dhataki (Woodfordia fruticosa)"
+    ],
+    "classicalIndications": [
+      "Nerve debility (Vata Vyadhi)",
+      "Emaciation (Karshya)",
+      "Loss of memory (Smriti Bhramsha)",
+      "Insomnia (Anidra)"
+    ],
+    "traditionalUses": "Naturally fermented restorative tonic promoting neuromuscular stamina, stress alleviation, cognitive calmness, and vitality.",
+    "safetyPrecautions": [
+      "Contains self-generated alcohol (up to 11%)",
+      "Take with equal quantity of water after meals"
+    ],
+    "contraindications": [
+      "Active gastritis or peptic ulcers",
+      "Severe hyperacidity"
+    ],
+    "knownInteractions": [
+      "May augment sedatives or thyroid hormone supplements"
+    ],
+    "classicalReferenceSource": "Bhaishajya Ratnavali, Murcha Rogadhikara",
+    "standardDosageNotes": "15 to 25 ml with equal parts warm water twice daily after food.",
+    "_id": "45fc03ba-62fd-4884-a0ca-b6252c09c7b1",
+    "createdAt": "2026-11-24T14:30:25.297Z",
+    "updatedAt": "2026-11-24T14:30:25.297Z"
+  },
+  {
+    "name": "Brahmi Vati",
+    "sanskritName": "ब्राह्मी वटी",
+    "commonName": "Brahmi Tablets",
+    "formulationType": "Vati",
+    "keyIngredients": [
+      "Brahmi (Bacopa monnieri)",
+      "Shankhapushpi (Convolvulus pluricaulis)",
+      "Vacha (Acorus calamus)",
+      "Swarna Makshika Bhasma"
+    ],
+    "classicalIndications": [
+      "Mental fatigue (Manasa Shrama)",
+      "Memory impairment",
+      "Anxiety (Chitta Udvega)",
+      "Insomnia"
+    ],
+    "traditionalUses": "Premier Medhya Rasayana (cognitive revitalizer) that calms an aggravated Vata and Pitta in the nervous system.",
+    "safetyPrecautions": [
+      "Use under professional Ayurvedic medical supervision",
+      "Monitor blood pressure if on anti-hypertensives"
+    ],
+    "contraindications": [
+      "Bradycardia",
+      "Hypotension without supervision"
+    ],
+    "knownInteractions": [
+      "May potentiate sedative and anxiolytic drugs"
+    ],
+    "classicalReferenceSource": "Siddha Yoga Sangraha",
+    "standardDosageNotes": "1 to 2 tablets twice daily with milk, honey, or warm water.",
+    "_id": "516b9f13-0440-43aa-aa2d-e5861a921853",
+    "createdAt": "2026-11-24T14:30:25.297Z",
+    "updatedAt": "2026-11-24T14:30:25.297Z"
+  },
+  {
+    "name": "Chyawanprash Avaleha",
+    "sanskritName": "च्यवनप्राश अवलेह",
+    "commonName": "Chyawanprash Herbal Jam",
+    "formulationType": "Avaleha",
+    "keyIngredients": [
+      "Amalaki (Fresh Amla pulp)",
+      "Ghee",
+      "Honey",
+      "Dashamula",
+      "Pippali",
+      "Karkatashringi",
+      "Vanshalochan"
+    ],
+    "classicalIndications": [
+      "Respiratory weakness (Kasa, Shwasa)",
+      "General debility (Kshaya)",
+      "Immunity depletion (Ojas deficiency)"
+    ],
+    "traditionalUses": "Time-honored rejuvenating jam formulated by Sage Chyavana for pulmonary vigor, cellular rejuvenation, and immune defense.",
+    "safetyPrecautions": [
+      "High jaggery/sugar content; diabetics require sugar-free variants"
+    ],
+    "contraindications": [
+      "Severe indigestion",
+      "Uncontrolled diabetes mellitus (sugar variant)"
+    ],
+    "knownInteractions": [
+      "None reported with standard dietary use"
+    ],
+    "classicalReferenceSource": "Charaka Samhita, Chikitsa Sthana 1:1",
+    "standardDosageNotes": "10 to 15 grams (1 teaspoon) twice daily, preferably followed by warm milk.",
+    "_id": "749bea46-5025-4b73-95cd-e48fcfaf8d1b",
+    "createdAt": "2026-11-24T14:30:25.298Z",
+    "updatedAt": "2026-11-24T14:30:25.298Z"
+  }
+]

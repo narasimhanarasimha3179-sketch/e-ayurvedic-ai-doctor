@@ -1,0 +1,6 @@
+{
+  "name": "@e-ayurveda/shared",
+  "version": "1.0.0",
+  "main": "index.js",
+  "types": "src/index.ts"
+}

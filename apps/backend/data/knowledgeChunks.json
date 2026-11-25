@@ -1,0 +1,88 @@
+[
+  {
+    "documentId": "e5fff001-8907-4f61-b27a-620db9fae2cc",
+    "chunkText": "Tridosha Theory: Vata, Pitta, and Kapha are the three primary functional bio-energies maintaining physical and psychological equilibrium. Vata governs movement, nervous transmission, respiration, and elimination. Pitta governs metabolism, digestion (Agni), thermoregulation, and vision. Kapha governs structural stability, cohesion, lubrication, and immunity (Ojas). When in balance, health (Arogya) prevails; when imbalanced (Vaishamya), pathological disease processes develop.",
+    "chunkIndex": 0,
+    "keywords": [
+      "Tridosha",
+      "Vata",
+      "Pitta",
+      "Kapha",
+      "Agni",
+      "Ojas",
+      "Arogya"
+    ],
+    "metadata": {
+      "section": "Sutrasthana",
+      "chapter": "Chapter 1: Deerghanjivitiya Adhyaya",
+      "sourceTitle": "Charaka Samhita"
+    },
+    "_id": "2bd30348-586e-459e-b58f-a7c424db5543",
+    "createdAt": "2026-11-24T14:30:25.299Z",
+    "updatedAt": "2026-11-24T14:30:25.299Z"
+  },
+  {
+    "documentId": "e5fff001-8907-4f61-b27a-620db9fae2cc",
+    "chunkText": "Dinacharya (Daily Regimen): To preserve health and longevity, one should wake during the Brahma Muhurta (approximately 96 minutes before sunrise). Cleanse sense organs, practice Gandusha (oil pulling with warm sesame oil), apply Nasya (herbal nasal drops), and perform daily Abhyanga (warm oil bodily massage). Follow with moderate Vyayama (exercise to half of one’s capacity) and a bath to invigorate digestive fire.",
+    "chunkIndex": 1,
+    "keywords": [
+      "Dinacharya",
+      "Brahma Muhurta",
+      "Abhyanga",
+      "Gandusha",
+      "Nasya",
+      "Vyayama"
+    ],
+    "metadata": {
+      "section": "Sutrasthana",
+      "chapter": "Chapter 5: Matrashitiya Adhyaya",
+      "sourceTitle": "Charaka Samhita"
+    },
+    "_id": "572afc48-004a-4c4a-9f99-e9fdfcfff744",
+    "createdAt": "2026-11-24T14:30:25.299Z",
+    "updatedAt": "2026-11-24T14:30:25.299Z"
+  },
+  {
+    "documentId": "e5fff001-8907-4f61-b27a-620db9fae2cc",
+    "chunkText": "Ritucharya (Seasonal Regimen): Human physiology is profoundly influenced by the movement of the sun and season (Adana Kala and Visarga Kala). In Grishma (Summer), Pitta accumulates while Kapha pacifies; cooling, light foods and sweet beverages are recommended. In Varsha (Monsoon), digestive Agni weakens and Vata vitiates; warm, unctuous, freshly prepared foods with honey and ginger are prescribed.",
+    "chunkIndex": 2,
+    "keywords": [
+      "Ritucharya",
+      "Grishma",
+      "Varsha",
+      "Agni",
+      "Pitta",
+      "Vata"
+    ],
+    "metadata": {
+      "section": "Sutrasthana",
+      "chapter": "Chapter 6: Tasyashitiya Adhyaya",
+      "sourceTitle": "Charaka Samhita"
+    },
+    "_id": "81f25f08-df0a-43bc-8b1a-db31e043975b",
+    "createdAt": "2026-11-24T14:30:25.299Z",
+    "updatedAt": "2026-11-24T14:30:25.299Z"
+  },
+  {
+    "documentId": "e5fff001-8907-4f61-b27a-620db9fae2cc",
+    "chunkText": "Symptom Evaluation and Clinical Nidana: Disease assessment requires examining Hetu (etiology), Linga (signs and symptoms), and Aushadha (therapeutic remedies). Red flag emergency signs including severe chest pain (Hridshoola), breathlessness (Tivra Shwasa), impaired consciousness (Sanjnahani), or sudden motor weakness demand urgent emergency interventions rather than unmonitored home therapies.",
+    "chunkIndex": 3,
+    "keywords": [
+      "Nidana",
+      "Hetu",
+      "Linga",
+      "Hridshoola",
+      "Shwasa",
+      "Emergency",
+      "Red Flag"
+    ],
+    "metadata": {
+      "section": "Nidanasthana",
+      "chapter": "Chapter 1",
+      "sourceTitle": "Charaka Samhita"
+    },
+    "_id": "8bdf1563-ccc6-4ca2-aaa8-baa402b426af",
+    "createdAt": "2026-11-24T14:30:25.300Z",
+    "updatedAt": "2026-11-24T14:30:25.300Z"
+  }
+]

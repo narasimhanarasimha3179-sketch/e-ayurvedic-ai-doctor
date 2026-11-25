@@ -1,0 +1,14 @@
+{
+  "name": "@e-ayurveda/web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cross-Platform Responsive Web Application for E-Ayurvedic AI Doctor System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

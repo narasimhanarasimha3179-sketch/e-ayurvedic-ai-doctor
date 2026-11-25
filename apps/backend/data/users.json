@@ -1,0 +1,72 @@
+[
+  {
+    "email": "admin@e-ayurveda.health",
+    "passwordHash": "$2a$12$7cnxSOKnpYE/.XPZ8Cs4Ieta17Etdspkye8x/Iel8FGGqxG.DOqzC",
+    "role": "admin",
+    "firstName": "System",
+    "lastName": "Administrator",
+    "isEmailVerified": true,
+    "isActive": true,
+    "preferredLanguage": "en",
+    "_id": "a4101b45-0ea3-4c86-be21-dbc9b0ab1450",
+    "createdAt": "2026-11-24T14:30:24.562Z",
+    "updatedAt": "2026-11-24T14:30:24.562Z"
+  },
+  {
+    "email": "dr.aarav@e-ayurveda.health",
+    "passwordHash": "$2a$12$zi8ljfe9TpVSrkjm9froMOriIjpgmJDqEzV7zc5o6w4B10JCdQome",
+    "role": "doctor",
+    "firstName": "Dr. Aarav",
+    "lastName": "Sharma",
+    "phoneNumber": "+91 98765 43210",
+    "isEmailVerified": true,
+    "isActive": true,
+    "preferredLanguage": "en",
+    "_id": "de992305-b50d-4ca0-a2ff-78d71f1fe9f8",
+    "createdAt": "2026-11-24T14:30:24.805Z",
+    "updatedAt": "2026-11-24T14:30:24.805Z"
+  },
+  {
+    "email": "dr.ananya@e-ayurveda.health",
+    "passwordHash": "$2a$12$FCKrXOSmSojKBdHb3hxu1Ox2fCOfIzEIMg6m17BAfOXWnJiwmhggS",
+    "role": "doctor",
+    "firstName": "Dr. Ananya",
+    "lastName": "Bhat",
+    "phoneNumber": "+91 98450 11223",
+    "isEmailVerified": true,
+    "isActive": true,
+    "preferredLanguage": "en",
+    "_id": "85d94510-02d4-4818-bb77-a67722e7cab5",
+    "createdAt": "2026-11-24T14:30:25.049Z",
+    "updatedAt": "2026-11-24T14:30:25.049Z"
+  },
+  {
+    "email": "patient@e-ayurveda.health",
+    "passwordHash": "$2a$12$5MotKMcSqQhhwBig6KvRfO3dbr8VVCA3CRn5hNizhIUa2aXvuDx2G",
+    "role": "patient",
+    "firstName": "Rahul",
+    "lastName": "Verma",
+    "phoneNumber": "+91 91234 56789",
+    "isEmailVerified": true,
+    "isActive": true,
+    "preferredLanguage": "en",
+    "_id": "0dae691d-2402-4156-a8da-9e0bcda32b2a",
+    "createdAt": "2026-11-24T14:30:25.294Z",
+    "updatedAt": "2026-11-24T14:30:25.294Z"
+  },
+  {
+    "email": "test.patient.1795530780516@example.com",
+    "passwordHash": "$2a$12$lPryE8IkkF7Dcmrx0DXRRuLJIfAyaDUK.NxhzbWiTSZCsgFjDjl4e",
+    "role": "patient",
+    "firstName": "Siddharth",
+    "lastName": "Rao",
+    "phoneNumber": "+91 99887 76655",
+    "isEmailVerified": true,
+    "verificationToken": "99b20b72475f780d3dccada074d99c3e21a4c7a82c09d199f8d17ea7010e7198",
+    "isActive": true,
+    "preferredLanguage": "en",
+    "_id": "ed481d54-9e19-4c3f-b8b1-ea1cb83ceadd",
+    "createdAt": "2026-11-24T14:33:00.765Z",
+    "updatedAt": "2026-11-24T14:33:00.765Z"
+  }
+]

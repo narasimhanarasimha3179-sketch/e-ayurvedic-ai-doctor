@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "E-Ayurvedic AI Doctor",
+    "slug": "e-ayurvedic-ai-doctor",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1b5e20"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "health.ayurveda.doctor",
+      "infoPlist": {
+        "NSCameraUsageDescription": "E-Ayurvedic Doctor requires camera access for botanical plant identification and telemedicine video consultations.",
+        "NSMicrophoneUsageDescription": "E-Ayurvedic Doctor requires microphone access for telemedicine consultations."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1b5e20"
+      },
+      "package": "health.ayurveda.doctor",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    }
+  }
+}

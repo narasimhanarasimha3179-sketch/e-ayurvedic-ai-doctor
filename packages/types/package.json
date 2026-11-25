@@ -1,0 +1,6 @@
+{
+  "name": "@e-ayurveda/types",
+  "version": "1.0.0",
+  "main": "index.js",
+  "types": "src/index.ts"
+}
