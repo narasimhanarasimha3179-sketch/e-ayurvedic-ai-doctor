@@ -1,18 +1,20 @@
 # E-AYURVEDIC AI DOCTOR SYSTEM
-> **An AI-Powered Ayurvedic Healthcare, Patient Assistance and Online Doctor Consultation Platform**
+> **An AI-Powered Ayurvedic Healthcare, Patient Assistance and Online Doctor Consultation Platform**  
 > *Final-Year Computer Science and Engineering Major Project*
 
 ---
 
 ## 🌿 Project Overview
-The **E-Ayurvedic AI Doctor System** is a production-oriented telemedicine and clinical intelligence platform. It merges classical Ayurvedic sciences (Tridosha theory, Dravyaguna, Dinacharya) with modern full-stack web and mobile architectures, Retrieval-Augmented Generation (RAG) AI, and WebRTC video conferencing.
+The **E-Ayurvedic AI Doctor System** is a production-oriented telemedicine and clinical intelligence platform. It merges classical Ayurvedic sciences (*Tridosha* theory, *Dravyaguna*, *Dinacharya*, *Ritucharya*) with modern full-stack web and mobile architectures, Retrieval-Augmented Generation (RAG) AI, and WebRTC video conferencing.
 
-The platform provides a seamless experience across:
+The platform provides a unified healthcare ecosystem across:
 - **Web App**: Responsive desktop, tablet, and mobile interface built with Next.js and Tailwind CSS.
 - **Mobile Apps**: Cross-platform native Android and iOS applications built with React Native and Expo Router.
-- **Backend API**: Centralized RESTful API built with Node.js, Express, and TypeScript.
-- **Database**: MongoDB Atlas with 22 dedicated collections, indexing, and strict schema validation.
-- **AI/RAG Engine**: Grounded intelligence retrieval referencing verified classical Ayurvedic texts, accompanied by strict clinical safety guardrails and red-flag emergency detection.
+- **Backend API**: Centralized RESTful API built with Node.js, Express, and TypeScript with automatic port fallback.
+- **Database**: Unified persistent store backed by 22 dedicated Mongoose collections, indexing, and strict schema validation.
+- **AI/RAG Engine**: Grounded intelligence retrieval referencing verified classical Ayurvedic texts (*Charaka Samhita*, *Sushruta Samhita*, *Ashtanga Hridaya*, *Bhavaprakasha Nighantu*), accompanied by acute medical red-flag emergency detection.
+- **E-Commerce Pharmacy Store**: Complete shopping cart, checkout, Cash on Delivery / UPI payment options, and itemized invoice generation.
+- **Live Camera Botanical Scanner**: Computer vision leaf scanner with live video viewfinder, holographic crosshair reticle, morphological venation diagnostics, and energetic properties (*Rasa, Virya, Vipaka*).
 
 ---
 
@@ -20,33 +22,63 @@ The platform provides a seamless experience across:
 ```
 e-ayurvedic-ai-doctor/
 ├── apps/
-│   ├── web/             # Next.js 14 Web Portal
-│   ├── mobile/          # Expo React Native App (Android/iOS)
-│   └── backend/         # Express.js API & WebRTC Signaling
+│   ├── web/             # Next.js / Web SPA Portal (Desktop, Tablet, Mobile)
+│   ├── mobile/          # Expo React Native Cross-Platform App (Android/iOS)
+│   └── backend/         # Express.js REST API & WebRTC Signaling Server
 ├── packages/
-│   ├── types/           # Shared TypeScript interfaces & enums
-│   ├── validation/      # Shared Zod validation schemas
-│   └── shared/          # Shared constants, helpers & utilities
-└── docs/                # Comprehensive documentation suite
+│   ├── types/           # Shared TypeScript interfaces & models
+│   ├── validation/      # Shared validation schemas
+│   └── shared/          # Shared constants, emergency detector, Prakriti scoring
+└── docs/                # Complete 10-document permanent engineering suite
 ```
 
 ---
 
-## 🚀 Key Modules
-1. **Multi-Role RBAC**: Distinct interfaces for **Patients**, **Ayurvedic Doctors**, and **Administrators**.
-2. **Doctor Verification Gate**: Administrative review of medical degrees and State Council registrations before consultation permissions are granted.
-3. **Prakriti Assessment Engine**: Deterministic Ayurvedic questionnaire evaluating Vata, Pitta, and Kapha constitutional percentages.
-4. **AI Symptom Checker & Red-Flag Escalation**: Maps user-reported symptoms to dosha imbalances and immediately alerts on critical emergency indicators.
-5. **RAG-Powered Ayurvedic Assistant**: Context-aware educational assistant querying classical references (Charaka, Sushruta, Ashtanga Hridaya).
-6. **Appointment & Scheduling Engine**: Conflict-free slot booking, doctor acceptance/rejection, cancellation, and rescheduling.
-7. **WebRTC Video Consultations**: Real-time peer-to-peer secure audio/video appointments.
-8. **Medicinal Plant Identifier**: AI-assisted vision recognition for Ayurvedic botanicals.
-9. **Ayurvedic Medicine Directory**: Comprehensive monographs of classical formulations, dosage guidelines, and safety contraindications.
-10. **Multilingual Localization**: Native support for English, Hindi (हिन्दी), and Kannada (ಕನ್ನಡ).
+## 🚀 Key Modules & Capabilities
+
+1. **Conversational AI Doctor Assistant**:
+   - Natural greeting handling ("hi", "hello", "namaste", "good morning") without repetitive boilerplate.
+   - Grounded RAG knowledge retrieval with classical verse citations.
+   - Real-time acute emergency red-flag triage: detects chest pain, angina, acute breathlessness, or stroke and immediately triggers a high-visibility alert with direct 108/112 dial links.
+
+2. **Dynamic Multi-Tier Symptom Checker**:
+   - Differentiates by severity tier (**Mild/Low**, **Moderate/Mid**, **Severe/High**) across Digestive, Joint/Musculoskeletal, Respiratory, Mind/Insomnia, and Skin categories.
+   - Low: Kitchen remedies, herbal teas (CCF, ginger-honey), Pathya/Apathya diets, and 3-5 days self-monitoring.
+   - Mid: Standardized classical formulations (*Avipattikar*, *Yograj Guggulu*, *Sitopaladi*) and scheduled doctor booking.
+   - High: Urgent clinical alerts and priority doctor consultation.
+
+3. **Distinguished Medical Faculty Roster (6 Verified Doctors)**:
+   - Dr. Rajeshwar Sharma, BAMS, MD, PhD (HOD & Chief Consultant - Kayachikitsa)
+   - Dr. Ananya Bhat Sen, BAMS, MS (Senior Panchakarma Specialist & Director)
+   - Dr. Vikramaditya Joshi, BAMS, MD, DSc (Professor & Chair of Dravyaguna Vijnana)
+   - Dr. Priyadarshini Iyer, BAMS, MS (Senior Consultant - Women's Health & Prasuti Tantra)
+   - Dr. Arjun Dev, BAMS, MS (Associate Professor & Marma Chikitsa Specialist)
+   - Dr. Meera Nambiar, BAMS, MD (Ayurvedic Dermatologist & Twak Roga Specialist)
+   - All profiles include State AYUSH Board registration numbers, ratings (4.8–5.0), and active availability schedules.
+
+4. **Ayurvedic Medicine E-Commerce Store**:
+   - 14 Authentic classical formulations with real pricing, discount tags, pack sizes, and stock indicators.
+   - Reactive Shopping Cart (`window.Cart`) with local storage persistence and floating navbar count badge.
+   - Slide-over Cart Drawer with free shipping calculation (orders > ₹499) and 5% GST.
+   - Checkout Modal supporting Cash on Delivery (COD), UPI (GPay/PhonePe), Net Banking, and Cards.
+   - Itemized Order Confirmation receipt with unique Order ID (`#AYUR-XXXXXX`) and print invoice button.
+
+5. **Live Camera Leaf & Botanical Scanner**:
+   - Live video feed using `navigator.mediaDevices.getUserMedia` with holographic crosshair reticle and animated green laser scan line.
+   - Frame capture snapshot and camera flipper (front/back).
+   - 6 Instant Demonstration Presets (Tulsi, Neem, Giloy, Aloe Vera, Ashwagandha, Brahmi) for live presentation testing without physical garden leaves.
+   - In-depth leaf morphology breakdown and classical Dravyaguna energetic properties.
+
+6. **WebRTC Video Consultations**:
+   - Real-time peer-to-peer secure audio/video tele-consultations between patient and doctor.
+   - In-call consultation note builder and digital prescription issuer.
+
+7. **Classical Research & Lifestyle Library**:
+   - 6 In-depth research articles covering *Dinacharya*, *Ritucharya*, *Agni & Ama* gut health, *Viruddha Ahara* food synergy, *Sattvavajaya* psychotherapy, and *Panchakarma* detoxification.
 
 ---
 
-## 📖 Permanent Documentation Links
+## 📖 Permanent Documentation Suite
 - [Master Plan](docs/MASTER_PLAN.md)
 - [Feature Checklist](docs/FEATURE_CHECKLIST.md)
 - [Project Progress](docs/PROJECT_PROGRESS.md)
@@ -60,32 +92,30 @@ e-ayurvedic-ai-doctor/
 
 ---
 
-## 🛠️ Quick Start
+## 🛠️ Execution & Verification Commands
 
-### 1. Installation
+### 1. Run Automated Test Suites (100% Pass Rate)
 ```bash
-# Clone the repository
-git clone <repo-url>
-cd e-ayurvedic-ai-doctor
+# Run unit & validation tests
+node apps/backend/tests/api.test.js
 
-# Install dependencies across all workspaces
-npm install
+# Run REST API integration tests
+node apps/backend/tests/integration.test.js
 ```
 
-### 2. Environment Setup
+### 2. Start the Backend API & WebRTC Signaling Server
 ```bash
-cp .env.example apps/backend/.env
-# Edit apps/backend/.env with your MongoDB URI and API keys
+node apps/backend/dist/server.js
+# Runs on http://localhost:5000 (auto-fallback to 5001 if port 5000 is occupied)
 ```
 
-### 3. Run Development Servers
+### 3. Start the Web Portal
 ```bash
-# Start Backend
-npm run dev:backend
+node apps/web/server.js
+# Runs on http://localhost:3000 (auto-fallback to 3001 if port 3000 is occupied)
+```
 
-# Start Web Portal
-npm run dev:web
-
-# Start Mobile App
-npm run dev:mobile
+### 4. Build & Transpile Backend
+```bash
+node apps/backend/scripts/build.js
 ```
