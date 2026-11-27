@@ -9,6 +9,9 @@ const server = http.createServer(app);
 
 // WebRTC Signaling Server
 const wss = new WebSocketServer({ server });
+wss.on('error', () => {
+  // Handled by HTTP server listen error handler for fallback
+});
 const rooms = new Map<string, Set<WebSocket>>();
 
 wss.on('connection', (ws: WebSocket) => {
@@ -74,16 +77,30 @@ async function startServer(): Promise<void> {
     // 2. Initial Data Seeding (Admin, Doctors, Medicines, Plants, Articles, RAG chunks)
     await seedInitialData();
 
-    // 3. Start listening
-    server.listen(env.PORT, () => {
-      console.log('====================================================');
-      console.log(`🌿 E-AYURVEDIC AI DOCTOR SYSTEM SERVER STARTED`);
-      console.log(`📡 HTTP Server: http://localhost:${env.PORT}`);
-      console.log(`🌐 API Endpoint: http://localhost:${env.PORT}${env.API_PREFIX}`);
-      console.log(`📹 WebRTC Signaling: ws://localhost:${env.PORT}`);
-      console.log(`🌱 Environment: ${env.NODE_ENV}`);
-      console.log('====================================================');
-    });
+    // 3. Start listening with automatic port fallback if port is locked
+    const tryListen = (port: number) => {
+      server.listen(port, () => {
+        console.log('====================================================');
+        console.log(`🌿 E-AYURVEDIC AI DOCTOR SYSTEM SERVER STARTED`);
+        console.log(`📡 HTTP Server: http://localhost:${port}`);
+        console.log(`🌐 API Endpoint: http://localhost:${port}${env.API_PREFIX}`);
+        console.log(`📹 WebRTC Signaling: ws://localhost:${port}`);
+        console.log(`🌱 Environment: ${env.NODE_ENV}`);
+        console.log('====================================================');
+      });
+
+      server.once('error', (err: any) => {
+        if ((err.code === 'EADDRINUSE' || err.code === 'EACCES') && port < env.PORT + 10) {
+          console.warn(`[Backend Server] Port ${port} busy or restricted (${err.code}). Trying fallback port ${port + 1}...`);
+          tryListen(port + 1);
+        } else {
+          console.error('[Server] Fatal bootstrap error:', err);
+          process.exit(1);
+        }
+      });
+    };
+
+    tryListen(env.PORT);
   } catch (error) {
     console.error('[Server] Fatal bootstrap error:', error);
     process.exit(1);
