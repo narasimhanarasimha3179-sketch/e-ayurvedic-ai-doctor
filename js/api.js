@@ -1,5 +1,9 @@
 // Centralized API Client for E-Ayurvedic AI Doctor System
-const API_BASE_URL = 'http://localhost:5000/api/v1';
+const API_BASE_URL =
+  window.API_BASE_URL ||
+  (typeof window !== 'undefined' && window.location.port === '3001'
+    ? 'http://localhost:5001/api/v1'
+    : 'http://localhost:5000/api/v1');
 
 class ApiClient {
   static getToken() {
