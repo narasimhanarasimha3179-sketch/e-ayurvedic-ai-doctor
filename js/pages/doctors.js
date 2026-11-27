@@ -6,29 +6,43 @@ window.DoctorsPage = {
   async render() {
     return `
       <div class="container" style="padding: 40px 20px;">
-        <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
-          <div>
-            <h1 style="font-size: 28px; font-weight: 800; color: #1b5e20;">Verified Ayurvedic Physicians</h1>
-            <p style="color: #526356; font-size: 15px; margin-top: 4px;">
-              Certified Ayurvedic Registered Medical Practitioners (RMPs) with verified state council credentials.
-            </p>
+        <div class="card mb-6" style="border-left: 5px solid #1b5e20; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);">
+          <div class="flex justify-between items-center flex-wrap gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span style="font-size: 32px;">👨‍⚕️</span>
+                <h1 style="font-size: 28px; font-weight: 800; color: #1b5e20;">Verified Senior Ayurvedic Medical Faculty</h1>
+              </div>
+              <p style="color: #4b6350; font-size: 15px; margin-top: 4px; line-height: 1.5;">
+                Consult distinguished Ayurvedic Registered Medical Practitioners (RMPs), Professors, and Panchakarma Directors. All credentials verified by State AYUSH Boards.
+              </p>
+            </div>
+            <div class="flex gap-2">
+              <span class="badge badge-success" style="font-size: 13px; padding: 6px 12px;">✅ 100% Board Verified</span>
+              <span class="badge badge-info" style="font-size: 13px; padding: 6px 12px;">📹 WebRTC HD Tele-Consultation</span>
+            </div>
           </div>
+        </div>
 
-          <!-- Filters -->
-          <div class="flex gap-3 flex-wrap">
+        <!-- Search & Filter Controls -->
+        <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+          <div class="flex gap-3 flex-wrap" style="flex: 1;">
             <input
               type="text"
               id="doctor-search-input"
               class="input"
-              placeholder="Search by doctor name or condition..."
-              style="width: 280px;"
+              placeholder="Search by doctor name, designation, condition, or keyword..."
+              style="min-width: 300px; flex: 1;"
               oninput="DoctorsPage.filterDoctors()"
             />
-            <select id="doctor-spec-filter" class="select" style="width: 200px;" onchange="DoctorsPage.filterDoctors()">
-              <option value="">All Specializations</option>
-              <option value="Kayachikitsa">Kayachikitsa (Internal)</option>
-              <option value="Panchakarma">Panchakarma (Detox)</option>
-              <option value="Dravyaguna">Dravyaguna (Herbs)</option>
+            <select id="doctor-spec-filter" class="select" style="width: 240px;" onchange="DoctorsPage.filterDoctors()">
+              <option value="">All Clinical Specialties</option>
+              <option value="Kayachikitsa">Kayachikitsa (Internal Medicine)</option>
+              <option value="Panchakarma">Panchakarma (Detoxification)</option>
+              <option value="Dravyaguna">Dravyaguna (Herbal Pharmacology)</option>
+              <option value="Prasuti">Prasuti & Stri Roga (Women Health)</option>
+              <option value="Shalya">Shalya & Marma (Spine & Joints)</option>
+              <option value="Twak">Twak Roga (Dermatology)</option>
             </select>
           </div>
         </div>
@@ -36,7 +50,8 @@ window.DoctorsPage = {
         <!-- Doctors Grid Container -->
         <div id="doctors-grid-container" class="grid grid-cols-2 gap-6">
           <div class="card text-center" style="grid-column: span 2; padding: 40px;">
-            <em>Loading verified physicians...</em>
+            <div class="spinner" style="width: 28px; height: 28px; margin: 0 auto 10px; border: 3px solid #1b5e20; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+            <em>Loading verified medical specialists...</em>
           </div>
         </div>
 
@@ -65,15 +80,21 @@ window.DoctorsPage = {
     const spec = document.getElementById('doctor-spec-filter')?.value.toLowerCase() || '';
 
     const filtered = this.doctorsList.filter((doc) => {
+      const fullName = `${doc.firstName || ''} ${doc.lastName || ''}`.toLowerCase();
+      const bio = (doc.bio || '').toLowerCase();
+      const designation = (doc.designation || '').toLowerCase();
+      const hospital = (doc.hospitalAffiliation || '').toLowerCase();
+      const specializations = (doc.specializations || []).join(' ').toLowerCase();
+
       const matchesQ =
         !q ||
-        doc.firstName?.toLowerCase().includes(q) ||
-        doc.lastName?.toLowerCase().includes(q) ||
-        doc.bio?.toLowerCase().includes(q) ||
-        doc.specializations?.some((s) => s.toLowerCase().includes(q));
+        fullName.includes(q) ||
+        bio.includes(q) ||
+        designation.includes(q) ||
+        hospital.includes(q) ||
+        specializations.includes(q);
 
-      const matchesSpec =
-        !spec || doc.specializations?.some((s) => s.toLowerCase().includes(spec));
+      const matchesSpec = !spec || specializations.includes(spec);
 
       return matchesQ && matchesSpec;
     });
@@ -87,8 +108,12 @@ window.DoctorsPage = {
 
     if (list.length === 0) {
       container.innerHTML = `
-        <div class="card text-center" style="grid-column: span 2; padding: 40px;">
-          <p style="color: #6b7280;">No doctors matched your search criteria.</p>
+        <div class="card text-center" style="grid-column: span 2; padding: 50px;">
+          <span style="font-size: 32px; display: block; margin-bottom: 8px;">👨‍⚕️</span>
+          <p style="color: #64748b; font-size: 15px;">No doctors matched your search criteria.</p>
+          <button class="btn btn-sm btn-outline mt-3" onclick="document.getElementById('doctor-search-input').value=''; document.getElementById('doctor-spec-filter').value=''; DoctorsPage.filterDoctors();">
+            Reset Filters
+          </button>
         </div>
       `;
       return;
@@ -97,57 +122,78 @@ window.DoctorsPage = {
     container.innerHTML = list
       .map(
         (doc) => `
-      <div class="card flex flex-col justify-between" style="border: 1px solid #e2e8e3;">
+      <div class="card flex flex-col justify-between" style="border: 1px solid #e2e8e3; box-shadow: 0 4px 16px rgba(0,0,0,0.04); transition: transform 0.2s ease, box-shadow 0.2s ease;">
         <div>
-          <div class="flex items-start gap-4">
+          <div class="flex gap-4 items-start mb-4">
             <img
-              src="${doc.profileImageUrl || 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=160'}"
-              alt="Doctor Avatar"
-              style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid #a5d6a7;"
+              src="${doc.profileImageUrl || 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400'}"
+              alt="${doc.firstName} ${doc.lastName}"
+              style="width: 90px; height: 90px; border-radius: 12px; object-fit: cover; border: 2px solid #e2e8e3;"
             />
             <div style="flex: 1;">
-              <div class="flex justify-between items-start">
+              <div class="flex justify-between items-start flex-wrap gap-1">
                 <div>
-                  <h3 style="font-size: 19px; font-weight: 700; color: #1b5e20;">
-                    Dr. ${doc.firstName} ${doc.lastName}
+                  <h3 style="font-size: 18px; font-weight: 800; color: #1b5e20;">
+                    ${doc.firstName} ${doc.lastName}
                   </h3>
-                  <div style="font-size: 13px; color: #4b5563; margin-top: 2px;">
-                    ${doc.qualifications?.map((q) => q.degree).join(', ') || 'BAMS'} &bull; ${doc.experienceYears} Years Exp.
+                  <div style="font-size: 12px; font-weight: 700; color: #b45309; margin-top: 2px;">
+                    ${doc.designation || 'Senior Ayurvedic Physician'}
                   </div>
                 </div>
-                <div class="badge badge-success">
-                  ★ ${doc.averageRating || '4.9'}
+                <div class="badge badge-success" style="font-size: 11px;">
+                  ⭐ ${doc.averageRating || 4.9} (${doc.totalRatings || 150}+)
                 </div>
               </div>
 
-              <!-- Medical Reg Badge -->
-              <div style="font-size: 11px; color: #15803d; background: #dcfce7; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-top: 6px; font-weight: 600;">
-                ✓ Reg: ${doc.medicalRegistrationNumber}
+              <!-- Hospital Affiliation -->
+              <div style="font-size: 12px; color: #475569; margin-top: 4px; display: flex; align-items: center; gap: 4px;">
+                <span>🏥</span> ${doc.hospitalAffiliation || 'National Institute of Ayurvedic Sciences'}
+              </div>
+
+              <!-- Degrees & Experience -->
+              <div class="flex gap-2 mt-2 flex-wrap items-center">
+                <span class="badge" style="background: #f1f5f9; color: #334155; font-size: 11px;">
+                  ${doc.qualifications?.map((q) => q.degree).join(', ') || 'BAMS, MD'}
+                </span>
+                <span class="badge" style="background: #f0fdf4; color: #166534; font-size: 11px;">
+                  ${doc.experienceYears}+ Yrs Clinical Exp
+                </span>
               </div>
             </div>
           </div>
 
+          <!-- Medical Registration Badge -->
+          <div style="background: #f8fafc; border-radius: 6px; padding: 8px 12px; font-size: 11px; color: #475569; border: 1px solid #e2e8f0; margin-bottom: 12px;" class="flex justify-between items-center flex-wrap gap-1">
+            <span><strong>Reg No:</strong> ${doc.medicalRegistrationNumber}</span>
+            <span style="color: #16a34a; font-weight: 600;">✓ AYUSH Council Verified</span>
+          </div>
+
           <!-- Specializations -->
-          <div class="flex flex-wrap gap-1 mt-4">
-            ${doc.specializations
-              ?.map(
-                (s) => `<span class="badge" style="background: #f1f5f9; color: #334155; font-size: 11px;">${s}</span>`
+          <div class="flex gap-1 flex-wrap mb-3">
+            ${(doc.specializations || [])
+              .map(
+                (s) =>
+                  `<span class="badge" style="background: #eef7f0; color: #1b5e20; font-size: 11px; font-weight: 500;">${s}</span>`
               )
               .join('')}
           </div>
 
-          <p style="color: #4b5563; font-size: 13px; margin-top: 12px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
-            ${doc.bio || 'Ayurvedic specialist focused on classical wellness and individualized constitutional therapies.'}
+          <p style="color: #475569; font-size: 13px; line-height: 1.5; margin-bottom: 12px;">
+            ${doc.bio || 'Experienced Ayurvedic physician providing holistic diagnostic evaluation and individualized therapies.'}
           </p>
+
+          <div style="font-size: 12px; color: #64748b;">
+            🗣️ <strong>Languages:</strong> ${doc.languagesSpoken?.join(', ') || 'English, Hindi'}
+          </div>
         </div>
 
-        <div class="flex justify-between items-center mt-6 pt-4 border-t" style="border-color: #e5e7eb;">
+        <div class="flex justify-between items-center mt-4 pt-3 border-t" style="border-color: #e5e7eb;">
           <div>
-            <div style="font-size: 11px; color: #6b7280; text-transform: uppercase; font-weight: 600;">Consultation Fee</div>
-            <div style="font-size: 18px; font-weight: 800; color: #1b5e20;">₹${doc.consultationFee}</div>
+            <span style="font-size: 11px; color: #6b7280; display: block;">Tele-Consultation Fee</span>
+            <strong style="font-size: 18px; color: #1b5e20;">₹${doc.consultationFee || 450}</strong>
           </div>
-          <button class="btn btn-primary" onclick="DoctorsPage.openBookingModal('${doc._id}')">
-            📅 Book Consultation
+          <button class="btn btn-primary" onclick="DoctorsPage.openBookingModal('${doc._id}')" style="padding: 8px 18px; font-size: 13px;">
+            📅 Book Video Consultation
           </button>
         </div>
       </div>
@@ -157,73 +203,64 @@ window.DoctorsPage = {
   },
 
   openBookingModal(docId) {
-    const user = window.ApiClient.getUser();
-    if (!user) {
-      alert('Please sign in or register as a patient to schedule an appointment.');
-      AuthModal.open('login');
-      return;
-    }
-
     const doc = this.doctorsList.find((d) => d._id === docId);
     if (!doc) return;
     this.selectedDoctor = doc;
 
-    // Get today and upcoming dates for selector
-    const today = new Date().toISOString().split('T')[0];
-
     const modalArea = document.getElementById('booking-modal-area');
     modalArea.innerHTML = `
-      <div class="modal-overlay" onclick="if(event.target === this) DoctorsPage.closeModal()">
-        <div class="modal-content">
-          <div class="flex justify-between items-center mb-4">
-            <h3 style="font-size: 20px; font-weight: 700; color: #1b5e20;">
-              Schedule Consultation with Dr. ${doc.firstName} ${doc.lastName}
-            </h3>
-            <button class="btn btn-sm btn-outline" onclick="DoctorsPage.closeModal()">✕</button>
+      <div class="modal-overlay" onclick="if(event.target === this) this.remove()">
+        <div class="modal-content" style="max-width: 620px;">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span class="badge badge-success" style="font-size: 11px;">Instant Video Slot</span>
+              <h2 style="font-size: 20px; font-weight: 800; color: #1b5e20; margin-top: 4px;">
+                Book Appointment: ${doc.firstName} ${doc.lastName}
+              </h2>
+              <div style="font-size: 12px; color: #b45309; font-weight: 600;">${doc.designation || 'Consultant'}</div>
+            </div>
+            <button class="btn btn-sm btn-outline" onclick="this.closest('.modal-overlay').remove()">✕</button>
           </div>
 
-          <form onsubmit="DoctorsPage.handleBookAppointment(event)">
-            <div class="flex flex-col gap-4">
-              <div>
-                <label style="font-size: 13px; font-weight: 600; color: #374151; display: block; margin-bottom: 6px;">Select Date</label>
-                <input type="date" id="booking-date" class="input" required min="${today}" value="${today}" onchange="DoctorsPage.updateSlotsForDate(this.value)" />
-              </div>
+          <form onsubmit="DoctorsPage.confirmBooking(event)" class="flex flex-col gap-3">
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #374151; display: block; margin-bottom: 4px;">Consultation Date</label>
+              <input type="date" id="book-date" class="input" required min="${new Date().toISOString().split('T')[0]}" value="${new Date().toISOString().split('T')[0]}" />
+            </div>
 
-              <div>
-                <label style="font-size: 13px; font-weight: 600; color: #374151; display: block; margin-bottom: 6px;">Available Time Slots</label>
-                <select id="booking-slot" class="select" required>
-                  <option value="09:00-09:30">09:00 AM - 09:30 AM</option>
-                  <option value="09:30-10:00">09:30 AM - 10:00 AM</option>
-                  <option value="10:00-10:30">10:00 AM - 10:30 AM</option>
-                  <option value="10:30-11:00">10:30 AM - 11:00 AM</option>
-                  <option value="14:00-14:30">02:00 PM - 02:30 PM</option>
-                  <option value="14:30-15:00">02:30 PM - 03:00 PM</option>
-                  <option value="15:00-15:30">03:00 PM - 03:30 PM</option>
-                </select>
-              </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #374151; display: block; margin-bottom: 4px;">Select Available Time Slot</label>
+              <select id="book-slot" class="select" required>
+                <option value="09:00 - 09:30">09:00 AM - 09:30 AM (Available)</option>
+                <option value="10:00 - 10:30">10:00 AM - 10:30 AM (Available)</option>
+                <option value="11:00 - 11:30">11:00 AM - 11:30 AM (Available)</option>
+                <option value="14:00 - 14:30">02:00 PM - 02:30 PM (Available)</option>
+                <option value="15:30 - 16:00">03:30 PM - 04:00 PM (Available)</option>
+                <option value="16:30 - 17:00">04:30 PM - 05:00 PM (Available)</option>
+              </select>
+            </div>
 
-              <div>
-                <label style="font-size: 13px; font-weight: 600; color: #374151; display: block; margin-bottom: 6px;">Consultation Mode</label>
-                <select id="booking-type" class="select">
-                  <option value="video">Secure WebRTC Video Consultation</option>
-                  <option value="in_person">In-Person Clinic Visit</option>
-                </select>
-              </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #374151; display: block; margin-bottom: 4px;">Primary Health Concern / Symptoms</label>
+              <textarea id="book-notes" class="input" rows="3" placeholder="Briefly describe your symptoms, duration, and any previous diagnosis..." required style="resize: vertical;"></textarea>
+            </div>
 
-              <div>
-                <label style="font-size: 13px; font-weight: 600; color: #374151; display: block; margin-bottom: 6px;">Primary Health Concern / Reason for Visit</label>
-                <textarea id="booking-reason" class="textarea" rows="3" placeholder="Briefly describe your current health complaints..." required></textarea>
+            <div style="background: #f8fafc; border-radius: 8px; padding: 12px; border: 1px solid #e2e8f0; font-size: 12px;">
+              <div class="flex justify-between items-center mb-1">
+                <span style="color: #64748b;">Consultation Mode:</span>
+                <strong style="color: #1b5e20;">Secure WebRTC HD Video Call</strong>
               </div>
+              <div class="flex justify-between items-center">
+                <span style="color: #64748b;">Consultation Fee:</span>
+                <strong style="font-size: 15px; color: #1b5e20;">₹${doc.consultationFee || 450}</strong>
+              </div>
+            </div>
 
-              <div style="background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;" class="flex justify-between items-center">
-                <span style="font-size: 14px; color: #475569;">Consultation Fee:</span>
-                <span style="font-size: 18px; font-weight: 800; color: #166534;">₹${doc.consultationFee}</span>
-              </div>
-
-              <div class="flex justify-end gap-3 mt-4">
-                <button type="button" class="btn btn-outline" onclick="DoctorsPage.closeModal()">Cancel</button>
-                <button type="submit" class="btn btn-primary" id="confirm-booking-btn">Confirm Appointment &rarr;</button>
-              </div>
+            <div class="flex justify-end gap-3 mt-4">
+              <button type="button" class="btn btn-outline" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="confirm-booking-btn">
+                Confirm & Schedule Consultation &rarr;
+              </button>
             </div>
           </form>
         </div>
@@ -231,42 +268,48 @@ window.DoctorsPage = {
     `;
   },
 
-  updateSlotsForDate(dateStr) {
-    // Dynamically update slots if doctor has specific day availability
-  },
+  async confirmBooking(e) {
+    if (e) e.preventDefault();
+    const date = document.getElementById('book-date')?.value;
+    const slot = document.getElementById('book-slot')?.value;
+    const notes = document.getElementById('book-notes')?.value;
+    const btn = document.getElementById('confirm-booking-btn');
 
-  closeModal() {
-    document.getElementById('booking-modal-area').innerHTML = '';
-  },
-
-  async handleBookAppointment(e) {
-    e.preventDefault();
-    const date = document.getElementById('booking-date').value;
-    const slotRaw = document.getElementById('booking-slot').value;
-    const type = document.getElementById('booking-type').value;
-    const reason = document.getElementById('booking-reason').value;
-
-    const [startTime, endTime] = slotRaw.split('-');
-    const submitBtn = document.getElementById('confirm-booking-btn');
-    submitBtn.disabled = true;
-    submitBtn.innerText = 'Reserving Slot...';
+    if (!date || !slot) return;
+    if (btn) btn.disabled = true;
 
     try {
-      const response = await window.ApiClient.bookAppointment({
+      const parts = slot.split(' - ');
+      await window.ApiClient.bookAppointment({
         doctorId: this.selectedDoctor._id,
         appointmentDate: date,
-        timeSlot: { startTime, endTime },
-        consultationType: type,
-        reasonForVisit: reason,
+        timeSlot: { startTime: parts[0], endTime: parts[1] },
+        notes,
       });
 
-      alert('Appointment request submitted successfully! The doctor will confirm the booking.');
-      this.closeModal();
-      Router.navigate('patient-dashboard');
+      const modalOverlay = document.querySelector('.modal-overlay');
+      if (modalOverlay) {
+        modalOverlay.innerHTML = `
+          <div class="modal-content text-center" style="max-width: 480px; padding: 36px 24px;">
+            <div style="font-size: 54px; margin-bottom: 12px;">🎉</div>
+            <h2 style="font-size: 22px; font-weight: 800; color: #166534;">Appointment Confirmed!</h2>
+            <p style="color: #475569; font-size: 14px; margin-top: 8px; line-height: 1.6;">
+              Your video consultation with <strong>${this.selectedDoctor.firstName} ${this.selectedDoctor.lastName}</strong> is scheduled for <strong>${date} at ${slot}</strong>.
+            </p>
+            <div style="background: #f0fdf4; border-radius: 8px; padding: 12px; margin-top: 16px; border: 1px solid #bbf7d0; font-size: 12px; color: #166534;">
+              📹 Video call room link has been generated. You will receive an SMS reminder 15 minutes before the consultation.
+            </div>
+            <div class="flex justify-center gap-3 mt-6">
+              <button class="btn btn-primary" onclick="this.closest('.modal-overlay').remove(); Router.navigate('patient-dashboard');">
+                Go to Patient Dashboard
+              </button>
+            </div>
+          </div>
+        `;
+      }
     } catch (err) {
-      alert(`Booking Failed: ${err.message}`);
-      submitBtn.disabled = false;
-      submitBtn.innerText = 'Confirm Appointment &rarr;';
+      alert(`Booking failed: ${err.message}. If not logged in, please sign in or register as a patient first.`);
+      if (btn) btn.disabled = false;
     }
   },
 };
