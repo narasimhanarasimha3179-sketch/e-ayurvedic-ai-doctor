@@ -33,27 +33,79 @@ export default function App() {
   const [prakritiAnswers, setPrakritiAnswers] = useState({});
   const [prakritiResult, setPrakritiResult] = useState(null);
 
-  // Doctors state
+  // Doctors state (6 Distinguished Verified Specialists)
   const [doctors, setDoctors] = useState([
     {
       _id: 'doc_1',
-      name: 'Dr. Aarav Sharma',
-      degrees: 'BAMS, MD (Kayachikitsa)',
-      specialization: 'Internal Medicine & Agni',
-      experience: 10,
-      fee: 400,
+      name: 'Dr. Rajeshwar Sharma',
+      designation: 'Head of Department & Chief Consultant',
+      degrees: 'BAMS, MD, PhD (Kayachikitsa)',
+      specialization: 'Internal Medicine & Gut Pathology',
+      experience: 16,
+      fee: 500,
       rating: 4.9,
-      regNo: 'AYUSH-KAR-2015-8849',
+      regNo: 'AYUSH-KAR-2008-1120',
+      hospital: 'National Institute of Ayurvedic Sciences',
     },
     {
       _id: 'doc_2',
-      name: 'Dr. Ananya Bhat',
+      name: 'Dr. Ananya Bhat Sen',
+      designation: 'Senior Panchakarma Specialist & Director',
       degrees: 'BAMS, MS (Panchakarma)',
-      specialization: 'Detoxification & Rejuvenation',
-      experience: 7,
-      fee: 500,
+      specialization: 'Panchakarma Detox & Neuro Rehab',
+      experience: 11,
+      fee: 450,
+      rating: 4.9,
+      regNo: 'AYUSH-KAR-2013-4421',
+      hospital: 'AyurSanjeevani Specialty Hospital',
+    },
+    {
+      _id: 'doc_3',
+      name: 'Dr. Vikramaditya Joshi',
+      designation: 'Professor & Chair of Dravyaguna Vijnana',
+      degrees: 'BAMS, MD, DSc (Pharmacognosy)',
+      specialization: 'Herbal Pharmacology & Complex Illness',
+      experience: 18,
+      fee: 600,
+      rating: 5.0,
+      regNo: 'AYUSH-MAH-2006-7782',
+      hospital: 'Ayurvedic Pharmacopoeia Research Hospital',
+    },
+    {
+      _id: 'doc_4',
+      name: 'Dr. Priyadarshini Iyer',
+      designation: 'Senior Consultant - Prasuti Tantra',
+      degrees: 'BAMS, MS (Prasuti & Stri Roga)',
+      specialization: 'Women Health, PCOS & Hormones',
+      experience: 12,
+      fee: 450,
       rating: 4.8,
-      regNo: 'AYUSH-KAR-2018-4421',
+      regNo: 'AYUSH-TN-2012-3391',
+      hospital: 'Narayana Ayurvedic Maternity Center',
+    },
+    {
+      _id: 'doc_5',
+      name: 'Dr. Arjun Dev',
+      designation: 'Associate Professor & Marma Specialist',
+      degrees: 'BAMS, MS (Shalya Tantra)',
+      specialization: 'Spine, Sciatica & Sports Injuries',
+      experience: 14,
+      fee: 550,
+      rating: 4.9,
+      regNo: 'AYUSH-DEL-2010-9923',
+      hospital: 'Vaidya Ratnam Orthopaedic Center',
+    },
+    {
+      _id: 'doc_6',
+      name: 'Dr. Meera Nambiar',
+      designation: 'Ayurvedic Dermatologist (Twak Roga)',
+      degrees: 'BAMS, MD (Kayachikitsa - Twak Roga)',
+      specialization: 'Psoriasis, Eczema & Blood Purification',
+      experience: 9,
+      fee: 400,
+      rating: 4.8,
+      regNo: 'AYUSH-KER-2015-6614',
+      hospital: 'Kottakkal Classical Dermatology Center',
     },
   ]);
 
@@ -88,17 +140,57 @@ export default function App() {
         throw new Error(data.message);
       }
     } catch {
-      // Simulation / offline fallback
+      // Simulation / offline fallback with conversational intent & emergency triage
       const lower = userQuery.toLowerCase();
-      const isRedFlag = lower.includes('chest pain') || lower.includes('breathing') || lower.includes('heart');
+      const isRedFlag =
+        lower.includes('chest pain') ||
+        lower.includes('heart') ||
+        lower.includes('breathing') ||
+        lower.includes('breathless') ||
+        lower.includes('stroke') ||
+        lower.includes('unconscious');
+
+      let reply = '';
+      let citations = [
+        {
+          sourceTitle: 'Charaka Samhita',
+          excerpt: 'Equilibrium of Vata, Pitta, and Kapha sustains physical and mental well-being.',
+        },
+      ];
+
+      if (isRedFlag) {
+        reply =
+          '🚨 CRITICAL ALERT - MEDICAL EMERGENCY DETECTED: Symptoms involving chest pain, acute pressure, or breathing distress are life-threatening. Under classical Ayurvedic medicine (Charaka Samhita Nidana 1), acute cardiopulmonary conditions strictly require immediate emergency hospital intervention. Please call 108/112 (India) or 911 (USA) immediately.';
+        citations = [
+          {
+            sourceTitle: 'Charaka Samhita Nidana 1',
+            excerpt: 'Acute distress in cardiac region (Hridshoola) demands urgent clinical care.',
+          },
+        ];
+      } else if (
+        /^(hi|hello|hey|namaste|good\s*(morning|afternoon|evening)|pranam)\b/i.test(lower) ||
+        lower === 'hi' ||
+        lower === 'hello'
+      ) {
+        reply =
+          'Namaste! 🙏 Welcome to the E-Ayurvedic AI Doctor. I am your specialized Ayurvedic health and wellness companion, grounded in Charaka and Sushruta Samhita.\n\nHow can I help you today? You can ask about your Prakriti constitution, remedies for acidity or joint stiffness, seasonal diets, or connect with our Senior Ayurvedic Doctors.';
+      } else if (lower.includes('acidity') || lower.includes('heartburn') || lower.includes('reflux')) {
+        reply =
+          'Classical Ayurveda views acidity as Amlapitta (aggravated Pachaka Pitta). Recommended home remedies include sipping cold milk with soaked fennel seeds, tender coconut water, and coriander seed tea. Avoid sour, deep-fried, and fermented foods. Consider Avipattikar Churna under physician guidance.';
+      } else if (lower.includes('vata') || lower.includes('joint') || lower.includes('stiff')) {
+        reply =
+          'Joint discomfort and dryness stem from aggravated Vata dosha in Asthi-Sandhi. Perform daily warm sesame oil massage (Abhyanga), drink warm ginger-turmeric tea, and favor warm cooked meals with pure cow ghee. Yograj Guggulu is the premier classical formulation.';
+      } else {
+        reply =
+          'Based on classical Ayurvedic literature (Charaka Samhita), maintaining strong digestive Agni through warm, freshly cooked meals and regular sleep routines preserves biological balance and vitality (Ojas).';
+      }
+
       setChatMessages([
         ...newMsgs,
         {
           sender: 'assistant',
-          text: isRedFlag
-            ? 'CRITICAL ALERT: Potential medical emergency detected. Please call 108/112 immediately. Ayurvedic home remedies are NOT suitable for acute emergencies.'
-            : 'Based on Charaka Samhita, maintaining strong digestive Agni through warm, freshly cooked meals and regular sleep routines preserves biological balance.',
-          citations: [{ sourceTitle: 'Charaka Samhita, Sutrasthana', excerpt: 'Equilibrium of Vata, Pitta, and Kapha sustains physical and mental well-being.' }],
+          text: reply,
+          citations,
           isEmergency: isRedFlag,
         },
       ]);

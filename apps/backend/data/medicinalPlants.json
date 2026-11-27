@@ -126,5 +126,152 @@
     "_id": "06d427b2-fc6a-4db9-818d-8143333aadcf",
     "createdAt": "2026-11-24T14:30:25.298Z",
     "updatedAt": "2026-11-24T14:30:25.298Z"
+  },
+  {
+    "botanicalName": "Azadirachta indica",
+    "sanskritName": "Nimba / Neem (निम्ब)",
+    "commonNames": [
+      "Indian Lilac",
+      "Margosa Tree",
+      "Neem"
+    ],
+    "ayurvedicProperties": {
+      "rasa": [
+        "Tikta (Bitter)",
+        "Kashaya (Astringent)"
+      ],
+      "guna": [
+        "Laghu (Light)",
+        "Ruksha (Dry)"
+      ],
+      "virya": "Sheeta (Cooling)",
+      "vipaka": "Katu (Pungent)",
+      "doshaAction": "Pacifies Pitta and Kapha; increases Vata in excess"
+    },
+    "therapeuticUses": [
+      "Dermatological conditions (Kushtha, Eczema, Psoriasis, Acne)",
+      "Blood purification (Rakta Shodhana)",
+      "Anthelmintic and antimicrobial (Krimighna)",
+      "Dental and oral health (Dantadhavana)"
+    ],
+    "partsUsed": [
+      "Leaves (Patra)",
+      "Bark (Twak)",
+      "Seeds (Beeja)"
+    ],
+    "morphologyDescription": "Large evergreen tree with compound imparipinnate leaves. Leaflets are sub-opposite, falcate, with serrated margins.",
+    "leafDiagnostics": {
+      "shape": "Falcate (Curved like a sickle), lanceolate",
+      "margin": "Sharply serrate or dentate",
+      "venation": "Reticulate with asymmetric base",
+      "surface": "Glabrous, bright green, intensely bitter taste"
+    },
+    "safetyWarnings": [
+      "Avoid in severe debility or emaciation; contraindicated in infants"
+    ],
+    "referenceImageUrls": [
+      "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=500"
+    ],
+    "_id": "cb8b9085-60ca-4b34-b27b-23429622c685",
+    "createdAt": "2026-11-27T15:49:36.495Z",
+    "updatedAt": "2026-11-27T15:49:36.495Z"
+  },
+  {
+    "botanicalName": "Bacopa monnieri",
+    "sanskritName": "Brahmi (ब्राह्मी)",
+    "commonNames": [
+      "Water Hyssop",
+      "Herb of Grace",
+      "Jalanimba"
+    ],
+    "ayurvedicProperties": {
+      "rasa": [
+        "Tikta (Bitter)",
+        "Kashaya (Astringent)",
+        "Madhura (Sweet)"
+      ],
+      "guna": [
+        "Laghu (Light)",
+        "Sara (Flowing)"
+      ],
+      "virya": "Sheeta (Cooling)",
+      "vipaka": "Madhura (Sweet)",
+      "doshaAction": "Tridoshic (Balances Vata, Pitta, and Kapha)"
+    },
+    "therapeuticUses": [
+      "Cognitive revitalization and memory retention (Medhya)",
+      "Anxiety, nervous agitation, and insomnia alleviation",
+      "Neuro-protective antioxidant support",
+      "Epilepsy and behavioral balance (Unmada, Apasmara)"
+    ],
+    "partsUsed": [
+      "Whole creeping plant (Panchanga)",
+      "Leaves (Patra)"
+    ],
+    "morphologyDescription": "Non-aromatic succulent herb with prostrate creeping stems rooting at nodes. Small oblong succulent leaves and pale blue/white flowers.",
+    "leafDiagnostics": {
+      "shape": "Oblanceolate to Spatulate",
+      "margin": "Entire",
+      "venation": "Indistinct, fleshy succulent",
+      "surface": "Glabrous, thick, sessile, opposite pairs along stem"
+    },
+    "safetyWarnings": [
+      "May cause mild gastrointestinal cramps on empty stomach; take with warm milk or ghee"
+    ],
+    "referenceImageUrls": [
+      "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=500"
+    ],
+    "_id": "418c3ab1-f10f-4c66-8311-f041e76175b4",
+    "createdAt": "2026-11-27T15:49:36.496Z",
+    "updatedAt": "2026-11-27T15:49:36.496Z"
+  },
+  {
+    "botanicalName": "Aloe barbadensis",
+    "sanskritName": "Ghritakumari / Aloe Vera (घृतकुमारी)",
+    "commonNames": [
+      "Aloe Vera",
+      "Indian Aloe",
+      "Kanya"
+    ],
+    "ayurvedicProperties": {
+      "rasa": [
+        "Tikta (Bitter)",
+        "Madhura (Sweet)"
+      ],
+      "guna": [
+        "Guru (Heavy)",
+        "Snigdha (Unctuous)",
+        "Picchila (Slimy)"
+      ],
+      "virya": "Sheeta (Cooling)",
+      "vipaka": "Madhura (Sweet)",
+      "doshaAction": "Tridosha shamaka, especially pacifies Pitta"
+    },
+    "therapeuticUses": [
+      "Skin regeneration, burn wound healing, and anti-aging",
+      "Female reproductive tonic and menstrual regulation (Artavajanana)",
+      "Liver stimulant and mild laxative (Bhedana)",
+      "Gastric mucosal soothing for peptic irritation"
+    ],
+    "partsUsed": [
+      "Leaf Gel / Pulp (Majja)",
+      "Dry Juice (Elwa)"
+    ],
+    "morphologyDescription": "Stemless or short-stemmed succulent plant with thick fleshy lanceolate leaves arranged in dense rosettes, bordered by small whitish spiny teeth.",
+    "leafDiagnostics": {
+      "shape": "Thick fleshy Lanceolate",
+      "margin": "Spiny-dentate with white teeth",
+      "venation": "Succulent non-apparent",
+      "surface": "Smooth, grey-green with clear inner mucilaginous hydrogel"
+    },
+    "safetyWarnings": [
+      "Avoid internal yellow latex during pregnancy and acute intestinal colic"
+    ],
+    "referenceImageUrls": [
+      "https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?w=500"
+    ],
+    "_id": "f4172a97-47d7-4434-b83c-5082f4cda3db",
+    "createdAt": "2026-11-27T15:49:36.496Z",
+    "updatedAt": "2026-11-27T15:49:36.496Z"
   }
 ]

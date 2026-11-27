@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "recipientUserId": "de992305-b50d-4ca0-a2ff-78d71f1fe9f8",
+    "title": "New Appointment Request",
+    "message": "A new appointment has been requested for 2026-11-27 at 09:00.",
+    "type": "appointment",
+    "data": {
+      "appointmentId": "9df92531-0341-4fff-ba31-93af55623a7d"
+    },
+    "_id": "14b7ecb9-7555-477a-a78d-80b9685cc2da",
+    "createdAt": "2026-11-27T15:04:23.742Z",
+    "updatedAt": "2026-11-27T15:04:23.742Z"
+  }
+]

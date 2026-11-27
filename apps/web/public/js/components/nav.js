@@ -1,19 +1,20 @@
-// Header Navbar Component with Dynamic Role Support & Multilingual Switcher
+// Header Navbar Component with Dynamic Role Support, Cart Trigger & Multilingual Switcher
 window.Navbar = {
   render() {
     const t = (k) => window.I18n.t(k);
     const lang = window.I18n.getLanguage();
     const user = window.ApiClient.getUser();
+    const cartCount = window.Cart ? window.Cart.getCount() : 0;
 
     return `
-      <header class="app-header">
+      <header class="app-header" style="box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; background: #ffffff;">
         <div class="container flex justify-between items-center" style="height: 70px;">
           <!-- Logo & Brand -->
           <div class="flex items-center gap-3 cursor-pointer" onclick="Router.navigate('home')">
             <span style="font-size: 28px;">🌿</span>
             <div>
               <span style="font-size: 19px; font-weight: 800; color: #1b5e20; letter-spacing: -0.5px;">E-AYURVEDA</span>
-              <span style="font-size: 11px; display: block; color: #526356; font-weight: 600; text-transform: uppercase;">AI Telemedicine System</span>
+              <span style="font-size: 11px; display: block; color: #526356; font-weight: 600; text-transform: uppercase;">AI Telemedicine & Hospital System</span>
             </div>
           </div>
 
@@ -25,12 +26,20 @@ window.Navbar = {
             <a class="nav-link" onclick="Router.navigate('symptoms')">🩺 ${t('nav.symptoms')}</a>
             <a class="nav-link" onclick="Router.navigate('doctors')">👨‍⚕️ ${t('nav.doctors')}</a>
             <a class="nav-link" onclick="Router.navigate('medicines')">🏺 ${t('nav.medicines')}</a>
-            <a class="nav-link" onclick="Router.navigate('plants')">🌱 ${t('nav.plants')}</a>
+            <a class="nav-link" onclick="Router.navigate('plants')">🌱 Leaf Scanner</a>
             <a class="nav-link" onclick="Router.navigate('articles')">📰 ${t('nav.articles')}</a>
           </nav>
 
-          <!-- Right Controls: Language Switcher & User Account -->
+          <!-- Right Controls: Cart, Language Switcher & User Account -->
           <div class="flex items-center gap-3">
+            <!-- Shopping Cart Button -->
+            <button class="btn btn-sm btn-outline flex items-center gap-1" onclick="Cart.openDrawer()" style="padding: 6px 12px; font-weight: 700; border-color: #2e7d32; color: #1b5e20;">
+              <span>🛒</span>
+              <span class="cart-count-badge" style="background: #1b5e20; color: #fff; padding: 1px 6px; border-radius: 10px; font-size: 11px; font-weight: 800;">
+                ${cartCount}
+              </span>
+            </button>
+
             <!-- Language Selector -->
             <select class="select" style="padding: 6px 10px; font-size: 13px; width: 110px;" onchange="Navbar.changeLanguage(this.value)">
               <option value="en" ${lang === 'en' ? 'selected' : ''}>English</option>
@@ -100,12 +109,8 @@ window.Navbar = {
     Router.refresh();
   },
 
-  async logout() {
-    try {
-      await window.ApiClient.logout();
-    } catch {}
-    window.ApiClient.clearTokens();
-    this.updateUserDisplay();
+  logout() {
+    window.ApiClient.clearAuth();
     Router.navigate('home');
   },
 };

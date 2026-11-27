@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "patientId": "3af1563e-a3b7-4979-a1b3-7cff490e4c77",
+    "doctorId": "c1b22d92-82d2-4b0a-9f66-f0a530a4bef9",
+    "appointmentDate": "2026-11-27",
+    "timeSlot": {
+      "startTime": "09:00",
+      "endTime": "09:30"
+    },
+    "status": "cancelled",
+    "reasonForVisit": "not well",
+    "consultationType": "video",
+    "feeAmount": 400,
+    "paymentStatus": "unpaid",
+    "_id": "9df92531-0341-4fff-ba31-93af55623a7d",
+    "createdAt": "2026-11-27T15:04:23.741Z",
+    "updatedAt": "2026-11-27T15:06:00.991Z",
+    "cancellationReason": "Patient cancelled"
+  }
+]

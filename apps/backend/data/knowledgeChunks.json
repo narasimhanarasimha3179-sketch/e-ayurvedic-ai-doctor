@@ -84,5 +84,182 @@
     "_id": "8bdf1563-ccc6-4ca2-aaa8-baa402b426af",
     "createdAt": "2026-11-24T14:30:25.300Z",
     "updatedAt": "2026-11-24T14:30:25.300Z"
+  },
+  {
+    "documentId": "458d3e74-b3bd-466b-9b02-e9b87efbd133",
+    "chunkText": "Tridosha Theory: Vata, Pitta, and Kapha are the three primary functional bio-energies maintaining physical and psychological equilibrium. Vata governs movement, nervous transmission, respiration, and elimination. Pitta governs metabolism, digestion (Agni), thermoregulation, and vision. Kapha governs structural stability, cohesion, lubrication, and immunity (Ojas). When in balance, health (Arogya) prevails; when imbalanced (Vaishamya), pathological disease processes develop.",
+    "chunkIndex": 0,
+    "keywords": [
+      "Tridosha",
+      "Vata",
+      "Pitta",
+      "Kapha",
+      "Agni",
+      "Ojas",
+      "Arogya",
+      "Balance"
+    ],
+    "metadata": {
+      "section": "Sutrasthana",
+      "chapter": "Chapter 1: Deerghanjivitiya Adhyaya",
+      "sourceTitle": "Charaka Samhita"
+    },
+    "_id": "711a0a02-b3e6-4d4b-a811-ea7b09dbc8c9",
+    "createdAt": "2026-11-27T15:49:36.499Z",
+    "updatedAt": "2026-11-27T15:49:36.499Z"
+  },
+  {
+    "documentId": "458d3e74-b3bd-466b-9b02-e9b87efbd133",
+    "chunkText": "Dinacharya (Daily Circadian Regimen): To preserve health and longevity, one should wake during the Brahma Muhurta (approximately 96 minutes before sunrise). Cleanse sense organs, practice Gandusha (oil pulling with warm sesame oil), apply Nasya (herbal nasal drops), and perform daily Abhyanga (warm oil bodily massage). Follow with moderate Vyayama (exercise to half of one’s capacity) and a bath to invigorate digestive fire.",
+    "chunkIndex": 1,
+    "keywords": [
+      "Dinacharya",
+      "Brahma Muhurta",
+      "Abhyanga",
+      "Gandusha",
+      "Nasya",
+      "Vyayama",
+      "Routine"
+    ],
+    "metadata": {
+      "section": "Sutrasthana",
+      "chapter": "Chapter 5: Matrashitiya Adhyaya",
+      "sourceTitle": "Charaka Samhita"
+    },
+    "_id": "f211efd9-350f-45d1-a2c4-a3905e5a05bb",
+    "createdAt": "2026-11-27T15:49:36.500Z",
+    "updatedAt": "2026-11-27T15:49:36.500Z"
+  },
+  {
+    "documentId": "458d3e74-b3bd-466b-9b02-e9b87efbd133",
+    "chunkText": "Ritucharya (Seasonal Regimen): Human physiology is profoundly influenced by the movement of the sun and season (Adana Kala and Visarga Kala). In Grishma (Summer), Pitta accumulates while Kapha pacifies; cooling, light foods and sweet beverages are recommended. In Varsha (Monsoon), digestive Agni weakens and Vata vitiates; warm, unctuous, freshly prepared foods with honey and ginger are prescribed.",
+    "chunkIndex": 2,
+    "keywords": [
+      "Ritucharya",
+      "Grishma",
+      "Varsha",
+      "Agni",
+      "Pitta",
+      "Vata",
+      "Season"
+    ],
+    "metadata": {
+      "section": "Sutrasthana",
+      "chapter": "Chapter 6: Tasyashitiya Adhyaya",
+      "sourceTitle": "Charaka Samhita"
+    },
+    "_id": "88258223-f559-4af8-b0cc-42cd8d771fb8",
+    "createdAt": "2026-11-27T15:49:36.501Z",
+    "updatedAt": "2026-11-27T15:49:36.501Z"
+  },
+  {
+    "documentId": "458d3e74-b3bd-466b-9b02-e9b87efbd133",
+    "chunkText": "Symptom Evaluation and Clinical Emergency Nidana: Disease assessment requires examining Hetu (etiology), Linga (signs and symptoms), and Aushadha (therapeutic remedies). Red flag emergency signs including severe chest pain (Hridshoola), acute breathlessness (Tivra Shwasa), impaired consciousness (Sanjnahani), or sudden motor paralysis demand urgent emergency hospital interventions rather than unmonitored home therapies.",
+    "chunkIndex": 3,
+    "keywords": [
+      "Nidana",
+      "Hetu",
+      "Linga",
+      "Hridshoola",
+      "Shwasa",
+      "Emergency",
+      "Red Flag",
+      "Chest pain"
+    ],
+    "metadata": {
+      "section": "Nidanasthana",
+      "chapter": "Chapter 1: Hridroga & Shwasa Triage",
+      "sourceTitle": "Charaka Samhita"
+    },
+    "_id": "5e38db90-199a-46db-b8ea-d3038d57ce49",
+    "createdAt": "2026-11-27T15:49:36.502Z",
+    "updatedAt": "2026-11-27T15:49:36.502Z"
+  },
+  {
+    "documentId": "458d3e74-b3bd-466b-9b02-e9b87efbd133",
+    "chunkText": "Agni & Ama Concept: Jatharagni is the master digestive fire situated in the stomach and duodenum (Grahani). When Agni is compromised by irregular eating, incompatible foods, or stress, food remains improperly digested, fermenting into a toxic, sticky residue known as Ama. Ama blocks bodily micro-channels (Srotorodha), vitiates the doshas, and forms the root cause of systemic inflammatory diseases.",
+    "chunkIndex": 4,
+    "keywords": [
+      "Agni",
+      "Ama",
+      "Jatharagni",
+      "Digestion",
+      "Toxins",
+      "Grahani",
+      "Metabolism"
+    ],
+    "metadata": {
+      "section": "Chikitsasthana",
+      "chapter": "Chapter 15: Grahani Chikitsa",
+      "sourceTitle": "Charaka Samhita"
+    },
+    "_id": "26cea944-8791-4c2e-8196-6c3a47d96a92",
+    "createdAt": "2026-11-27T15:49:36.503Z",
+    "updatedAt": "2026-11-27T15:49:36.503Z"
+  },
+  {
+    "documentId": "458d3e74-b3bd-466b-9b02-e9b87efbd133",
+    "chunkText": "Panchakarma (Five Cleansing Therapies): When doshas are excessively aggravated and cannot be pacified by mild dietary remedies alone (Shamana), classical bio-purification (Shodhana) is prescribed. This comprises five cardinal procedures: Vamana (therapeutic emesis for Kapha), Virechana (therapeutic purgation for Pitta), Basti (medicated enema for Vata), Nasya (nasal administration for head disorders), and Raktamokshana (bloodletting for Rakta/Pitta diseases).",
+    "chunkIndex": 5,
+    "keywords": [
+      "Panchakarma",
+      "Shodhana",
+      "Vamana",
+      "Virechana",
+      "Basti",
+      "Nasya",
+      "Detox"
+    ],
+    "metadata": {
+      "section": "Sutrasthana",
+      "chapter": "Chapter 14: Svedavidhi Adhyaya",
+      "sourceTitle": "Sushruta Samhita"
+    },
+    "_id": "de94b729-fc9c-4791-a1ba-8054139b9fa1",
+    "createdAt": "2026-11-27T15:49:36.504Z",
+    "updatedAt": "2026-11-27T15:49:36.504Z"
+  },
+  {
+    "documentId": "458d3e74-b3bd-466b-9b02-e9b87efbd133",
+    "chunkText": "Dravyaguna Herbology (Rasa, Guna, Virya, Vipaka): Every medicinal botanical exerts therapeutic effects through five energetic attributes: Rasa (initial taste on tongue - Sweet, Sour, Salty, Pungent, Bitter, Astringent), Guna (twenty physical qualities like Light, Heavy, Unctuous, Dry), Virya (thermodynamic potency - Cold or Hot), Vipaka (post-digestive transformation - Sweet, Sour, or Pungent), and Prabhava (specific unexplained pharmacological action).",
+    "chunkIndex": 6,
+    "keywords": [
+      "Dravyaguna",
+      "Rasa",
+      "Guna",
+      "Virya",
+      "Vipaka",
+      "Prabhava",
+      "Herbs"
+    ],
+    "metadata": {
+      "section": "Sutrasthana",
+      "chapter": "Chapter 26: Atreya Bhadrakapyiya Adhyaya",
+      "sourceTitle": "Charaka Samhita"
+    },
+    "_id": "a1d747da-ce38-4140-bd2a-afd00c0f369d",
+    "createdAt": "2026-11-27T15:49:36.505Z",
+    "updatedAt": "2026-11-27T15:49:36.505Z"
+  },
+  {
+    "documentId": "458d3e74-b3bd-466b-9b02-e9b87efbd133",
+    "chunkText": "Pathya-Apathya & Viruddha Ahara (Food Synergy): Food consumed in harmony with bodily constitution and seasonal conditions is called Pathya; that which fosters disease is Apathya. Incompatible food combinations (Viruddha Ahara)—such as mixing fish with milk, equal parts honey and ghee, or eating sour citrus fruits with hot dairy—induce cellular toxicity, allergic hypersensitivity, and skin eruptions.",
+    "chunkIndex": 7,
+    "keywords": [
+      "Pathya",
+      "Apathya",
+      "Viruddha Ahara",
+      "Food combinations",
+      "Nutrition",
+      "Diet"
+    ],
+    "metadata": {
+      "section": "Sutrasthana",
+      "chapter": "Chapter 27: Annapanavidhi Adhyaya",
+      "sourceTitle": "Charaka Samhita"
+    },
+    "_id": "175dcea0-e1e3-44f3-afad-4f872243c84f",
+    "createdAt": "2026-11-27T15:49:36.505Z",
+    "updatedAt": "2026-11-27T15:49:36.505Z"
   }
 ]

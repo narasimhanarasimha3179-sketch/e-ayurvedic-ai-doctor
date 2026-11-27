@@ -22,10 +22,10 @@
 | **15. AI Clinical Safety & Emergency Detection** | Completed | Completed | Completed | Completed | Completed | Passed | Red-flag medical emergency detector |
 | **16. Multilingual Engine (EN, HI, KN)** | Completed | Completed | Completed | Completed | Completed | Passed | Native English, Hindi, Kannada |
 | **17. Interactive Prakriti Assessment Engine** | Completed | Completed | Completed | Completed | Completed | Passed | 8-dimension scoring & dosha gauges |
-| **18. AI Symptom Checker & Triage** | Completed | Completed | Completed | Completed | Completed | Passed | Severity/duration triage & dosha mapping |
-| **19. Ayurvedic Medicine Knowledge Directory** | Completed | Completed | Completed | Completed | Completed | Passed | Classical monographs & contraindications |
-| **20. Vision-Based Medicinal Plant Identifier** | Completed | Completed | Completed | Completed | Completed | Passed | Photo upload & Dravyaguna properties |
-| **21. Diet, Dinacharya & Lifestyle Guides** | Completed | Completed | Completed | Completed | Completed | Passed | Dinacharya & Ritucharya articles |
+| **18. AI Symptom Checker & Triage** | Completed | Completed | Completed | Completed | Completed | Passed | Dynamic mild/moderate/severe triage |
+| **19. Ayurvedic Medicine Knowledge Directory** | Completed | Completed | Completed | Completed | Completed | Passed | 14+ Classical monographs & indications |
+| **20. Vision-Based Medicinal Plant Identifier** | Completed | Completed | Completed | Completed | Completed | Passed | Live camera scanner & leaf reticle |
+| **21. Diet, Dinacharya & Lifestyle Guides** | Completed | Completed | Completed | Completed | Completed | Passed | 6 Research Dinacharya/Ritucharya guides |
 | **22. Multi-channel Notification System** | Completed | Completed | Completed | Completed | Completed | Passed | In-app alerts & appointment reminders |
 | **23. Razorpay Consultation Payment Gateway** | Completed | Completed | Completed | Completed | Completed | Passed | Order creation & verified signature flow |
 | **24. Admin Analytics & System Audit Logs** | Completed | Completed | Completed | Completed | Completed | Passed | Real computed counts & security audit |
@@ -34,3 +34,8 @@
 | **27. DPDP / Telemedicine Privacy & Security** | Completed | Completed | Completed | Completed | Completed | Passed | DPDP & Telemedicine compliance |
 | **28. Automated Testing & Verification Suite** | Completed | Completed | Completed | Completed | Completed | Passed | 100% Unit & Integration test coverage |
 | **29. Production Build & Deployment Pipeline** | Completed | Completed | Completed | Completed | Completed | Passed | Complete guides in DEPLOYMENT.md |
+| **30. Ayurvedic Medicine E-Commerce Store** | Completed | Completed | Completed | Completed | Completed | Passed | Cart drawer, pricing, COD/UPI, invoices |
+| **31. Live Camera Leaf & Botanical Scanner** | Completed | Completed | Completed | Completed | Completed | Passed | Viewfinder, reticle, leaf morphology |
+| **32. Dynamic Multi-Tier Symptom Triage** | Completed | Completed | Completed | Completed | Completed | Passed | Low (tea/home), Mid (classical), High (ER) |
+| **33. Conversational AI Intent Engine** | Completed | Completed | Completed | Completed | Completed | Passed | Natural greeting handling & emergency triage |
+| **34. Distinguished Faculty Roster Expansion** | Completed | Completed | Completed | Completed | Completed | Passed | 6+ Verified Senior Specialists & HODs |

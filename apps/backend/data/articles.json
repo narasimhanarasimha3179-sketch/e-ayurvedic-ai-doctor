@@ -36,5 +36,85 @@
     "_id": "3618493c-e8ac-4c29-b306-39d612467a06",
     "createdAt": "2026-11-24T14:30:25.300Z",
     "updatedAt": "2026-11-24T14:30:25.300Z"
+  },
+  {
+    "title": "Agni and Ama: The Classical Science of Gut Microbiome and Metabolic Fire",
+    "slug": "agni-ama-gut-metabolism-science",
+    "content": "In Ayurveda, the digestive fire (**Jatharagni**) is regarded as the source of life, complexion, strength, and longevity (*Rogaah Sarvepi Mandagnau* - all diseases stem from sluggish Agni).\n\n### The Four States of Agni:\n• **Sama Agni (Balanced)**: Digests food comfortably within 3-4 hours without gas or burning.\n• **Vishama Agni (Irregular - Vata)**: Alternates unpredictably between ravenous hunger and loss of appetite with bloating.\n• **Tikshna Agni (Hyperactive - Pitta)**: Intense, burning hunger causing acid reflux, loose stools, and irritability if meals are delayed.\n• **Manda Agni (Sluggish - Kapha)**: Slow, heavy digestion, loss of taste, post-meal fatigue, and mucus accumulation.\n\nWhen Agni is impaired, unabsorbed food transforms into toxic cellular sludge known as **Ama**. Clearing Ama requires fasting (Langhana), sipping warm CCF tea, and chewing fresh ginger before meals.",
+    "excerpt": "Explore how ancient Ayurvedic concepts of Agni mirror modern gut microbiome science and metabolic health.",
+    "category": "nutrition",
+    "tags": [
+      "Agni",
+      "Ama",
+      "Gut Health",
+      "Microbiome",
+      "Digestion"
+    ],
+    "coverImageUrl": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=600",
+    "isPublished": true,
+    "language": "en",
+    "_id": "0fadd405-1ace-4cd6-b4b4-3e2556da2fae",
+    "createdAt": "2026-11-27T15:49:36.507Z",
+    "updatedAt": "2026-11-27T15:49:36.507Z"
+  },
+  {
+    "title": "Viruddha Ahara: Incompatible Food Combinations and Cellular Toxicity",
+    "slug": "viruddha-ahara-incompatible-foods",
+    "content": "Classical Ayurvedic texts (*Charaka Samhita Sutrasthana* Ch. 26) identify eighteen forms of **Viruddha Ahara** (incompatible foods) that disturb bodily tissues and impair immunity.\n\n### Critical Incompatible Combinations to Avoid:\n1. **Milk with Sour Fruits / Citrus**: Curdles milk proteins inside the stomach, producing toxic metabolic byproducts that trigger skin rashes and eczema.\n2. **Fish with Milk**: Both are sweet in post-digestive effect, but fish is heating (Ushna) while milk is cooling (Sheeta). This profound conflict vitiates blood (Rakta Dhatu).\n3. **Equal Quantities of Honey and Ghee**: Honey is heating and scraping, whereas ghee is cooling and building. In equal proportions, they produce opposing thermodynamic shock in cellular tissues.\n4. **Heating Honey**: Raw honey heated above 40°C chemically degrades into toxic sticky molecules that clog micro-channels.\n5. **Curd (Yogurt) at Night**: Curd obstructs bodily channels (*Abhishyandi*) and aggravates Kapha when consumed after sunset.",
+    "excerpt": "Learn the classical rules of food synergy to prevent hidden metabolic toxins, skin flare-ups, and chronic digestive distress.",
+    "category": "nutrition",
+    "tags": [
+      "Viruddha Ahara",
+      "Food Synergy",
+      "Toxins",
+      "Dietary Rules",
+      "Skin"
+    ],
+    "coverImageUrl": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600",
+    "isPublished": true,
+    "language": "en",
+    "_id": "e8e723b2-1c29-4c29-a9c0-bc5189a6342e",
+    "createdAt": "2026-11-27T15:49:36.508Z",
+    "updatedAt": "2026-11-27T15:49:36.508Z"
+  },
+  {
+    "title": "Sattvavajaya Chikitsa: Ayurvedic Psychotherapy and Mindful Mental Health",
+    "slug": "sattvavajaya-ayurvedic-psychotherapy",
+    "content": "While modern psychiatry often focuses solely on neurochemistry, Ayurveda classifies healthcare into three holistic therapies: Daivavyapashraya (spiritual), Yuktivyapashraya (pharmacological), and **Sattvavajaya Chikitsa** (mind control and psychotherapy).\n\n### Nourishing the Three Gunas of Mind:\n• **Sattva**: Purity, discernment, empathy, and mental tranquility.\n• **Rajas**: Passion, agitation, ambition, hyper-reactivity, and anxiety.\n• **Tamas**: Lethargy, depression, inertia, denial, and cognitive fog.\n\nSattvavajaya teaches withdrawing the senses from unhealthy stimuli (*Pratyahara*), practicing alternate nostril breathing (*Nadi Shodhana*), and utilizing **Medhya Rasayanas** (Brahmi, Shankhapushpi, Ashwagandha) to nourish brain and nervous tissue (*Majja Dhatu*).",
+    "excerpt": "An evidence-based exploration of Ayurvedic psychology, stress modulation, and cognitive wellness.",
+    "category": "mental-health",
+    "tags": [
+      "Mental Health",
+      "Psychology",
+      "Sattva",
+      "Stress",
+      "Meditation"
+    ],
+    "coverImageUrl": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600",
+    "isPublished": true,
+    "language": "en",
+    "_id": "d9729e3e-6ee6-4716-b43d-70983e670752",
+    "createdAt": "2026-11-27T15:49:36.510Z",
+    "updatedAt": "2026-11-27T15:49:36.510Z"
+  },
+  {
+    "title": "Panchakarma Decoded: The Five Classical Bio-Purification Protocols",
+    "slug": "panchakarma-five-detox-protocols-decoded",
+    "content": "Panchakarma is Ayurveda’s premier therapeutic detox protocol, designed to extract deep-seated toxins (Ama) from connective tissues and eliminate them through the body's natural channels.\n\n### The Three Sequential Phases:\n1. **Purva Karma (Preparatory Phase)**: Includes **Snehana** (internal and external oleation with medicated ghee) and **Swedana** (herbal steam sweating) to loosen toxins and mobilize them toward the digestive tract.\n2. **Pradhana Karma (The Five Core Actions)**:\n   • **Vamana**: Therapeutic induced emesis targeting aggravated Kapha disorders.\n   • **Virechana**: Controlled herbal purgation targeting Pitta in the liver and gallbladder.\n   • **Basti**: Medicated herbal oil and decoction enemas; the undisputed master therapy for all Vata ailments.\n   • **Nasya**: Medicated drops administered through nostrils for brain, sinus, and sensory clarity.\n   • **Raktamokshana**: Therapeutic bloodletting for severe dermatological and vascular toxicities.\n3. **Paschat Karma (Post-Care Regimen)**: The gentle dietary reintroduction (*Samsarjana Krama*) starting with warm rice water (Manda) and progressing to hearty Khichdi to rekindle digestive fire.",
+    "excerpt": "A comprehensive medical guide to classical Ayurvedic Panchakarma detoxification and cellular rejuvenation.",
+    "category": "panchakarma",
+    "tags": [
+      "Panchakarma",
+      "Detoxification",
+      "Rejuvenation",
+      "Therapies",
+      "Vata"
+    ],
+    "coverImageUrl": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600",
+    "isPublished": true,
+    "language": "en",
+    "_id": "60512926-ff0e-418f-9cca-303c17304b77",
+    "createdAt": "2026-11-27T15:49:36.510Z",
+    "updatedAt": "2026-11-27T15:49:36.510Z"
   }
 ]

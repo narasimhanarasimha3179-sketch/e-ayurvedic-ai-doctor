@@ -2,46 +2,179 @@ const APP_NAME = 'E-Ayurvedic AI Doctor System';
 const API_VERSION = 'v1';
 
 const MEDICAL_SAFETY_DISCLAIMER =
-  'IMPORTANT MEDICAL NOTICE: This AI system is an educational and wellness reference tool developed under classical Ayurvedic literature principles. It is NOT a substitute for professional clinical medical evaluation, in-person diagnosis, or emergency healthcare. If you are experiencing severe, acute, or life-threatening symptoms, immediately contact emergency medical services or proceed to the nearest hospital.';
+  'IMPORTANT MEDICAL NOTICE: This AI system is an educational and wellness reference tool developed under classical Ayurvedic literature principles. It is NOT a substitute for professional clinical medical evaluation, in-person diagnosis, or emergency healthcare. If you are experiencing severe, acute, or life-threatening symptoms, immediately contact emergency medical services (108/112 in India, 911 in USA) or proceed to the nearest hospital.';
 
 const DOSHAS = ['Vata', 'Pitta', 'Kapha'];
 
+const RASA_TYPES = [
+  'Madhura (Sweet)',
+  'Amla (Sour)',
+  'Lavana (Salty)',
+  'Katu (Pungent)',
+  'Tikta (Bitter)',
+  'Kashaya (Astringent)',
+];
+
 const EMERGENCY_KEYWORDS = [
   'chest pain',
+  'chest heaviness',
+  'chest pressure',
+  'chest tightness',
+  'pain in chest',
+  'pain in my chest',
+  'heart pain',
   'heart attack',
+  'cardiac arrest',
   'severe breathing difficulty',
+  'difficulty breathing',
+  'trouble breathing',
+  'hard to breathe',
+  'cannot breathe',
+  "can't breathe",
   'shortness of breath',
+  'breathless',
   'unconscious',
+  'passed out',
+  'loss of consciousness',
+  'fainting',
+  'blackout',
   'stroke',
+  'facial droop',
+  'slurred speech',
   'paralysis',
+  'numbness in arm',
   'severe bleeding',
+  'heavy bleeding',
   'hemorrhage',
-  'poisoning',
-  'seizure',
-  'convulsion',
-  'anaphylaxis',
-  'severe allergic reaction',
-  'suicidal ideation',
+  'bleeding profusely',
   'coughing blood',
   'vomiting blood',
+  'blood in stool',
+  'poisoning',
+  'consumed poison',
+  'snake bite',
+  'scorpion sting',
+  'seizure',
+  'convulsion',
+  'fits',
+  'epilepsy attack',
+  'anaphylaxis',
+  'severe allergic reaction',
+  'throat closing',
+  'throat swelling',
+  'suicidal ideation',
+  'suicide',
+  'severe head injury',
+  'high fever with convulsion',
 ];
 
 function detectEmergencySymptoms(text) {
-  if (!text) return { isEmergency: false, matchedKeywords: [] };
-  const lower = text.toLowerCase();
-  const matched = [];
-  for (const kw of EMERGENCY_KEYWORDS) {
-    if (lower.includes(kw)) matched.push(kw);
+  if (!text || typeof text !== 'string') {
+    return { isEmergency: false, matchedKeywords: [] };
   }
-  if (matched.length > 0) {
+
+  const clean = text.toLowerCase().trim();
+  const matchedKeywords = [];
+  let category = 'general';
+
+  // 1. Cardiovascular / Chest Pain
+  const chestPainRegex =
+    /(chest|heart|cardiac|angina|left arm).*(pain|pressure|tightness|burning|heaviness|discomfort|crushing|squeezing|ache)/i;
+  const painInChestRegex =
+    /(pain|pressure|tightness|burning|heaviness|discomfort|crushing|squeezing|ache).*(chest|heart|cardiac)/i;
+  const severeChestRegex =
+    /(severe|acute|sharp|crushing|bad|terrible|extreme|unbearable).*(chest|heart)/i;
+
+  if (
+    clean.includes('chest pain') ||
+    clean.includes('heart pain') ||
+    clean.includes('heart attack') ||
+    clean.includes('cardiac arrest') ||
+    chestPainRegex.test(clean) ||
+    painInChestRegex.test(clean) ||
+    severeChestRegex.test(clean)
+  ) {
+    matchedKeywords.push('chest pain');
+    category = 'cardiovascular';
+  }
+
+  // 2. Severe Respiratory Patterns
+  const respiratoryRegex =
+    /(cannot|can't|unable to|hard to|difficult to|struggling to)\s+(breathe|take breath)/i;
+  const severeBreathRegex =
+    /(severe|acute|extreme|trouble|difficulty)\s+(breathing|shortness of breath|breathlessness)/i;
+
+  if (
+    clean.includes('shortness of breath') ||
+    clean.includes('cannot breathe') ||
+    clean.includes("can't breathe") ||
+    clean.includes('difficulty breathing') ||
+    clean.includes('breathless') ||
+    clean.includes('choking') ||
+    clean.includes('suffocating') ||
+    respiratoryRegex.test(clean) ||
+    severeBreathRegex.test(clean)
+  ) {
+    if (!matchedKeywords.includes('shortness of breath') && clean.includes('shortness of breath')) {
+      matchedKeywords.push('shortness of breath');
+    } else if (!matchedKeywords.includes('severe breathing difficulty')) {
+      matchedKeywords.push('severe breathing difficulty');
+    }
+    if (category === 'general') category = 'respiratory';
+  }
+
+  // 3. Neurological / Stroke / Loss of Consciousness
+  const neuroRegex =
+    /(stroke|facial droop|slurred speech|paralysis|unconscious|passed out|loss of consciousness|blackout|seizure|convulsion|epilepsy attack|fits)/i;
+  if (neuroRegex.test(clean)) {
+    if (clean.includes('stroke')) matchedKeywords.push('stroke');
+    else if (clean.includes('unconscious')) matchedKeywords.push('unconscious');
+    else if (clean.includes('seizure')) matchedKeywords.push('seizure');
+    else matchedKeywords.push('loss of consciousness');
+    if (category === 'general') category = 'neurological';
+  }
+
+  // 4. Hemorrhage / Poisoning / Severe Trauma / Anaphylaxis
+  const traumaRegex =
+    /(coughing blood|vomiting blood|blood in stool|severe bleeding|bleeding profusely|hemorrhage|poison|snake bite|scorpion sting|anaphylaxis|throat closing|throat swelling|suicide|suicidal)/i;
+  if (traumaRegex.test(clean)) {
+    if (clean.includes('bleeding')) matchedKeywords.push('severe bleeding');
+    else if (clean.includes('poison')) matchedKeywords.push('poisoning');
+    else matchedKeywords.push('acute trauma');
+    if (category === 'general') category = 'trauma';
+  }
+
+  // 5. Keyword list lookup
+  for (const keyword of EMERGENCY_KEYWORDS) {
+    if (clean.includes(keyword.toLowerCase()) && !matchedKeywords.includes(keyword)) {
+      matchedKeywords.push(keyword);
+    }
+  }
+
+  if (matchedKeywords.length > 0) {
+    let alertMessage = '';
+    if (category === 'cardiovascular') {
+      alertMessage = `🚨 CRITICAL ALERT: Chest pain, cardiac pressure, or heart symptoms detected (${matchedKeywords.join(
+        ', '
+      )}). Acute cardiovascular events can be life-threatening and require IMMEDIATE in-person emergency hospital care. Do NOT use Ayurvedic herbal remedies, powders, or hot drinks for chest distress. Immediately call 108/112 (India) or 911 (USA) or proceed to the nearest emergency room.`;
+    } else if (category === 'respiratory') {
+      alertMessage = `🚨 CRITICAL ALERT: Severe respiratory distress / difficulty breathing detected (${matchedKeywords.join(
+        ', '
+      )}). Acute breathlessness requires immediate oxygenation and emergency clinical evaluation. Call 108/112 (India) or 911 (USA) right away.`;
+    } else {
+      alertMessage = `🚨 CRITICAL ALERT: Your query contains potential red-flag medical signs (${matchedKeywords.join(
+        ', '
+      )}). Ayurvedic remedies and home treatments are NOT safe for acute medical emergencies. Please immediately call emergency services (108/112 in India, 911 in USA) or go to an emergency room right away.`;
+    }
+
     return {
       isEmergency: true,
-      matchedKeywords: matched,
-      alertMessage: `CRITICAL ALERT: Your query contains potential red-flag medical signs (${matched.join(
-        ', '
-      )}). Ayurvedic remedies and home treatments are NOT safe for acute medical emergencies. Please immediately call emergency services (108/112 in India, 911 in USA) or go to an emergency room right away.`,
+      matchedKeywords,
+      alertMessage,
+      category,
     };
   }
+
   return { isEmergency: false, matchedKeywords: [] };
 }
 
@@ -99,79 +232,90 @@ const PRAKRITI_QUESTIONS = [
   {
     id: 'sleep_pattern',
     category: 'physiological',
-    question: 'What is your typical sleep pattern?',
+    question: 'What is the nature and depth of your typical sleep?',
     options: [
-      { optionId: 'v6', text: 'Light, interrupted sleep, light sleeper, prone to insomnia or vivid dreams', dosha: 'Vata' },
-      { optionId: 'p6', text: 'Moderate (6-7 hours), wake up alert, occasionally wake feeling warm', dosha: 'Pitta' },
-      { optionId: 'k6', text: 'Deep, heavy, uninterrupted sleep (8+ hours), slow to get out of bed', dosha: 'Kapha' },
+      { optionId: 'v6', text: 'Light, interrupted, vivid dreams, prone to waking up early', dosha: 'Vata' },
+      { optionId: 'p6', text: 'Moderate, sound 6-7 hours, passionate or adventurous dreams', dosha: 'Pitta' },
+      { optionId: 'k6', text: 'Deep, heavy, prolonged 8+ hours, difficulty waking up in the morning', dosha: 'Kapha' },
     ],
   },
   {
     id: 'mental_temperament',
     category: 'psychological',
-    question: 'Under stress or pressure, how do you tend to react?',
+    question: 'How does your mind typically respond to sudden stress or pressure?',
     options: [
-      { optionId: 'v7', text: 'Anxious, worried, overthinking, restless, nervous', dosha: 'Vata' },
-      { optionId: 'p7', text: 'Impatient, irritable, critical, passionate, frustrated', dosha: 'Pitta' },
-      { optionId: 'k7', text: 'Calm, patient, slow to react, occasionally withdrawn or complacent', dosha: 'Kapha' },
+      { optionId: 'v7', text: 'Anxiety, worry, racing thoughts, restlessness and indecision', dosha: 'Vata' },
+      { optionId: 'p7', text: 'Irritability, impatience, frustration, anger or critical reaction', dosha: 'Pitta' },
+      { optionId: 'k7', text: 'Calm, steady, slow to react, withdrawal or complacency', dosha: 'Kapha' },
     ],
   },
   {
     id: 'memory_learning',
-    category: 'psychological',
-    question: 'How do you learn and retain new information?',
+    category: 'behavioral',
+    question: 'How is your typical learning style and memory retention?',
     options: [
-      { optionId: 'v8', text: 'Quick to grasp, highly creative, but quick to forget details', dosha: 'Vata' },
-      { optionId: 'p8', text: 'Sharp, analytical, methodical intellect, excellent structured recall', dosha: 'Pitta' },
-      { optionId: 'k8', text: 'Takes time to learn, but once grasped, retained permanently', dosha: 'Kapha' },
+      { optionId: 'v8', text: 'Fast learner but quickly forgets; active, agile thinking', dosha: 'Vata' },
+      { optionId: 'p8', text: 'Sharp, analytical, logical, retains key concepts with clarity', dosha: 'Pitta' },
+      { optionId: 'k8', text: 'Slow to learn but retains permanently once grasped; steady memory', dosha: 'Kapha' },
     ],
   },
 ];
 
 function calculatePrakriti(answers) {
-  if (!answers || !answers.length) {
-    throw new Error('At least one answer is required to calculate Prakriti');
-  }
-
   let vataCount = 0;
   let pittaCount = 0;
   let kaphaCount = 0;
 
-  for (const a of answers) {
-    if (a.doshaImpact === 'Vata') vataCount++;
-    else if (a.doshaImpact === 'Pitta') pittaCount++;
-    else if (a.doshaImpact === 'Kapha') kaphaCount++;
+  if (Array.isArray(answers)) {
+    for (const a of answers) {
+      const d = a.doshaImpact || a.dosha;
+      if (d === 'Vata') vataCount++;
+      else if (d === 'Pitta') pittaCount++;
+      else if (d === 'Kapha') kaphaCount++;
+    }
+  } else if (answers && typeof answers === 'object') {
+    for (const q of PRAKRITI_QUESTIONS) {
+      const selectedOptionId = answers[q.id];
+      if (selectedOptionId) {
+        const match = q.options.find((opt) => opt.optionId === selectedOptionId);
+        if (match) {
+          if (match.dosha === 'Vata') vataCount++;
+          else if (match.dosha === 'Pitta') pittaCount++;
+          else if (match.dosha === 'Kapha') kaphaCount++;
+        }
+      }
+    }
   }
 
-  const total = answers.length;
+  const total = vataCount + pittaCount + kaphaCount || 1;
   const vataPercentage = Math.round((vataCount / total) * 100);
   const pittaPercentage = Math.round((pittaCount / total) * 100);
-  const kaphaPercentage = Math.max(0, 100 - (vataPercentage + pittaPercentage));
+  const kaphaPercentage = 100 - (vataPercentage + pittaPercentage);
 
   const scores = [
-    { dosha: 'Vata', score: vataPercentage },
-    { dosha: 'Pitta', score: pittaPercentage },
-    { dosha: 'Kapha', score: kaphaPercentage },
+    { dosha: 'Vata', score: vataPercentage, count: vataCount },
+    { dosha: 'Pitta', score: pittaPercentage, count: pittaCount },
+    { dosha: 'Kapha', score: kaphaPercentage, count: kaphaCount },
   ].sort((a, b) => b.score - a.score);
 
   const top1 = scores[0];
   const top2 = scores[1];
-  const top3 = scores[2];
 
-  let primaryDosha;
-  let secondaryDosha;
+  let primaryDosha = top1.dosha;
+  let secondaryDosha = top2.dosha;
+  let constitutionType = 'Ekadoshaja';
 
-  if (top1.score - top3.score <= 10) {
-    primaryDosha = 'Tridoshic';
-  } else if (top1.score - top2.score <= 14) {
+  if (scores[0].score === scores[1].score && scores[1].score === scores[2].score) {
+    primaryDosha = 'Tridoshic (Sama Dosha)';
+    secondaryDosha = null;
+    constitutionType = 'Samadoshaja';
+  } else if (top1.score - top2.score <= 14 || top1.count === top2.count) {
     const pair = [top1.dosha, top2.dosha].sort().join('-');
     if (pair === 'Pitta-Vata' || pair === 'Vata-Pitta') primaryDosha = 'Vata-Pitta';
     else if (pair === 'Kapha-Pitta' || pair === 'Pitta-Kapha') primaryDosha = 'Pitta-Kapha';
     else primaryDosha = 'Vata-Kapha';
     secondaryDosha = top2.dosha;
-  } else {
-    primaryDosha = top1.dosha;
-    secondaryDosha = top2.dosha;
+    constitutionType = 'Dvidoshaja';
   }
 
   const characteristics = [];
@@ -223,6 +367,11 @@ function calculatePrakriti(answers) {
     );
   }
 
+  const recommendations = {
+    diet: dietaryGuidance.join(' '),
+    lifestyle: lifestyleGuidance.join(' '),
+  };
+
   return {
     vataScore: vataCount,
     pittaScore: pittaCount,
@@ -232,9 +381,11 @@ function calculatePrakriti(answers) {
     kaphaPercentage,
     primaryDosha,
     secondaryDosha,
+    constitutionType,
     characteristics,
     dietaryGuidance,
     lifestyleGuidance,
+    recommendations,
   };
 }
 
@@ -243,8 +394,10 @@ module.exports = {
   API_VERSION,
   MEDICAL_SAFETY_DISCLAIMER,
   DOSHAS,
+  RASA_TYPES,
   EMERGENCY_KEYWORDS,
-  detectEmergencySymptoms,
   PRAKRITI_QUESTIONS,
+  detectEmergencySymptoms,
   calculatePrakriti,
+  calculatePrakritiScore: calculatePrakriti,
 };

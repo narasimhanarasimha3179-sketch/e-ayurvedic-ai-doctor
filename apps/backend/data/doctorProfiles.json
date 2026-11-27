@@ -73,5 +73,224 @@
     "_id": "75cecf5d-684f-45c8-8075-d5fadbbcb009",
     "createdAt": "2026-11-24T14:30:25.050Z",
     "updatedAt": "2026-11-24T14:30:25.050Z"
+  },
+  {
+    "userId": "078b2ff5-95e6-4bd5-bb65-2b1bd64facde",
+    "medicalRegistrationNumber": "AYUSH-KAR-2008-1120",
+    "stateMedicalCouncil": "Karnataka Ayurvedic and Unani Practitioners Board",
+    "yearOfRegistration": 2008,
+    "qualifications": [
+      {
+        "degree": "BAMS",
+        "institution": "Government Ayurvedic Medical College, Bengaluru",
+        "year": 2007
+      },
+      {
+        "degree": "MD (Kayachikitsa)",
+        "institution": "National Institute of Ayurveda, Jaipur",
+        "year": 2011
+      },
+      {
+        "degree": "PhD (Ayurvedic Medicine)",
+        "institution": "Gujarat Ayurved University, Jamnagar",
+        "year": 2016
+      }
+    ],
+    "specializations": [
+      "Kayachikitsa (Internal Medicine)",
+      "Chronic Metabolic Disorders",
+      "Agni & Gut Pathology"
+    ],
+    "experienceYears": 16,
+    "bio": "Head of Department & Chief Consultant Physician with 16 years of clinical excellence in treating chronic metabolic syndrome, IBS, liver disorders, and autoimmune imbalances through classical Charaka protocols.",
+    "consultationFee": 500,
+    "languagesSpoken": [
+      "English",
+      "Kannada",
+      "Hindi",
+      "Sanskrit"
+    ],
+    "verificationStatus": "approved",
+    "averageRating": 4.9,
+    "totalRatings": 248,
+    "profileImageUrl": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400",
+    "designation": "Head of Department & Chief Consultant",
+    "hospitalAffiliation": "National Institute of Ayurvedic Sciences, Bengaluru",
+    "_id": "bd1c8d58-18a8-47af-b531-7299ec71fb09",
+    "createdAt": "2026-11-27T15:49:34.307Z",
+    "updatedAt": "2026-11-27T15:49:34.307Z"
+  },
+  {
+    "userId": "7dd8ee36-f31f-43df-8b79-598d43d81563",
+    "medicalRegistrationNumber": "AYUSH-MAH-2006-7782",
+    "stateMedicalCouncil": "Maharashtra Council of Indian Medicine, Mumbai",
+    "yearOfRegistration": 2006,
+    "qualifications": [
+      {
+        "degree": "BAMS",
+        "institution": "Podar Ayurvedic Medical College, Mumbai",
+        "year": 2005
+      },
+      {
+        "degree": "MD (Dravyaguna Vijnana)",
+        "institution": "Banaras Hindu University (BHU), Varanasi",
+        "year": 2009
+      },
+      {
+        "degree": "DSc (Pharmacognosy)",
+        "institution": "International Academy of Ayurveda",
+        "year": 2015
+      }
+    ],
+    "specializations": [
+      "Dravyaguna (Herbal Pharmacology)",
+      "Complex Chronic Illness",
+      "Formulation Design"
+    ],
+    "experienceYears": 18,
+    "bio": "Professor of Dravyaguna & Botanical Pharmacognosy. Renowned authority on single-herb therapies, classical shloka-based formulation matching, and herb-drug interaction safety.",
+    "consultationFee": 600,
+    "languagesSpoken": [
+      "English",
+      "Hindi",
+      "Marathi",
+      "Sanskrit"
+    ],
+    "verificationStatus": "approved",
+    "averageRating": 5,
+    "totalRatings": 312,
+    "profileImageUrl": "https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400",
+    "designation": "Professor & Chair of Dravyaguna Vijnana",
+    "hospitalAffiliation": "Ayurvedic Pharmacopoeia Research Hospital, Pune",
+    "_id": "d85ad27c-020a-41a2-a503-4d83d9d85426",
+    "createdAt": "2026-11-27T15:49:34.827Z",
+    "updatedAt": "2026-11-27T15:49:34.827Z"
+  },
+  {
+    "userId": "496021e0-c3b1-486d-8033-c2e992ba9651",
+    "medicalRegistrationNumber": "AYUSH-TN-2012-3391",
+    "stateMedicalCouncil": "Tamil Nadu Board of Indian Medicine, Chennai",
+    "yearOfRegistration": 2012,
+    "qualifications": [
+      {
+        "degree": "BAMS",
+        "institution": "Venkatramana Ayurveda College, Chennai",
+        "year": 2011
+      },
+      {
+        "degree": "MS (Prasuti Tantra & Stri Roga)",
+        "institution": "All India Institute of Ayurveda, New Delhi",
+        "year": 2015
+      }
+    ],
+    "specializations": [
+      "Prasuti Tantra & Stri Roga (Women Health)",
+      "PCOS & Hormonal Equilibrium",
+      "Garbha Sanskar"
+    ],
+    "experienceYears": 12,
+    "bio": "Senior Consultant in Women’s Holistic Health, PCOS reversal, thyroid balancing, and Garbha Sanskar pre-conception care with gentle, individualized doshic herbal therapies.",
+    "consultationFee": 450,
+    "languagesSpoken": [
+      "English",
+      "Tamil",
+      "Hindi",
+      "Kannada"
+    ],
+    "verificationStatus": "approved",
+    "averageRating": 4.8,
+    "totalRatings": 167,
+    "profileImageUrl": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400",
+    "designation": "Senior Consultant - Prasuti Tantra & Stri Roga",
+    "hospitalAffiliation": "Narayana Ayurvedic Wellness & Maternity Center, Chennai",
+    "_id": "58833fda-930c-43b2-af4b-d6c4df63a8cd",
+    "createdAt": "2026-11-27T15:49:35.325Z",
+    "updatedAt": "2026-11-27T15:49:35.325Z"
+  },
+  {
+    "userId": "798d50d7-1982-494e-97ed-847cd525f8dc",
+    "medicalRegistrationNumber": "AYUSH-DEL-2010-9923",
+    "stateMedicalCouncil": "Delhi Bharatiya Chikitsa Parishad, New Delhi",
+    "yearOfRegistration": 2010,
+    "qualifications": [
+      {
+        "degree": "BAMS",
+        "institution": "Ayurvedic & Unani Tibbia College, Karol Bagh, Delhi",
+        "year": 2009
+      },
+      {
+        "degree": "MS (Shalya Tantra)",
+        "institution": "National Institute of Ayurveda, Jaipur",
+        "year": 2013
+      },
+      {
+        "degree": "Fellowship in Marma Chikitsa",
+        "institution": "Kottakkal Arya Vaidya Sala",
+        "year": 2017
+      }
+    ],
+    "specializations": [
+      "Shalya Tantra (Surgical & Orthopaedic)",
+      "Marma Therapy & Sports Injuries",
+      "Spine & Sciatica"
+    ],
+    "experienceYears": 14,
+    "bio": "Associate Professor & Marma Chikitsa Specialist specializing in non-invasive spine care, slip disc, sciatica management, frozen shoulder, and sports injury rehabilitation.",
+    "consultationFee": 550,
+    "languagesSpoken": [
+      "English",
+      "Hindi",
+      "Punjabi"
+    ],
+    "verificationStatus": "approved",
+    "averageRating": 4.9,
+    "totalRatings": 215,
+    "profileImageUrl": "https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400",
+    "designation": "Associate Professor & Marma Chikitsa Specialist",
+    "hospitalAffiliation": "Vaidya Ratnam Orthopaedic & Marma Center, New Delhi",
+    "_id": "64250b7f-fb36-410e-b48d-5bfd5bb3e4a0",
+    "createdAt": "2026-11-27T15:49:35.913Z",
+    "updatedAt": "2026-11-27T15:49:35.913Z"
+  },
+  {
+    "userId": "406eea88-6dec-4b60-8a32-674735ccfb40",
+    "medicalRegistrationNumber": "AYUSH-KER-2015-6614",
+    "stateMedicalCouncil": "Travancore-Cochin Medical Council, Kerala",
+    "yearOfRegistration": 2015,
+    "qualifications": [
+      {
+        "degree": "BAMS",
+        "institution": "Vaidyaratnam P.S. Varier Ayurveda College, Kottakkal",
+        "year": 2014
+      },
+      {
+        "degree": "MD (Kayachikitsa - Twak Roga)",
+        "institution": "Government Ayurveda College, Thiruvananthapuram",
+        "year": 2018
+      }
+    ],
+    "specializations": [
+      "Twak Roga (Ayurvedic Dermatology)",
+      "Psoriasis & Eczema Management",
+      "Raktamokshana"
+    ],
+    "experienceYears": 9,
+    "bio": "Ayurvedic Dermatologist with specialized training from Kottakkal in treating persistent psoriasis, lichen planus, eczema, and severe allergic dermatitis through blood purification (Rakta Shodhana) and external Lepas.",
+    "consultationFee": 400,
+    "languagesSpoken": [
+      "English",
+      "Malayalam",
+      "Hindi",
+      "Tamil"
+    ],
+    "verificationStatus": "approved",
+    "averageRating": 4.8,
+    "totalRatings": 139,
+    "profileImageUrl": "https://images.unsplash.com/photo-1594824813589-3d14902b4d96?w=400",
+    "designation": "Ayurvedic Dermatologist & Twak Roga Specialist",
+    "hospitalAffiliation": "Kottakkal Classical Dermatology Center, Kochi",
+    "_id": "54913ffa-821d-4da3-bd99-137fc8840d46",
+    "createdAt": "2026-11-27T15:49:36.481Z",
+    "updatedAt": "2026-11-27T15:49:36.481Z"
   }
 ]

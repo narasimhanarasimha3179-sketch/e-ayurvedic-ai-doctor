@@ -458,5 +458,1355 @@
     "_id": "97731bc3-a07d-401d-ab78-71ce4c9591d4",
     "createdAt": "2026-11-24T14:30:25.051Z",
     "updatedAt": "2026-11-24T14:30:25.051Z"
+  },
+  {
+    "doctorId": "bd1c8d58-18a8-47af-b531-7299ec71fb09",
+    "dayOfWeek": 1,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "b8015e7e-acb2-483b-8ba7-3131b8bd5350",
+    "createdAt": "2026-11-27T15:49:34.308Z",
+    "updatedAt": "2026-11-27T15:49:34.308Z"
+  },
+  {
+    "doctorId": "bd1c8d58-18a8-47af-b531-7299ec71fb09",
+    "dayOfWeek": 2,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "371e379c-9543-41c7-9ebf-2532c34ef135",
+    "createdAt": "2026-11-27T15:49:34.309Z",
+    "updatedAt": "2026-11-27T15:49:34.309Z"
+  },
+  {
+    "doctorId": "bd1c8d58-18a8-47af-b531-7299ec71fb09",
+    "dayOfWeek": 3,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "4092828d-31b8-4bfe-8cc4-337b58a63d9e",
+    "createdAt": "2026-11-27T15:49:34.310Z",
+    "updatedAt": "2026-11-27T15:49:34.310Z"
+  },
+  {
+    "doctorId": "bd1c8d58-18a8-47af-b531-7299ec71fb09",
+    "dayOfWeek": 4,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "425c1f90-5c98-4519-bc9c-bb545c3e7c4d",
+    "createdAt": "2026-11-27T15:49:34.310Z",
+    "updatedAt": "2026-11-27T15:49:34.310Z"
+  },
+  {
+    "doctorId": "bd1c8d58-18a8-47af-b531-7299ec71fb09",
+    "dayOfWeek": 5,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "aed1dc9c-b88b-44a4-a320-4a4f32d032bd",
+    "createdAt": "2026-11-27T15:49:34.311Z",
+    "updatedAt": "2026-11-27T15:49:34.311Z"
+  },
+  {
+    "doctorId": "bd1c8d58-18a8-47af-b531-7299ec71fb09",
+    "dayOfWeek": 6,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "4705580a-47f6-427b-9a24-74037db3b854",
+    "createdAt": "2026-11-27T15:49:34.312Z",
+    "updatedAt": "2026-11-27T15:49:34.312Z"
+  },
+  {
+    "doctorId": "d85ad27c-020a-41a2-a503-4d83d9d85426",
+    "dayOfWeek": 1,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "5c781cb0-eefb-430b-a287-33ef27f7628e",
+    "createdAt": "2026-11-27T15:49:34.828Z",
+    "updatedAt": "2026-11-27T15:49:34.828Z"
+  },
+  {
+    "doctorId": "d85ad27c-020a-41a2-a503-4d83d9d85426",
+    "dayOfWeek": 2,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "a1583c6b-0992-4f08-87c2-5bf07ed3d0d1",
+    "createdAt": "2026-11-27T15:49:34.829Z",
+    "updatedAt": "2026-11-27T15:49:34.829Z"
+  },
+  {
+    "doctorId": "d85ad27c-020a-41a2-a503-4d83d9d85426",
+    "dayOfWeek": 3,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "bab356cc-bfd1-4191-8d1f-94313b27990e",
+    "createdAt": "2026-11-27T15:49:34.829Z",
+    "updatedAt": "2026-11-27T15:49:34.829Z"
+  },
+  {
+    "doctorId": "d85ad27c-020a-41a2-a503-4d83d9d85426",
+    "dayOfWeek": 4,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "587bd80f-3ee9-45fc-92aa-92cb2f022e4f",
+    "createdAt": "2026-11-27T15:49:34.830Z",
+    "updatedAt": "2026-11-27T15:49:34.830Z"
+  },
+  {
+    "doctorId": "d85ad27c-020a-41a2-a503-4d83d9d85426",
+    "dayOfWeek": 5,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "aa18886a-9618-4fa8-8268-a08992d45709",
+    "createdAt": "2026-11-27T15:49:34.831Z",
+    "updatedAt": "2026-11-27T15:49:34.831Z"
+  },
+  {
+    "doctorId": "d85ad27c-020a-41a2-a503-4d83d9d85426",
+    "dayOfWeek": 6,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "689893b8-2727-4a44-ac7d-fb88ef811fdb",
+    "createdAt": "2026-11-27T15:49:34.832Z",
+    "updatedAt": "2026-11-27T15:49:34.832Z"
+  },
+  {
+    "doctorId": "58833fda-930c-43b2-af4b-d6c4df63a8cd",
+    "dayOfWeek": 1,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "7c43e42e-58fb-46be-8179-78cae55755a4",
+    "createdAt": "2026-11-27T15:49:35.326Z",
+    "updatedAt": "2026-11-27T15:49:35.326Z"
+  },
+  {
+    "doctorId": "58833fda-930c-43b2-af4b-d6c4df63a8cd",
+    "dayOfWeek": 2,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "0176f0bb-ab67-4d70-9042-48198558876f",
+    "createdAt": "2026-11-27T15:49:35.327Z",
+    "updatedAt": "2026-11-27T15:49:35.327Z"
+  },
+  {
+    "doctorId": "58833fda-930c-43b2-af4b-d6c4df63a8cd",
+    "dayOfWeek": 3,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "a8f900bf-b32a-40fd-bbe3-ae1490b084e9",
+    "createdAt": "2026-11-27T15:49:35.328Z",
+    "updatedAt": "2026-11-27T15:49:35.328Z"
+  },
+  {
+    "doctorId": "58833fda-930c-43b2-af4b-d6c4df63a8cd",
+    "dayOfWeek": 4,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "96558217-ef5e-44fa-84ef-9bab58f3d9fe",
+    "createdAt": "2026-11-27T15:49:35.329Z",
+    "updatedAt": "2026-11-27T15:49:35.329Z"
+  },
+  {
+    "doctorId": "58833fda-930c-43b2-af4b-d6c4df63a8cd",
+    "dayOfWeek": 5,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "0aaac852-0f4b-4a1c-9c18-fbd97e8705ee",
+    "createdAt": "2026-11-27T15:49:35.329Z",
+    "updatedAt": "2026-11-27T15:49:35.329Z"
+  },
+  {
+    "doctorId": "58833fda-930c-43b2-af4b-d6c4df63a8cd",
+    "dayOfWeek": 6,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "aa62cb8d-18a1-4991-b129-55cbd62a713e",
+    "createdAt": "2026-11-27T15:49:35.330Z",
+    "updatedAt": "2026-11-27T15:49:35.330Z"
+  },
+  {
+    "doctorId": "64250b7f-fb36-410e-b48d-5bfd5bb3e4a0",
+    "dayOfWeek": 1,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "6f4c93ee-b508-4708-9521-7ad1ad2729a3",
+    "createdAt": "2026-11-27T15:49:35.914Z",
+    "updatedAt": "2026-11-27T15:49:35.914Z"
+  },
+  {
+    "doctorId": "64250b7f-fb36-410e-b48d-5bfd5bb3e4a0",
+    "dayOfWeek": 2,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "0ee9b5ab-7e74-4336-b0bf-94825a7b38bc",
+    "createdAt": "2026-11-27T15:49:35.915Z",
+    "updatedAt": "2026-11-27T15:49:35.915Z"
+  },
+  {
+    "doctorId": "64250b7f-fb36-410e-b48d-5bfd5bb3e4a0",
+    "dayOfWeek": 3,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "50c0475c-8ad3-46c1-9422-2297b0df956b",
+    "createdAt": "2026-11-27T15:49:35.916Z",
+    "updatedAt": "2026-11-27T15:49:35.916Z"
+  },
+  {
+    "doctorId": "64250b7f-fb36-410e-b48d-5bfd5bb3e4a0",
+    "dayOfWeek": 4,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "29bb405a-ee2a-4f09-95df-d19711f7bd8a",
+    "createdAt": "2026-11-27T15:49:35.917Z",
+    "updatedAt": "2026-11-27T15:49:35.917Z"
+  },
+  {
+    "doctorId": "64250b7f-fb36-410e-b48d-5bfd5bb3e4a0",
+    "dayOfWeek": 5,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "05de93ee-6779-4f40-8e33-0a432111b219",
+    "createdAt": "2026-11-27T15:49:35.918Z",
+    "updatedAt": "2026-11-27T15:49:35.918Z"
+  },
+  {
+    "doctorId": "64250b7f-fb36-410e-b48d-5bfd5bb3e4a0",
+    "dayOfWeek": 6,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "0095987d-af19-4e8e-8e68-242a41417843",
+    "createdAt": "2026-11-27T15:49:35.919Z",
+    "updatedAt": "2026-11-27T15:49:35.919Z"
+  },
+  {
+    "doctorId": "54913ffa-821d-4da3-bd99-137fc8840d46",
+    "dayOfWeek": 1,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "da9d6fa8-5f2e-4598-95d7-e6005ad13a95",
+    "createdAt": "2026-11-27T15:49:36.481Z",
+    "updatedAt": "2026-11-27T15:49:36.481Z"
+  },
+  {
+    "doctorId": "54913ffa-821d-4da3-bd99-137fc8840d46",
+    "dayOfWeek": 2,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "90275fa5-33e6-49bc-8c5e-ea51e21f5159",
+    "createdAt": "2026-11-27T15:49:36.482Z",
+    "updatedAt": "2026-11-27T15:49:36.482Z"
+  },
+  {
+    "doctorId": "54913ffa-821d-4da3-bd99-137fc8840d46",
+    "dayOfWeek": 3,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "f27b35ac-a7e3-49f6-ae9b-6bc7c9ed1c28",
+    "createdAt": "2026-11-27T15:49:36.483Z",
+    "updatedAt": "2026-11-27T15:49:36.483Z"
+  },
+  {
+    "doctorId": "54913ffa-821d-4da3-bd99-137fc8840d46",
+    "dayOfWeek": 4,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "98a10098-9fc8-4b98-9c79-6d85ab2bdffd",
+    "createdAt": "2026-11-27T15:49:36.483Z",
+    "updatedAt": "2026-11-27T15:49:36.483Z"
+  },
+  {
+    "doctorId": "54913ffa-821d-4da3-bd99-137fc8840d46",
+    "dayOfWeek": 5,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "9956f97b-24ec-4230-9842-b557bdaa3be6",
+    "createdAt": "2026-11-27T15:49:36.484Z",
+    "updatedAt": "2026-11-27T15:49:36.484Z"
+  },
+  {
+    "doctorId": "54913ffa-821d-4da3-bd99-137fc8840d46",
+    "dayOfWeek": 6,
+    "timeSlots": [
+      {
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "15:00",
+        "endTime": "15:30",
+        "maxPatients": 1
+      },
+      {
+        "startTime": "16:00",
+        "endTime": "16:30",
+        "maxPatients": 1
+      }
+    ],
+    "isActive": true,
+    "_id": "a905881f-600c-42ae-9c22-60ae8bc8753c",
+    "createdAt": "2026-11-27T15:49:36.484Z",
+    "updatedAt": "2026-11-27T15:49:36.484Z"
   }
 ]
