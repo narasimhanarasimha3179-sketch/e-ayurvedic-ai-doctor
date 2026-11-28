@@ -104,6 +104,26 @@ window.DoctorsPage = {
     this.renderDoctors(filtered);
   },
 
+  getDoctorFallbackAvatar(firstName = '', lastName = '') {
+    const fn = (firstName || 'Doctor').trim();
+    const ln = (lastName || '').trim();
+    const initials = `${fn[0] || 'D'}${ln[0] || 'R'}`.toUpperCase();
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+      <defs>
+        <linearGradient id="grad_${initials}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1b5e20"/>
+          <stop offset="100%" stop-color="#2e7d32"/>
+        </linearGradient>
+      </defs>
+      <rect width="120" height="120" rx="16" fill="url(#grad_${initials})"/>
+      <circle cx="60" cy="50" r="32" fill="#ffffff" fill-opacity="0.18"/>
+      <text x="60" y="55" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="28" font-weight="800" fill="#ffffff" text-anchor="middle" dominant-baseline="central">${initials}</text>
+      <rect x="20" y="90" width="80" height="20" rx="10" fill="#ffffff" fill-opacity="0.25"/>
+      <text x="60" y="103" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">AYUSH RMP</text>
+    </svg>`;
+    return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  },
+
   renderDoctors(list) {
     const container = document.getElementById('doctors-grid-container');
     if (!container) return;
@@ -128,9 +148,10 @@ window.DoctorsPage = {
         <div>
           <div class="flex gap-4 items-start mb-4">
             <img
-              src="${doc.profileImageUrl || 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400'}"
+              src="${doc.profileImageUrl || this.getDoctorFallbackAvatar(doc.firstName, doc.lastName)}"
               alt="${doc.firstName} ${doc.lastName}"
-              style="width: 90px; height: 90px; border-radius: 12px; object-fit: cover; border: 2px solid #e2e8e3;"
+              onerror="this.onerror=null; this.src=DoctorsPage.getDoctorFallbackAvatar('${(doc.firstName || '').replace(/'/g, "\\'")}', '${(doc.lastName || '').replace(/'/g, "\\'")}');"
+              style="width: 90px; height: 90px; border-radius: 12px; object-fit: cover; border: 2px solid #e2e8e3; background: #e8f5e9;"
             />
             <div style="flex: 1;">
               <div class="flex justify-between items-start flex-wrap gap-1">
@@ -213,13 +234,21 @@ window.DoctorsPage = {
     modalArea.innerHTML = `
       <div class="modal-overlay" onclick="if(event.target === this) this.remove()">
         <div class="modal-content" style="max-width: 620px;">
-          <div class="flex justify-between items-start mb-4">
-            <div>
-              <span class="badge badge-success" style="font-size: 11px;">Instant Video Slot</span>
-              <h2 style="font-size: 20px; font-weight: 800; color: #1b5e20; margin-top: 4px;">
-                Book Appointment: ${doc.firstName} ${doc.lastName}
-              </h2>
-              <div style="font-size: 12px; color: #b45309; font-weight: 600;">${doc.designation || 'Consultant'}</div>
+          <div class="flex justify-between items-start mb-4 gap-3">
+            <div class="flex items-center gap-3">
+              <img
+                src="${doc.profileImageUrl || this.getDoctorFallbackAvatar(doc.firstName, doc.lastName)}"
+                alt="${doc.firstName}"
+                onerror="this.onerror=null; this.src=DoctorsPage.getDoctorFallbackAvatar('${(doc.firstName || '').replace(/'/g, "\\'")}', '${(doc.lastName || '').replace(/'/g, "\\'")}');"
+                style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; border: 1.5px solid #2e7d32; background: #e8f5e9;"
+              />
+              <div>
+                <span class="badge badge-success" style="font-size: 11px;">Verified Video Consultation</span>
+                <h2 style="font-size: 19px; font-weight: 800; color: #1b5e20; margin-top: 2px;">
+                  ${doc.firstName} ${doc.lastName}
+                </h2>
+                <div style="font-size: 12px; color: #b45309; font-weight: 600;">${doc.designation || 'Consultant'}</div>
+              </div>
             </div>
             <button class="btn btn-sm btn-outline" onclick="this.closest('.modal-overlay').remove()">✕</button>
           </div>

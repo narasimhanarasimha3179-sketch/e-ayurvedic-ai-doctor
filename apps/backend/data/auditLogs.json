@@ -369,5 +369,119 @@
     "_id": "6b1f27c2-9e2e-4522-ab7b-b72866609e20",
     "createdAt": "2026-11-28T03:00:40.755Z",
     "updatedAt": "2026-11-28T03:00:40.755Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "a4101b45-0ea3-4c86-be21-dbc9b0ab1450",
+    "ipAddress": "127.0.0.1",
+    "timestamp": "2026-11-28T03:02:33.721Z",
+    "_id": "f034cebb-a36d-4d2b-9019-bf16efca87a1",
+    "createdAt": "2026-11-28T03:02:33.721Z",
+    "updatedAt": "2026-11-28T03:02:33.721Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "PATIENT_REGISTER",
+    "resourceType": "User",
+    "resourceId": "bbf081a6-4ca9-4a78-b71a-7ac36ddfc683",
+    "ipAddress": "127.0.0.1",
+    "timestamp": "2026-11-28T03:02:33.965Z",
+    "_id": "6dc63dd8-41af-4c5e-8bf4-003bb3948480",
+    "createdAt": "2026-11-28T03:02:33.965Z",
+    "updatedAt": "2026-11-28T03:02:33.965Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "0dae691d-2402-4156-a8da-9e0bcda32b2a",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "timestamp": "2026-11-28T03:45:40.489Z",
+    "_id": "058a9353-322e-4291-9046-47f0a697f6ef",
+    "createdAt": "2026-11-28T03:45:40.489Z",
+    "updatedAt": "2026-11-28T03:45:40.489Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "de992305-b50d-4ca0-a2ff-78d71f1fe9f8",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "timestamp": "2026-11-28T03:45:55.877Z",
+    "_id": "3cc3b7a3-0415-45a0-9295-f61bbe20bc0d",
+    "createdAt": "2026-11-28T03:45:55.877Z",
+    "updatedAt": "2026-11-28T03:45:55.877Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "a4101b45-0ea3-4c86-be21-dbc9b0ab1450",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "timestamp": "2026-11-28T03:46:13.955Z",
+    "_id": "2d4a004c-136d-441c-9125-e2e56bedbf86",
+    "createdAt": "2026-11-28T03:46:13.955Z",
+    "updatedAt": "2026-11-28T03:46:13.955Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "0dae691d-2402-4156-a8da-9e0bcda32b2a",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "timestamp": "2026-11-28T03:47:26.032Z",
+    "_id": "b74302b0-3b7f-48ad-bbf6-d56ddf6def7b",
+    "createdAt": "2026-11-28T03:47:26.032Z",
+    "updatedAt": "2026-11-28T03:47:26.032Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "a4101b45-0ea3-4c86-be21-dbc9b0ab1450",
+    "ipAddress": "127.0.0.1",
+    "timestamp": "2026-11-28T04:07:04.338Z",
+    "_id": "59ba6e1d-097c-4733-bd5f-e19abfaa54ed",
+    "createdAt": "2026-11-28T04:07:04.338Z",
+    "updatedAt": "2026-11-28T04:07:04.338Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "PATIENT_REGISTER",
+    "resourceType": "User",
+    "resourceId": "585d97da-8f13-4813-8d6c-f0afb47e67a7",
+    "ipAddress": "127.0.0.1",
+    "timestamp": "2026-11-28T04:07:05.160Z",
+    "_id": "1e43466f-e140-4364-9dd8-6300c75c17e1",
+    "createdAt": "2026-11-28T04:07:05.160Z",
+    "updatedAt": "2026-11-28T04:07:05.160Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "a4101b45-0ea3-4c86-be21-dbc9b0ab1450",
+    "ipAddress": "127.0.0.1",
+    "timestamp": "2026-11-28T04:31:51.494Z",
+    "_id": "a32e7bf0-399b-4558-a0b3-bf10bbdaca58",
+    "createdAt": "2026-11-28T04:31:51.494Z",
+    "updatedAt": "2026-11-28T04:31:51.494Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "PATIENT_REGISTER",
+    "resourceType": "User",
+    "resourceId": "1fa4a72c-b39e-42c4-9766-0353fc45afff",
+    "ipAddress": "127.0.0.1",
+    "timestamp": "2026-11-28T04:31:51.739Z",
+    "_id": "f46b3948-7829-4da3-968d-5bc63795b143",
+    "createdAt": "2026-11-28T04:31:51.739Z",
+    "updatedAt": "2026-11-28T04:31:51.739Z"
   }
 ]

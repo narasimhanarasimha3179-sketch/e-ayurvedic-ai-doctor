@@ -387,7 +387,13 @@ Instructions:
       lower.includes('anxiety') ||
       lower.includes('constipation') ||
       lower.includes('stiff') ||
-      lower.includes('ache')
+      lower.includes('ache') ||
+      lower.includes('numb') ||
+      lower.includes('tingl') ||
+      lower.includes('tremor') ||
+      lower.includes('sciatica') ||
+      lower.includes('dizz') ||
+      lower.includes('vertigo')
     ) {
       associatedDoshas.push('Vata');
     }
@@ -402,7 +408,12 @@ Instructions:
       lower.includes('heat') ||
       lower.includes('rash') ||
       lower.includes('redness') ||
-      lower.includes('anger')
+      lower.includes('anger') ||
+      lower.includes('ulcer') ||
+      lower.includes('thirst') ||
+      lower.includes('bleed') ||
+      lower.includes('micturit') ||
+      lower.includes('hot flash')
     ) {
       associatedDoshas.push('Pitta');
     }
@@ -416,7 +427,12 @@ Instructions:
       lower.includes('cold') ||
       lower.includes('congestion') ||
       lower.includes('nausea') ||
-      lower.includes('weight')
+      lower.includes('weight') ||
+      lower.includes('swell') ||
+      lower.includes('edema') ||
+      lower.includes('sugar') ||
+      lower.includes('diabet') ||
+      lower.includes('fatigue')
     ) {
       associatedDoshas.push('Kapha');
     }
@@ -425,28 +441,44 @@ Instructions:
       associatedDoshas.push('Vata-Pitta');
     }
 
-    // Identify affected channel
-    if (lower.includes('acid') || lower.includes('gas') || lower.includes('digest') || lower.includes('constipat') || lower.includes('bloat')) {
+    // Identify affected channel (Srotas)
+    if (lower.includes('acid') || lower.includes('gas') || lower.includes('digest') || lower.includes('constipat') || lower.includes('bloat') || lower.includes('ibs') || lower.includes('stool') || lower.includes('appetite') || lower.includes('ama')) {
       affectedSrotas.push('Annavaha Srotas (Digestive & Gastrointestinal Channel)');
     }
-    if (lower.includes('cough') || lower.includes('cold') || lower.includes('breath') || lower.includes('sinus')) {
-      affectedSrotas.push('Pranavaha Srotas (Respiratory Channel)');
+    if (lower.includes('cough') || lower.includes('cold') || lower.includes('breath') || lower.includes('sinus') || lower.includes('sneeze') || lower.includes('wheez')) {
+      affectedSrotas.push('Pranavaha Srotas (Cardiorespiratory Channel)');
     }
-    if (lower.includes('joint') || lower.includes('knee') || lower.includes('back') || lower.includes('stiff') || lower.includes('bone')) {
+    if (lower.includes('joint') || lower.includes('knee') || lower.includes('back') || lower.includes('stiff') || lower.includes('bone') || lower.includes('heel') || lower.includes('neck') || lower.includes('shoulder') || lower.includes('spine')) {
       affectedSrotas.push('Asthivaha & Sandhi Srotas (Musculoskeletal Channel)');
     }
-    if (lower.includes('insomnia') || lower.includes('sleep') || lower.includes('anxiety') || lower.includes('headache') || lower.includes('stress')) {
+    if (lower.includes('insomnia') || lower.includes('sleep') || lower.includes('anxiety') || lower.includes('headache') || lower.includes('stress') || lower.includes('brain') || lower.includes('mental')) {
       affectedSrotas.push('Manovaha & Majjavaha Srotas (Nervous & Mind Channel)');
     }
-    if (lower.includes('rash') || lower.includes('skin') || lower.includes('itching') || lower.includes('acne')) {
+    if (lower.includes('rash') || lower.includes('skin') || lower.includes('itching') || lower.includes('acne') || lower.includes('eczema') || lower.includes('pimple') || lower.includes('hair') || lower.includes('dandruff')) {
       affectedSrotas.push('Rasavaha & Raktavaha Srotas (Circulatory & Dermatological Channel)');
     }
+    if (lower.includes('urin') || lower.includes('thirst') || lower.includes('sugar') || lower.includes('diabet') || lower.includes('micturit') || lower.includes('prameha')) {
+      affectedSrotas.push('Mutravaha & Medovaha Srotas (Urinary & Metabolic Channel)');
+    }
+    if (lower.includes('period') || lower.includes('menstru') || lower.includes('pcos') || lower.includes('cramp') || lower.includes('uter') || lower.includes('hormon')) {
+      affectedSrotas.push('Artavavaha Srotas (Female Reproductive Channel)');
+    }
+    if (lower.includes('eye') || lower.includes('vision') || lower.includes('blur') || lower.includes('ear') || lower.includes('tinnitus') || lower.includes('mouth') || lower.includes('ulcer') || lower.includes('tongue')) {
+      affectedSrotas.push('Shiro-Indriya & Mukhavaha Srotas (Sensory Organs Channel)');
+    }
     if (affectedSrotas.length === 0) {
-      affectedSrotas.push('Rasavaha Srotas (Nutritive Channel)');
+      affectedSrotas.push('Rasavaha Srotas (Nutritive Plasma Channel)');
     }
 
     // =========================================================================
-    // 4. Tailored Multi-Tier Solutions Based on Severity and Condition Type
+    // 4. Chronicity Evaluation from Durations
+    // =========================================================================
+    const durations = symptoms.map((s) => (s.duration || '').toLowerCase());
+    const isChronic = durations.some((d) => d.includes('month') || d.includes('chronic'));
+    const isAcute = durations.some((d) => d.includes('24') || d.includes('acute'));
+
+    // =========================================================================
+    // 5. Tailored Multi-Tier Solutions Based on Severity, Duration and Conditions
     // =========================================================================
     let stageDescription = '';
     let urgency = '';
@@ -461,25 +493,25 @@ Instructions:
       urgency = 'Safe for home wellness care. Self-monitor for 3 to 5 days.';
 
       // Acidity / Digestion
-      if (lower.includes('acid') || lower.includes('heartburn') || lower.includes('digest') || lower.includes('gas') || lower.includes('bloat')) {
+      if (lower.includes('acid') || lower.includes('heartburn') || lower.includes('digest') || lower.includes('gas') || lower.includes('bloat') || lower.includes('belch') || lower.includes('appetite') || lower.includes('constipat')) {
         homeRemedies.push('Sip warm CCF Tea (equal parts Cumin, Coriander, Fennel seeds boiled in 2 cups water reduced to 1 cup) after meals.');
-        homeRemedies.push('Chew a slice of fresh ginger sprinkled with sendha namak (rock salt) 10 minutes before lunch.');
-        homeRemedies.push('For acidity: Drink 1 cup cold milk or coconut water with 1 tsp soaked fennel seeds.');
-        pathyaDiet.push('Warm moong dal soup, steamed vegetables, ripe sweet fruits, old basmati rice.');
-        apathyaAvoid.push('Excessive green chilies, deep-fried snacks, vinegar, curd at night, ice-cold water.');
+        homeRemedies.push('Chew a thin slice of fresh ginger sprinkled with sendha namak (rock salt) 10 minutes before meals.');
+        homeRemedies.push('For acidity: Drink 1 cup cold milk or tender coconut water with 1 tsp soaked fennel seeds.');
+        pathyaDiet.push('Warm moong dal soup, steamed bottle gourd, pomegranate, boiled unpolished rice.');
+        apathyaAvoid.push('Excessive green chilies, deep-fried foods, vinegar, curd at night, ice-cold water.');
       }
 
       // Joint / Body Pain
-      if (lower.includes('joint') || lower.includes('pain') || lower.includes('stiff') || lower.includes('knee') || lower.includes('back')) {
+      if (lower.includes('joint') || lower.includes('pain') || lower.includes('stiff') || lower.includes('knee') || lower.includes('back') || lower.includes('heel') || lower.includes('neck') || lower.includes('shoulder') || lower.includes('ache')) {
         homeRemedies.push('Perform gentle self-massage (Abhyanga) with warm sesame oil for 10 minutes, followed by a warm shower.');
         homeRemedies.push('Drink warm Golden Milk (turmeric + a pinch of black pepper in boiled milk) at bedtime.');
-        homeRemedies.push('Apply a warm dry ginger or salt fomentation compress to affected joints.');
-        pathyaDiet.push('Warm, unctuous cooked meals, garlic-infused warm milk, roasted sesame seeds.');
-        apathyaAvoid.push('Raw cabbage, cauliflower, rajma, cold refrigerated items.');
+        homeRemedies.push('Apply a warm dry ginger or rock salt fomentation compress to affected joints.');
+        pathyaDiet.push('Warm, unctuous cooked meals cooked with cow ghee, garlic-infused warm milk, roasted sesame.');
+        apathyaAvoid.push('Raw cabbage, cauliflower, cold refrigerated salads, heavy kidney beans (rajma).');
       }
 
       // Cough / Respiratory
-      if (lower.includes('cough') || lower.includes('cold') || lower.includes('congest') || lower.includes('sinus')) {
+      if (lower.includes('cough') || lower.includes('cold') || lower.includes('congest') || lower.includes('sinus') || lower.includes('throat') || lower.includes('sneeze')) {
         homeRemedies.push('Take 1 tsp fresh Tulsi juice with 1 tsp raw honey and a pinch of black pepper powder twice daily.');
         homeRemedies.push('Inhale steam infused with a pinch of carom seeds (Ajwain) or eucalyptus oil before sleep.');
         pathyaDiet.push('Warm soups with black pepper, garlic, ginger, and cumin.');
@@ -495,11 +527,35 @@ Instructions:
       }
 
       // Skin / Rashes
-      if (lower.includes('skin') || lower.includes('rash') || lower.includes('itching') || lower.includes('acne')) {
+      if (lower.includes('skin') || lower.includes('rash') || lower.includes('itching') || lower.includes('acne') || lower.includes('eczema') || lower.includes('pimple')) {
         homeRemedies.push('Apply fresh pure Aloe vera pulp directly to the irritated area for natural cooling.');
         homeRemedies.push('Wash the skin with water boiled with fresh Neem leaves.');
         pathyaDiet.push('Bitter and sweet vegetables, bottle gourd, cucumber, pomegranate.');
         apathyaAvoid.push('Excessive salt, sour pickles, fermented foods, direct midday sun exposure.');
+      }
+
+      // Metabolic / Thirst / Sugar / Urinary
+      if (lower.includes('urin') || lower.includes('thirst') || lower.includes('sugar') || lower.includes('diabet') || lower.includes('prameha')) {
+        homeRemedies.push('Drink 15ml fresh Amla juice with 1/2 tsp pure turmeric powder on an empty stomach every morning.');
+        homeRemedies.push('Soak 1 teaspoon Fenugreek (Methi) seeds in a glass of water overnight; chew the seeds and drink the water in the morning.');
+        pathyaDiet.push('Roasted barley (Yava), bitter gourd (Karela), Indian gooseberry (Amla), horsegram soup.');
+        apathyaAvoid.push('Sweets, refined flours (maida), sweetened beverages, deep-fried snacks, daytime napping.');
+      }
+
+      // Head / Eyes / Hair / Dizziness
+      if (lower.includes('eye') || lower.includes('vision') || lower.includes('hair') || lower.includes('dandruff') || lower.includes('dizz') || lower.includes('vertigo')) {
+        homeRemedies.push('Apply warm Bhringraj or Brahmi oil gently to the scalp and temples before bed.');
+        homeRemedies.push('Wash tired or burning eyes with cooled, sterile Triphala water.');
+        pathyaDiet.push('Cow ghee, soaked almonds, green leafy vegetables, sweet grapes.');
+        apathyaAvoid.push('Prolonged screen exposure in the dark, bright flickering lights, skipping meals.');
+      }
+
+      // Women's Health / Hormones
+      if (lower.includes('period') || lower.includes('menstru') || lower.includes('pcos') || lower.includes('cramp') || lower.includes('hormon')) {
+        homeRemedies.push('Apply a warm castor oil pack with a hot water bottle to the lower abdomen for 15 minutes.');
+        homeRemedies.push('Sip warm ginger-fennel infusion sweetened with a little organic jaggery.');
+        pathyaDiet.push('Warm cooked soups, iron-rich dates, black raisins, steamed greens.');
+        apathyaAvoid.push('Icy cold drinks, excessive sour foods, high caffeine intake.');
       }
 
       classicalFormulations.push('Triphala Churna (3g with warm water at bedtime for gentle cleansing)');
@@ -509,7 +565,7 @@ Instructions:
         '**Prasara / Sthana Samshraya Phase (Active Aggravation Stage)**: The doshas have overflowed from their primary sites into deeper bodily tissues (*Dhatus*), causing persistent functional disruption. Standardized classical Ayurvedic formulations (*Vati, Churna, Asava*) and a structured consultation are advised.';
       urgency = 'Schedule an online consultation with a verified Ayurvedic physician within 48 to 72 hours.';
 
-      if (lower.includes('acid') || lower.includes('heartburn') || lower.includes('digest') || lower.includes('gas') || lower.includes('bloat')) {
+      if (lower.includes('acid') || lower.includes('heartburn') || lower.includes('digest') || lower.includes('gas') || lower.includes('bloat') || lower.includes('belch') || lower.includes('appetite') || lower.includes('constipat')) {
         classicalFormulations.push('Avipattikar Churna: 3 to 5g with lukewarm water twice daily before meals.');
         classicalFormulations.push('Kamadudha Ras: 1 tablet twice daily to neutralize intense gastric heat.');
         classicalFormulations.push('Chitrakadi Vati: 1 tablet after meals to rekindle weakened digestive Agni.');
@@ -517,7 +573,7 @@ Instructions:
         apathyaAvoid.push('Fermented batter, pickles, tomatoes, alcohol, tobacco, spicy curries.');
       }
 
-      if (lower.includes('joint') || lower.includes('pain') || lower.includes('stiff') || lower.includes('knee') || lower.includes('back')) {
+      if (lower.includes('joint') || lower.includes('pain') || lower.includes('stiff') || lower.includes('knee') || lower.includes('back') || lower.includes('heel') || lower.includes('neck') || lower.includes('shoulder') || lower.includes('ache')) {
         classicalFormulations.push('Yograj Guggulu: 2 tablets twice daily after meals with warm water.');
         classicalFormulations.push('Maharasnadi Kwath: 20ml with 20ml warm water twice daily.');
         classicalFormulations.push('Mahanarayan Thailam / Dhanwantharam Thailam: Local application twice daily.');
@@ -525,7 +581,7 @@ Instructions:
         apathyaAvoid.push('Sleeping in air-conditioned cold drafts, dry heavy foods, prolonged sitting.');
       }
 
-      if (lower.includes('cough') || lower.includes('cold') || lower.includes('congest') || lower.includes('sinus')) {
+      if (lower.includes('cough') || lower.includes('cold') || lower.includes('congest') || lower.includes('sinus') || lower.includes('throat') || lower.includes('sneeze')) {
         classicalFormulations.push('Sitopaladi Churna: 3g mixed with honey and ghee twice daily.');
         classicalFormulations.push('Kanthakari Avaleha: 1 teaspoon twice daily for clearing bronchial mucus.');
         classicalFormulations.push('Anu Thailam: 2 drops in each nostril in the morning (Nasya therapy).');
@@ -541,12 +597,36 @@ Instructions:
         apathyaAvoid.push('Stimulating beverages, night shifts, late dinners.');
       }
 
-      if (lower.includes('skin') || lower.includes('rash') || lower.includes('itching') || lower.includes('acne')) {
+      if (lower.includes('skin') || lower.includes('rash') || lower.includes('itching') || lower.includes('acne') || lower.includes('eczema') || lower.includes('pimple')) {
         classicalFormulations.push('Kaishore Guggulu: 2 tablets twice daily with water.');
         classicalFormulations.push('Khadirarishta: 20ml twice daily after meals.');
         classicalFormulations.push('Nalpamaradi Thailam: External soothing application.');
         pathyaDiet.push('Bitter gourd (Karela), pointed gourd (Parwal), green leafy vegetables.');
         apathyaAvoid.push('Sea food, incompatible food combinations (milk + sour fruits), non-vegetarian diet.');
+      }
+
+      if (lower.includes('urin') || lower.includes('thirst') || lower.includes('sugar') || lower.includes('diabet') || lower.includes('prameha')) {
+        classicalFormulations.push('Chandraprabha Vati: 2 tablets twice daily with lukewarm water.');
+        classicalFormulations.push('Nishamalaki Churna: 3g with warm water before meals.');
+        classicalFormulations.push('Shilajitwadi Vati: 1 tablet in morning with milk.');
+        pathyaDiet.push('Barley, Jamun fruit, fenugreek, ridge gourd, bitter gourd.');
+        apathyaAvoid.push('White sugar, bakery sweets, carbonated sodas, heavy deep-fried items.');
+      }
+
+      if (lower.includes('eye') || lower.includes('vision') || lower.includes('hair') || lower.includes('dandruff') || lower.includes('dizz') || lower.includes('vertigo')) {
+        classicalFormulations.push('Saptamrit Lauha: 1 tablet twice daily with 1/2 tsp cow ghee and honey.');
+        classicalFormulations.push('Shirashooladi Vajra Ras: 1 tablet after meals with warm water.');
+        classicalFormulations.push('Brahmi Rasayana: 1 teaspoon before bedtime.');
+        pathyaDiet.push('Cow ghee, soaked almonds, green leafy vegetables, sweet grapes.');
+        apathyaAvoid.push('Staring at screens in dark, late night sleeping, intense sun exposure.');
+      }
+
+      if (lower.includes('period') || lower.includes('menstru') || lower.includes('pcos') || lower.includes('cramp') || lower.includes('hormon')) {
+        classicalFormulations.push('Ashokarishta: 20ml with equal water twice daily after meals.');
+        classicalFormulations.push('Raja Pravartini Vati: 1 tablet twice daily during cramping.');
+        classicalFormulations.push('Shatavari Gulam: 1 teaspoon morning and evening with milk.');
+        pathyaDiet.push('Warm cooked soups, iron-rich dates, black raisins, steamed greens.');
+        apathyaAvoid.push('Cold icy drinks, raw fermented food, heavy physical exertion during active flow.');
       }
 
       homeRemedies.push('Maintain strict meal timings; never skip breakfast or dinner.');
@@ -572,14 +652,35 @@ Instructions:
       }
     }
 
-    // Default fallbacks if empty
+    // Chronicity Note Injection based on duration
+    if (isChronic) {
+      stageDescription +=
+        '\n\n📌 **Chronicity Analysis (> 1 Month - Jirna Stage)**: The prolonged duration indicates that the doshic disturbance has transitioned into a chronic (*Jirna*) state, settling into deeper tissue matrices (*Dhatus*). Rather than short-term symptomatic relief, this requires structured tissue nourishment (*Rasayana*), metabolic Ama elimination (*Deepana-Pachana*), and physician-guided monitoring.';
+      urgency += ' | Long-term chronicity (> 1 month) warrants comprehensive clinical evaluation.';
+    } else if (isAcute) {
+      stageDescription +=
+        '\n\n📌 **Onset Analysis (< 24 Hours - Nava Stage)**: Acute, recent onset (*Nava Avastha*). Immediate focus should be on digestive rest (*Langhana*), sipping warm water, avoiding solid heavy meals, and closely tracking symptom progression over the next 24-48 hours.';
+    }
+
+    // Fallbacks to guarantee that no list is ever empty regardless of query
     if (homeRemedies.length === 0) {
-      homeRemedies.push('Sip warm water boiled with dry ginger and cumin throughout the day.');
-      homeRemedies.push('Maintain a quiet, restful routine and retire to bed before 10:00 PM.');
+      homeRemedies.push('Drink warm digestive tea prepared by boiling equal parts cumin, coriander, and fennel seeds (CCF Tea) in water.');
+      homeRemedies.push('Sip warm water boiled with fresh ginger throughout the day to support cellular Agni and clear metabolic toxins (Ama).');
+      homeRemedies.push('Practice daily gentle walking and alternate-nostril breathing (Nadi Shodhana Pranayama) for 10-15 minutes.');
     }
     if (classicalFormulations.length === 0) {
-      classicalFormulations.push('Triphala Churna (3g with warm water at bedtime)');
-      classicalFormulations.push('Guduchi Ghana Vati (1 tablet twice daily)');
+      classicalFormulations.push('Triphala Churna: 3g with lukewarm water at bedtime to cleanse metabolic toxins (Ama).');
+      classicalFormulations.push('Guduchi Ghana Vati: 1 tablet twice daily with water to boost systemic immunity and balance Tridoshas.');
+    }
+    if (pathyaDiet.length === 0) {
+      pathyaDiet.push('Warm, freshly prepared, light and easily digestible meals (Khichdi, split Moong dal soup, steamed vegetables).');
+      pathyaDiet.push('Cook meals in small amounts of pure Cow Ghee or Cold-Pressed Sesame Oil to pacify tissue dryness.');
+      pathyaDiet.push('Seasonal sweet fruits (ripe pomegranate, sweet grapes, papaya) consumed separately from meals.');
+    }
+    if (apathyaAvoid.length === 0) {
+      apathyaAvoid.push('Deep-fried, overly salty, stale, or heavy packaged processed foods.');
+      apathyaAvoid.push('Cold refrigerated drinks and incompatible food combinations (Viruddha Ahara like milk with sour fruits).');
+      apathyaAvoid.push('Irregular meal timings, skipping meals, and sleeping immediately after eating (Divaswapna).');
     }
 
     return {

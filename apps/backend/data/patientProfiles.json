@@ -93,5 +93,38 @@
     "_id": "cb899e0d-3d35-494e-a875-a6fabe142db3",
     "createdAt": "2026-11-28T03:00:40.755Z",
     "updatedAt": "2026-11-28T03:00:40.755Z"
+  },
+  {
+    "userId": "bbf081a6-4ca9-4a78-b71a-7ac36ddfc683",
+    "emergencyContact": {
+      "name": "",
+      "relationship": "",
+      "phoneNumber": ""
+    },
+    "_id": "686af771-cb1a-4880-be98-2d09cfe801eb",
+    "createdAt": "2026-11-28T03:02:33.965Z",
+    "updatedAt": "2026-11-28T03:02:33.965Z"
+  },
+  {
+    "userId": "585d97da-8f13-4813-8d6c-f0afb47e67a7",
+    "emergencyContact": {
+      "name": "",
+      "relationship": "",
+      "phoneNumber": ""
+    },
+    "_id": "ff08b71e-9048-4a2d-9caa-2a9192d2ebe8",
+    "createdAt": "2026-11-28T04:07:05.158Z",
+    "updatedAt": "2026-11-28T04:07:05.158Z"
+  },
+  {
+    "userId": "1fa4a72c-b39e-42c4-9766-0353fc45afff",
+    "emergencyContact": {
+      "name": "",
+      "relationship": "",
+      "phoneNumber": ""
+    },
+    "_id": "cf957a29-a672-4359-8bcc-e945a54ad147",
+    "createdAt": "2026-11-28T04:31:51.738Z",
+    "updatedAt": "2026-11-28T04:31:51.738Z"
   }
 ]

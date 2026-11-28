@@ -2,6 +2,24 @@
 
 All notable changes and architectural evolutions to this project are documented in this file.
 
+## [1.2.1] - 2026-11-28
+### Added & Enhanced
+- **Symptom Checker Categorized Presets & Interactive Triage**:
+  - Expanded preset catalog to 28+ clinical presets organized into 7 distinct categories: Digestion & Acidity, Joints & Body Pain, Head/Mind/Sleep, Cough & Allergy, Skin & Hair, Metabolic & Vitals, and Emergency Red-Flags.
+  - Selecting any preset now immediately reflects in the symptoms search bar (`#symptom-name-input`) with an active selection banner, and auto-loads recommended severity and duration.
+  - Implemented live autocomplete dropdown for the symptom search bar with matching suggestions.
+- **Universal Custom Symptom Search & Deep Analysis**:
+  - Enhanced backend `AiService.analyzeSymptoms` to dynamically interpret ANY free-form symptom query outside the presets (e.g. blurry vision, excessive thirst, heel pain, dry mouth, hair fall, burning feet, menstrual cramps, fatigue).
+  - Guarantees rich, non-empty classical formulations, kitchen remedies, and comprehensive Pathya (favorable foods) and Apathya (avoidable foods) regardless of query.
+- **Interactive Severity Level & Duration Control on Complaint Cards**:
+  - Added inline interactive severity toggle buttons (`[🟢 Low (Mild)] [🟡 Mid (Moderate)] [🔴 High (Severe)]`) directly on each symptom card in the active list.
+  - Added an inline interactive Duration dropdown (`< 24h Acute`, `2 to 5 days`, `1 to 3 weeks`, `> 1 month Chronic`) on each symptom card.
+  - Both selectors allow real-time switching with immediate visual feedback and state synchronization.
+  - Integrated chronological analysis into the triage report: acute onset (< 24h) triggers acute *Nava* rest guidelines, while chronic duration (> 1 month) triggers deep-tissue *Jirna* Rasayana recommendations.
+- **Doctor Images Quality & Fallback Safeguards**:
+  - Replaced duplicate photos in `doctorProfiles.json` and `seed.service.ts` so all 7 faculty doctors have distinct, professional medical portraits.
+  - Implemented `getDoctorFallbackAvatar()` in `doctors.js` that generates a dynamic inline SVG avatar with doctor initials and AYUSH RMP badge, attached to `onerror` handlers across doctor grid cards and the booking modal, eliminating broken or invisible images.
+
 ## [1.2.0] - 2026-11-28
 ### Added & Enhanced
 - **Universal Ayurvedic Ailment & Wellness Solutions Directory**:
