@@ -1,7 +1,7 @@
 {
   "name": "@e-ayurveda/mobile",
   "version": "1.0.0",
-  "main": "expo-router/entry",
+  "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
@@ -9,18 +9,10 @@
     "web": "expo start --web"
   },
   "dependencies": {
-    "@e-ayurveda/shared": "*",
-    "@e-ayurveda/types": "*",
-    "@e-ayurveda/validation": "*",
     "expo": "~51.0.14",
     "expo-constants": "~16.0.2",
-    "expo-linking": "~6.3.1",
-    "expo-router": "~3.5.15",
-    "expo-status-bar": "~1.12.1",
     "react": "18.2.0",
-    "react-native": "0.74.2",
-    "react-native-safe-area-context": "4.10.1",
-    "react-native-screens": "3.31.1"
+    "react-native": "0.74.2"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
