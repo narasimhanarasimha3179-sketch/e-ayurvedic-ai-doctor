@@ -22,11 +22,12 @@ window.Navbar = {
           <nav class="flex items-center gap-1">
             <a class="nav-link" onclick="Router.navigate('home')">${t('nav.home')}</a>
             <a class="nav-link" onclick="Router.navigate('ai-doctor')">🤖 ${t('nav.aiDoctor')}</a>
+            <a class="nav-link" onclick="Router.navigate('solutions')">🌿 ${t('nav.solutions')}</a>
             <a class="nav-link" onclick="Router.navigate('prakriti')">⚖️ ${t('nav.prakriti')}</a>
             <a class="nav-link" onclick="Router.navigate('symptoms')">🩺 ${t('nav.symptoms')}</a>
             <a class="nav-link" onclick="Router.navigate('doctors')">👨‍⚕️ ${t('nav.doctors')}</a>
             <a class="nav-link" onclick="Router.navigate('medicines')">🏺 ${t('nav.medicines')}</a>
-            <a class="nav-link" onclick="Router.navigate('plants')">🌱 Leaf Scanner</a>
+            <a class="nav-link" onclick="Router.navigate('plants')">🌱 ${t('nav.plants')}</a>
             <a class="nav-link" onclick="Router.navigate('articles')">📰 ${t('nav.articles')}</a>
           </nav>
 
@@ -110,7 +111,18 @@ window.Navbar = {
   },
 
   logout() {
-    window.ApiClient.clearAuth();
+    try {
+      if (window.ApiClient) {
+        if (typeof window.ApiClient.clearAuth === 'function') window.ApiClient.clearAuth();
+        if (typeof window.ApiClient.clearTokens === 'function') window.ApiClient.clearTokens();
+      }
+    } catch (e) {
+      console.warn('Logout cleanup notice:', e);
+    }
+    localStorage.removeItem('ayur_access_token');
+    localStorage.removeItem('ayur_refresh_token');
+    localStorage.removeItem('ayur_user');
+    this.updateUserDisplay();
     Router.navigate('home');
   },
 };

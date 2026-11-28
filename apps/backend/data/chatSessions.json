@@ -1,1 +1,199 @@
-[]
+[
+  {
+    "userId": "0dae691d-2402-4156-a8da-9e0bcda32b2a",
+    "title": "I have severe chest pain and breathl...",
+    "language": "en",
+    "category": "general",
+    "messages": [
+      {
+        "sender": "user",
+        "content": "I have severe chest pain and breathlessness",
+        "createdAt": "2026-11-28T02:20:16.946Z"
+      },
+      {
+        "sender": "assistant",
+        "content": "🚨 CRITICAL ALERT - MEDICAL EMERGENCY DETECTED: Symptoms involving chest pain, cardiac heaviness, or heart distress are acute medical emergencies. Under classical Ayurvedic guidelines (*Charaka Samhita Nidanasthana* Ch. 1), acute cardiopulmonary conditions (*Hridshoola* / *Tivra Shwasa*) strictly require immediate clinical emergency intervention and must NEVER be delayed with herbal powders, home remedies, or decoctions.\n\nIMMEDIATE EMERGENCY ACTION PROTOCOL:\n1. 📞 Call Emergency Medical Services immediately: Dial 108 or 112 (India) or 911 (USA).\n2. 🏥 Proceed to the nearest hospital emergency room without delay.\n3. 🪑 Sit in a comfortable upright position and loosen tight clothing around your chest and neck.\n4. 🚫 Do NOT ingest food, hot drinks, or herbal concoctions while experiencing acute chest distress.\n5. ⚠️ If you have a known history of coronary artery disease and have emergency medications prescribed by your cardiologist, follow their specific guidance while waiting for paramedics.",
+        "citations": [
+          {
+            "sourceTitle": "Emergency Clinical Triage Protocol & Charaka Samhita Nidana 1",
+            "excerpt": "Acute pain in the cardiac region (Hridshoola) with radiating distress or dyspnea requires immediate conventional emergency resuscitation.",
+            "chapterOrVerse": "Hridroga & Shwasa Triage Standard"
+          }
+        ],
+        "isRedFlagEscalation": true,
+        "createdAt": "2026-11-28T02:20:16.946Z"
+      },
+      {
+        "sender": "user",
+        "content": "What are the best classical remedies for acidity and heartburn?",
+        "createdAt": "2026-11-28T02:20:57.092Z"
+      },
+      {
+        "sender": "assistant",
+        "content": "### Classical Ayurvedic Perspective on Acidity (Amlapitta):\n\nIn classical Ayurveda (*Charaka Samhita Chikitsa Sthana*), acidity and gastroesophageal discomfort are diagnosed as **Amlapitta**, caused primarily by an aggravation of **Pachaka Pitta** with increased sour (*Amla*) and liquid (*Drava*) gunas, leading to weak digestive fire (*Mandagni*).\n\n#### 🍃 Classical Pathya (Favorable Measures):\n1. **Soothing Kitchen Teas**: Sip cold milk with crushed fennel seeds (*Saunf*) or an infusion of coriander seeds (*Dhanyaka*) soaked overnight.\n2. **Cooling Fruits**: Pomegranate (*Dadima*), sweet grapes/raisins (*Munakka*), and Indian Gooseberry (*Amalaki*).\n3. **Dietary Discipline**: Eat at fixed hours; favor barley (*Yava*), old rice (*Shali*), and green gram (*Mudga*).\n\n#### 🚫 Apathya (Foods to Avoid):\n• Deep-fried, fermented foods (curd/dahi, vinegar, bakery yeast).\n• Pungent chili spices, garlic, mustard seeds, and carbonated beverages.\n• Sleeping immediately after lunch or dinner (*Divaswapna*).\n\n#### 🏺 Classical Formulations (Under Physician Guidance):\n• **Avipattikar Churna**: 3 grams taken with lukewarm water before meals.\n• **Kamadudha Ras (Moti Yukta)**: Calms severe mucosal burning.\n• **Sutashekhar Ras**: Balances Pitta and restores stomach Agni.\n\n*Reference: Charaka Samhita, Chapter 1: Deerghanjivitiya Adhyaya*",
+        "citations": [
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Tridosha Theory: Vata, Pitta, and Kapha are the three primary functional bio-energies maintaining physical and psychological equilibrium. Vata governs movement, nervous transmissio...",
+            "chapterOrVerse": "Sutrasthana Chapter 1: Deerghanjivitiya Adhyaya"
+          },
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Dinacharya (Daily Regimen): To preserve health and longevity, one should wake during the Brahma Muhurta (approximately 96 minutes before sunrise). Cleanse sense organs, practice Ga...",
+            "chapterOrVerse": "Sutrasthana Chapter 5: Matrashitiya Adhyaya"
+          },
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Ritucharya (Seasonal Regimen): Human physiology is profoundly influenced by the movement of the sun and season (Adana Kala and Visarga Kala). In Grishma (Summer), Pitta accumulates...",
+            "chapterOrVerse": "Sutrasthana Chapter 6: Tasyashitiya Adhyaya"
+          }
+        ],
+        "isRedFlagEscalation": false,
+        "createdAt": "2026-11-28T02:20:57.092Z"
+      },
+      {
+        "sender": "user",
+        "content": "How does my Prakriti influence this condition?",
+        "createdAt": "2026-11-28T02:21:36.959Z"
+      },
+      {
+        "sender": "assistant",
+        "content": "### Understanding Ayurvedic Prakriti (Your Unique Constitution):\n\nIn classical Ayurveda (*Charaka Samhita Vimanasthana*), **Prakriti** represents your foundational psychosomatic constitution established at conception. It is governed by the relative proportions of the three biological energies (Tridoshas):\n\n1. **Vata (Air & Space)**: The principle of kinetic movement, neuromuscular signaling, and agility.\n2. **Pitta (Fire & Water)**: The principle of digestion, metabolic transformation, body temperature, and intellect.\n3. **Kapha (Earth & Water)**: The principle of structural stability, fluid balance, tissue cohesion, and immunity (*Ojas*).\n\nMost individuals possess a dual-dosha constitution (e.g., Pitta-Vata, Vata-Kapha, or Pitta-Kapha). Knowing your Prakriti allows you to customize your diet, exercise, and seasonal routines to prevent illness before it manifests.\n\n👉 **Take the interactive Prakriti Assessment on our platform** (select \"Prakriti\" from the top menu) to receive a full quantitative breakdown of your constitutional percentages!",
+        "citations": [
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Ritucharya (Seasonal Regimen): Human physiology is profoundly influenced by the movement of the sun and season (Adana Kala and Visarga Kala). In Grishma (Summer), Pitta accumulates...",
+            "chapterOrVerse": "Sutrasthana Chapter 6: Tasyashitiya Adhyaya"
+          },
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Ritucharya (Seasonal Regimen): Human physiology is profoundly influenced by the movement of the sun and season (Adana Kala and Visarga Kala). In Grishma (Summer), Pitta accumulates...",
+            "chapterOrVerse": "Sutrasthana Chapter 6: Tasyashitiya Adhyaya"
+          },
+          {
+            "sourceTitle": "Sushruta Samhita",
+            "excerpt": "Panchakarma (Five Cleansing Therapies): When doshas are excessively aggravated and cannot be pacified by mild dietary remedies alone (Shamana), classical bio-purification (Shodhana...",
+            "chapterOrVerse": "Sutrasthana Chapter 14: Svedavidhi Adhyaya"
+          }
+        ],
+        "isRedFlagEscalation": false,
+        "createdAt": "2026-11-28T02:21:36.959Z"
+      },
+      {
+        "sender": "user",
+        "content": "How does my Prakriti influence this condition?",
+        "createdAt": "2026-11-28T02:21:45.592Z"
+      },
+      {
+        "sender": "assistant",
+        "content": "### Understanding Ayurvedic Prakriti (Your Unique Constitution):\n\nIn classical Ayurveda (*Charaka Samhita Vimanasthana*), **Prakriti** represents your foundational psychosomatic constitution established at conception. It is governed by the relative proportions of the three biological energies (Tridoshas):\n\n1. **Vata (Air & Space)**: The principle of kinetic movement, neuromuscular signaling, and agility.\n2. **Pitta (Fire & Water)**: The principle of digestion, metabolic transformation, body temperature, and intellect.\n3. **Kapha (Earth & Water)**: The principle of structural stability, fluid balance, tissue cohesion, and immunity (*Ojas*).\n\nMost individuals possess a dual-dosha constitution (e.g., Pitta-Vata, Vata-Kapha, or Pitta-Kapha). Knowing your Prakriti allows you to customize your diet, exercise, and seasonal routines to prevent illness before it manifests.\n\n👉 **Take the interactive Prakriti Assessment on our platform** (select \"Prakriti\" from the top menu) to receive a full quantitative breakdown of your constitutional percentages!",
+        "citations": [
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Ritucharya (Seasonal Regimen): Human physiology is profoundly influenced by the movement of the sun and season (Adana Kala and Visarga Kala). In Grishma (Summer), Pitta accumulates...",
+            "chapterOrVerse": "Sutrasthana Chapter 6: Tasyashitiya Adhyaya"
+          },
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Ritucharya (Seasonal Regimen): Human physiology is profoundly influenced by the movement of the sun and season (Adana Kala and Visarga Kala). In Grishma (Summer), Pitta accumulates...",
+            "chapterOrVerse": "Sutrasthana Chapter 6: Tasyashitiya Adhyaya"
+          },
+          {
+            "sourceTitle": "Sushruta Samhita",
+            "excerpt": "Panchakarma (Five Cleansing Therapies): When doshas are excessively aggravated and cannot be pacified by mild dietary remedies alone (Shamana), classical bio-purification (Shodhana...",
+            "chapterOrVerse": "Sutrasthana Chapter 14: Svedavidhi Adhyaya"
+          }
+        ],
+        "isRedFlagEscalation": false,
+        "createdAt": "2026-11-28T02:21:45.592Z"
+      },
+      {
+        "sender": "user",
+        "content": "Which Pathya (favorable) foods support recovery?",
+        "createdAt": "2026-11-28T02:21:51.493Z"
+      },
+      {
+        "sender": "assistant",
+        "content": "### Classical Ayurvedic Assessment & Literature Grounding:\n\nAccording to classical Ayurvedic philosophy (*Charaka Samhita* & *Sushruta Samhita*), optimal health (*Swasthya*) is defined as the balanced equilibrium of the Tridoshas (Vata, Pitta, Kapha), balanced digestive fire (*Samagni*), properly functioning bodily tissues (*Dhatus*), efficient metabolic waste elimination (*Malakriya*), and a serene mind and senses (*Prasanna Atmendriya Manah*).\n\n#### 📜 Retrieved Classical Grounding:\n\"Ritucharya (Seasonal Regimen): Human physiology is profoundly influenced by the movement of the sun and season (Adana Kala and Visarga Kala). In Grishma (Summer), Pitta accumulates while Kapha pacifies; cooling, light foods and sweet beverages are recommended. In Varsha (Monsoon), digestive Agni weakens and Vata vitiates; warm, unctuous, freshly prepared foods with honey and ginger are prescribed. Ritucharya (Seasonal Regimen): Human physiology is profoundly influenced by the movement of the sun and season (Adana Kala and Visarga Kala). In Grishma (Summer), Pitta accumulates while Kapha pacifies; cooling, light foods and sweet beverages are recommended. In Varsha (Monsoon), digestive Agni weakens and Vata vitiates; warm, unctuous, freshly prepared foods with honey and ginger are prescribed. Agni & Ama Concept: Jatharagni is the master digestive fire situated in the stomach and duodenum (Grahani). When Agni is compromised by irregular eating, incompatible foods, or stress, food remains improperly digested, fermenting into a toxic, sticky residue known as Ama. Ama blocks bodily micro-channels (Srotorodha), vitiates the doshas, and forms the root cause of systemic inflammatory diseases.\"\n\n#### 🌿 Core Ayurvedic Principles Applicable Here:\n1. **Digestive Fire (Agni)**: All systemic imbalances originate from weakened Agni leading to toxic metabolic residue (*Ama*). Sipping warm water with dry ginger aids digestion.\n2. **Pathya / Wholesome Nutrition**: Favor freshly cooked, warm, seasonal meals tailored to your predominant dosha. Avoid contradictory food pairings (*Viruddha Ahara*).\n3. **Circadian Rhythm (Dinacharya)**: Harmonize your sleep-wake schedule with natural solar cycles to anchor the nervous system.\n\n*For an individualized clinical evaluation and customized therapeutic formulation, we encourage you to book an online consultation with one of our verified Senior Ayurvedic Physicians.*",
+        "citations": [
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Ritucharya (Seasonal Regimen): Human physiology is profoundly influenced by the movement of the sun and season (Adana Kala and Visarga Kala). In Grishma (Summer), Pitta accumulates...",
+            "chapterOrVerse": "Sutrasthana Chapter 6: Tasyashitiya Adhyaya"
+          },
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Ritucharya (Seasonal Regimen): Human physiology is profoundly influenced by the movement of the sun and season (Adana Kala and Visarga Kala). In Grishma (Summer), Pitta accumulates...",
+            "chapterOrVerse": "Sutrasthana Chapter 6: Tasyashitiya Adhyaya"
+          },
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Agni & Ama Concept: Jatharagni is the master digestive fire situated in the stomach and duodenum (Grahani). When Agni is compromised by irregular eating, incompatible foods, or str...",
+            "chapterOrVerse": "Chikitsasthana Chapter 15: Grahani Chikitsa"
+          }
+        ],
+        "isRedFlagEscalation": false,
+        "createdAt": "2026-11-28T02:21:51.493Z"
+      },
+      {
+        "sender": "user",
+        "content": "Schedule an online consultation with a verified Ayurvedic Doctor",
+        "createdAt": "2026-11-28T02:21:59.650Z"
+      },
+      {
+        "sender": "assistant",
+        "content": "### Classical Ayurvedic Assessment & Literature Grounding:\n\nAccording to classical Ayurvedic philosophy (*Charaka Samhita* & *Sushruta Samhita*), optimal health (*Swasthya*) is defined as the balanced equilibrium of the Tridoshas (Vata, Pitta, Kapha), balanced digestive fire (*Samagni*), properly functioning bodily tissues (*Dhatus*), efficient metabolic waste elimination (*Malakriya*), and a serene mind and senses (*Prasanna Atmendriya Manah*).\n\n#### 📜 Retrieved Classical Grounding:\n\"Dinacharya (Daily Regimen): To preserve health and longevity, one should wake during the Brahma Muhurta (approximately 96 minutes before sunrise). Cleanse sense organs, practice Gandusha (oil pulling with warm sesame oil), apply Nasya (herbal nasal drops), and perform daily Abhyanga (warm oil bodily massage). Follow with moderate Vyayama (exercise to half of one’s capacity) and a bath to invigorate digestive fire. Ritucharya (Seasonal Regimen): Human physiology is profoundly influenced by the movement of the sun and season (Adana Kala and Visarga Kala). In Grishma (Summer), Pitta accumulates while Kapha pacifies; cooling, light foods and sweet beverages are recommended. In Varsha (Monsoon), digestive Agni weakens and Vata vitiates; warm, unctuous, freshly prepared foods with honey and ginger are prescribed. Dinacharya (Daily Circadian Regimen): To preserve health and longevity, one should wake during the Brahma Muhurta (approximately 96 minutes before sunrise). Cleanse sense organs, practice Gandusha (oil pulling with warm sesame oil), apply Nasya (herbal nasal drops), and perform daily Abhyanga (warm oil bodily massage). Follow with moderate Vyayama (exercise to half of one’s capacity) and a bath to invigorate digestive fire.\"\n\n#### 🌿 Core Ayurvedic Principles Applicable Here:\n1. **Digestive Fire (Agni)**: All systemic imbalances originate from weakened Agni leading to toxic metabolic residue (*Ama*). Sipping warm water with dry ginger aids digestion.\n2. **Pathya / Wholesome Nutrition**: Favor freshly cooked, warm, seasonal meals tailored to your predominant dosha. Avoid contradictory food pairings (*Viruddha Ahara*).\n3. **Circadian Rhythm (Dinacharya)**: Harmonize your sleep-wake schedule with natural solar cycles to anchor the nervous system.\n\n*For an individualized clinical evaluation and customized therapeutic formulation, we encourage you to book an online consultation with one of our verified Senior Ayurvedic Physicians.*",
+        "citations": [
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Dinacharya (Daily Regimen): To preserve health and longevity, one should wake during the Brahma Muhurta (approximately 96 minutes before sunrise). Cleanse sense organs, practice Ga...",
+            "chapterOrVerse": "Sutrasthana Chapter 5: Matrashitiya Adhyaya"
+          },
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Ritucharya (Seasonal Regimen): Human physiology is profoundly influenced by the movement of the sun and season (Adana Kala and Visarga Kala). In Grishma (Summer), Pitta accumulates...",
+            "chapterOrVerse": "Sutrasthana Chapter 6: Tasyashitiya Adhyaya"
+          },
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Dinacharya (Daily Circadian Regimen): To preserve health and longevity, one should wake during the Brahma Muhurta (approximately 96 minutes before sunrise). Cleanse sense organs, p...",
+            "chapterOrVerse": "Sutrasthana Chapter 5: Matrashitiya Adhyaya"
+          }
+        ],
+        "isRedFlagEscalation": false,
+        "createdAt": "2026-11-28T02:21:59.650Z"
+      },
+      {
+        "sender": "user",
+        "content": "Tell me about the properties and dosage of Ashwagandha",
+        "createdAt": "2026-11-28T02:22:50.955Z"
+      },
+      {
+        "sender": "assistant",
+        "content": "### Monograph: Ashwagandha (*Withania somnifera*)\n\nAshwagandha is renowned in Ayurvedic pharmacology (*Dravyaguna Vijnana*) as a premier **Balya** (strength-giver) and **Rasayana** (rejuvenator). Its name signifies giving the vigor and vitality of a horse (*Ashwa*).\n\n#### 🌿 Energetic Properties (Dravyaguna):\n• **Rasa (Taste)**: Tikta (Bitter), Kashaya (Astringent), Madhura (Sweet)\n• **Guna (Qualities)**: Laghu (Light), Snigdha (Unctuous)\n• **Virya (Potency)**: Ushna (Warm)\n• **Vipaka (Post-Digestive Effect)**: Madhura (Sweet)\n• **Dosha Karma**: Pacifies **Vata** and **Kapha**; may mildly elevate Pitta in excess.\n\n#### 💡 Classical Indications & Uses:\n1. **Neuromuscular Tonic**: Relieves anxiety, nervous debility (*Vata Vyadhi*), and mental exhaustion.\n2. **Deep Sleep Facilitator**: Restores restful sleep without next-day lethargy.\n3. **Muscle & Joint Strength**: Promotes lean muscle mass and structural tissue regeneration (*Mamsa Dhatu*).\n4. **Endocrine & Adaptogenic Balance**: Helps regulate cortisol levels.\n\n#### ⚠️ Safety & Precautions:\n• Avoid during acute hyperthyroidism, active peptic ulceration, or uncontrolled Pitta inflammation.\n• Consult a physician before taking during pregnancy.",
+        "citations": [
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Tridosha Theory: Vata, Pitta, and Kapha are the three primary functional bio-energies maintaining physical and psychological equilibrium. Vata governs movement, nervous transmissio...",
+            "chapterOrVerse": "Sutrasthana Chapter 1: Deerghanjivitiya Adhyaya"
+          },
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Dinacharya (Daily Regimen): To preserve health and longevity, one should wake during the Brahma Muhurta (approximately 96 minutes before sunrise). Cleanse sense organs, practice Ga...",
+            "chapterOrVerse": "Sutrasthana Chapter 5: Matrashitiya Adhyaya"
+          },
+          {
+            "sourceTitle": "Charaka Samhita",
+            "excerpt": "Ritucharya (Seasonal Regimen): Human physiology is profoundly influenced by the movement of the sun and season (Adana Kala and Visarga Kala). In Grishma (Summer), Pitta accumulates...",
+            "chapterOrVerse": "Sutrasthana Chapter 6: Tasyashitiya Adhyaya"
+          }
+        ],
+        "isRedFlagEscalation": false,
+        "createdAt": "2026-11-28T02:22:50.955Z"
+      }
+    ],
+    "_id": "f2a80a77-5a8b-4d19-a59d-902bdc32405d",
+    "createdAt": "2026-11-28T02:20:16.941Z",
+    "updatedAt": "2026-11-28T02:22:50.955Z"
+  }
+]

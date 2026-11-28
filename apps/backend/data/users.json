@@ -198,5 +198,20 @@
     "_id": "658e0a00-7190-48b7-837d-2d276a6c613e",
     "createdAt": "2026-11-27T16:00:36.443Z",
     "updatedAt": "2026-11-27T16:00:36.443Z"
+  },
+  {
+    "email": "test.patient.1795834840506@example.com",
+    "passwordHash": "$2a$12$wetMiOBvDEbcztTL14SWOe9vmLWSeM5Datgv695C4BJnSx1SIRYvi",
+    "role": "patient",
+    "firstName": "Siddharth",
+    "lastName": "Rao",
+    "phoneNumber": "+91 99887 76655",
+    "isEmailVerified": true,
+    "verificationToken": "cb79dcf52a9fdd6995e6f7aaac3ad6b5425fc5dc9e1b41d624c48984e3ccff34",
+    "isActive": true,
+    "preferredLanguage": "en",
+    "_id": "cdd905bd-7cd1-422a-8682-20356e24cd76",
+    "createdAt": "2026-11-28T03:00:40.754Z",
+    "updatedAt": "2026-11-28T03:00:40.754Z"
   }
 ]

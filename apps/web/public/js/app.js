@@ -7,6 +7,7 @@ window.Router = {
     'prakriti': window.PrakritiPage,
     'symptoms': window.SymptomsPage,
     'doctors': window.DoctorsPage,
+    'solutions': window.SolutionsPage,
     'medicines': window.MedicinesPage,
     'plants': window.PlantsPage,
     'articles': window.ArticlesPage,

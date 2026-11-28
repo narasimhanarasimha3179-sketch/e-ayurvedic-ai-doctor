@@ -20,12 +20,17 @@ export function calculatePrakriti(answers: AnswerInput[]): IPrakritiCalculationR
   let kaphaCount = 0;
 
   for (const a of answers) {
-    if (a.doshaImpact === 'Vata') vataCount++;
-    else if (a.doshaImpact === 'Pitta') pittaCount++;
-    else if (a.doshaImpact === 'Kapha') kaphaCount++;
+    if (a.doshaImpact === 'Vata') vataCount += 2;
+    else if (a.doshaImpact === 'Pitta') pittaCount += 2;
+    else if (a.doshaImpact === 'Kapha') kaphaCount += 2;
+    else if ((a.doshaImpact as string) === 'Sama') {
+      vataCount += 1;
+      pittaCount += 1;
+      kaphaCount += 1;
+    }
   }
 
-  const total = answers.length;
+  const total = (vataCount + pittaCount + kaphaCount) || 1;
   const vataPercentage = Math.round((vataCount / total) * 100);
   const pittaPercentage = Math.round((pittaCount / total) * 100);
   const kaphaPercentage = Math.max(0, 100 - (vataPercentage + pittaPercentage));

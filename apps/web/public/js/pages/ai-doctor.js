@@ -23,10 +23,10 @@ window.AiDoctorPage = {
 
           <!-- Category Chips -->
           <div class="flex gap-2 flex-wrap">
-            <button class="btn btn-sm btn-secondary" onclick="AiDoctorPage.setCategory('general', this)">General Health</button>
-            <button class="btn btn-sm btn-outline" onclick="AiDoctorPage.setCategory('prakriti', this)">Doshas & Prakriti</button>
-            <button class="btn btn-sm btn-outline" onclick="AiDoctorPage.setCategory('diet', this)">Diet & Dinacharya</button>
-            <button class="btn btn-sm btn-outline" onclick="AiDoctorPage.setCategory('herbs', this)">Herbs & Formulations</button>
+            <button class="btn btn-sm btn-secondary" onclick="AiDoctorPage.setCategory('general', this)">${t('ai.catGeneral')}</button>
+            <button class="btn btn-sm btn-outline" onclick="AiDoctorPage.setCategory('prakriti', this)">${t('ai.catPrakriti')}</button>
+            <button class="btn btn-sm btn-outline" onclick="AiDoctorPage.setCategory('diet', this)">${t('ai.catDiet')}</button>
+            <button class="btn btn-sm btn-outline" onclick="AiDoctorPage.setCategory('herbs', this)">${t('ai.catHerbs')}</button>
           </div>
         </div>
 
@@ -44,10 +44,10 @@ window.AiDoctorPage = {
                 <span class="badge badge-success" style="font-size: 10px;">Verified RAG</span>
               </div>
               <p style="margin-top: 4px; line-height: 1.6; color: #2e382f;">
-                Namaste! 🙏 I am your specialized AI clinical guide for classical Ayurvedic wisdom. You can ask me conversational questions ("hi", "who are you"), inquire about Tridosha balancing (Vata, Pitta, Kapha), remedies for acidity or joint stiffness, seasonal Ritucharya diets, or herbal actions.
+                ${t('ai.welcomeMsg')}
               </p>
               <div style="background: #eef7f0; border-left: 3px solid #2e7d32; padding: 10px 14px; margin-top: 12px; font-size: 12px; border-radius: 6px; color: #1b5e20;">
-                📜 <strong>Clinical Safety Standard:</strong> Every query is screened for emergency red flags (such as acute chest pain or breathlessness) requiring instant hospital intervention.
+                📜 <strong>Clinical Safety Standard:</strong> ${t('ai.safetyNotice')}
               </div>
             </div>
           </div>

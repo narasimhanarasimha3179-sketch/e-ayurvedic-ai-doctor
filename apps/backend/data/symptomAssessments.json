@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "userId": "0dae691d-2402-4156-a8da-9e0bcda32b2a",
+    "symptoms": [
+      {
+        "symptomName": "Acidity, Heartburn & Sour Belching",
+        "severity": "mild",
+        "duration": "2 to 5 days"
+      }
+    ],
+    "associatedFactors": [],
+    "possibleDoshaImbalance": [
+      "Pitta"
+    ],
+    "educationalSummary": "Based on your reported symptoms (Acidity, Heartburn & Sour Belching (mild, duration: 2 to 5 days)), our Ayurvedic clinical triage engine identifies an active imbalance in **Pitta dosha** impacting the **Annavaha Srotas (Digestive & Gastrointestinal Channel)**.",
+    "isEmergency": false,
+    "recommendedAction": "Consult an Ayurvedic Practitioner",
+    "_id": "cc62d4d5-f33b-4083-be4a-e3872c271846",
+    "createdAt": "2026-11-28T02:23:10.331Z",
+    "updatedAt": "2026-11-28T02:23:10.331Z"
+  }
+]

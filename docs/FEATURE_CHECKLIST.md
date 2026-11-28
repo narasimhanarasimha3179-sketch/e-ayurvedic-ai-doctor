@@ -39,3 +39,7 @@
 | **32. Dynamic Multi-Tier Symptom Triage** | Completed | Completed | Completed | Completed | Completed | Passed | Low (tea/home), Mid (classical), High (ER) |
 | **33. Conversational AI Intent Engine** | Completed | Completed | Completed | Completed | Completed | Passed | Natural greeting handling & emergency triage |
 | **34. Distinguished Faculty Roster Expansion** | Completed | Completed | Completed | Completed | Completed | Passed | 6+ Verified Senior Specialists & HODs |
+| **35. Universal Ailment & Wellness Solutions** | Completed | Completed | Completed | Completed | Completed | Passed | 11 conditions, healing fruits & 4-phase Chikitsa |
+| **36. Balanced Prakriti & Custom Problem Input** | Completed | Completed | Completed | Completed | Completed | Passed | 4th Sama option & personalized notes |
+| **37. Deep Multilingual Localization** | Completed | Completed | Completed | Completed | Completed | Passed | Full-page English, Hindi & Kannada engines |
+| **38. Robust Auth & Logout Pipeline** | Completed | Completed | Completed | Completed | Completed | Passed | Clean token purge & dynamic port fallback |

@@ -187,6 +187,7 @@ const PRAKRITI_QUESTIONS = [
       { optionId: 'v1', text: 'Slender, thin, prominent joints, difficulty gaining weight', dosha: 'Vata' },
       { optionId: 'p1', text: 'Medium, athletic, well-proportioned, easily maintains weight', dosha: 'Pitta' },
       { optionId: 'k1', text: 'Broad, heavy, sturdy frame, easily gains weight and hard to lose', dosha: 'Kapha' },
+      { optionId: 's1', text: 'Balanced / Normal frame (neither too thin nor heavy - Sama/Neutral)', dosha: 'Sama' },
     ],
   },
   {
@@ -197,6 +198,7 @@ const PRAKRITI_QUESTIONS = [
       { optionId: 'v2', text: 'Dry, rough, thin, cool to touch, prone to cracking in winter', dosha: 'Vata' },
       { optionId: 'p2', text: 'Warm, soft, sensitive, prone to redness, moles, freckles or acne', dosha: 'Pitta' },
       { optionId: 'k2', text: 'Thick, oily, smooth, cool, soft and well-hydrated', dosha: 'Kapha' },
+      { optionId: 's2', text: 'Normal / Healthy skin (neither excessively dry, oily, nor sensitive)', dosha: 'Sama' },
     ],
   },
   {
@@ -207,6 +209,7 @@ const PRAKRITI_QUESTIONS = [
       { optionId: 'v3', text: 'Dry, brittle, frizzy, coarse, slightly dark or dull', dosha: 'Vata' },
       { optionId: 'p3', text: 'Fine, silky, straight, tendency toward early graying or thinning', dosha: 'Pitta' },
       { optionId: 'k3', text: 'Thick, lustrous, wavy or curly, strong and abundant', dosha: 'Kapha' },
+      { optionId: 's3', text: 'Normal / Healthy hair (moderate thickness, balanced texture)', dosha: 'Sama' },
     ],
   },
   {
@@ -217,6 +220,7 @@ const PRAKRITI_QUESTIONS = [
       { optionId: 'v4', text: 'Variable, irregular, sometimes ravenous and sometimes forgetting to eat (Vishama Agni)', dosha: 'Vata' },
       { optionId: 'p4', text: 'Strong, intense, irritable if meals are skipped or delayed (Tikshna Agni)', dosha: 'Pitta' },
       { optionId: 'k4', text: 'Steady, slow, can easily skip meals without irritability (Manda Agni)', dosha: 'Kapha' },
+      { optionId: 's4', text: 'Balanced / Regular digestion (digest meals easily on time - Sama Agni)', dosha: 'Sama' },
     ],
   },
   {
@@ -227,6 +231,7 @@ const PRAKRITI_QUESTIONS = [
       { optionId: 'v5', text: 'Dislike cold, dry and windy climates; love warm sunshine', dosha: 'Vata' },
       { optionId: 'p5', text: 'Dislike heat and intense sunlight; thrive in cool breezy weather', dosha: 'Pitta' },
       { optionId: 'k5', text: 'Dislike cold and damp/humid weather; prefer warm and dry conditions', dosha: 'Kapha' },
+      { optionId: 's5', text: 'Comfortable in all seasons / Adaptable to changing weather', dosha: 'Sama' },
     ],
   },
   {
@@ -237,6 +242,7 @@ const PRAKRITI_QUESTIONS = [
       { optionId: 'v6', text: 'Light, interrupted, vivid dreams, prone to waking up early', dosha: 'Vata' },
       { optionId: 'p6', text: 'Moderate, sound 6-7 hours, passionate or adventurous dreams', dosha: 'Pitta' },
       { optionId: 'k6', text: 'Deep, heavy, prolonged 8+ hours, difficulty waking up in the morning', dosha: 'Kapha' },
+      { optionId: 's6', text: 'Normal, restful, balanced sleep (7-8 hours without interruption)', dosha: 'Sama' },
     ],
   },
   {
@@ -247,6 +253,7 @@ const PRAKRITI_QUESTIONS = [
       { optionId: 'v7', text: 'Anxiety, worry, racing thoughts, restlessness and indecision', dosha: 'Vata' },
       { optionId: 'p7', text: 'Irritability, impatience, frustration, anger or critical reaction', dosha: 'Pitta' },
       { optionId: 'k7', text: 'Calm, steady, slow to react, withdrawal or complacency', dosha: 'Kapha' },
+      { optionId: 's7', text: 'Steady & Resilient (handle stress calmly without extreme worry or rage)', dosha: 'Sama' },
     ],
   },
   {
@@ -257,6 +264,7 @@ const PRAKRITI_QUESTIONS = [
       { optionId: 'v8', text: 'Fast learner but quickly forgets; active, agile thinking', dosha: 'Vata' },
       { optionId: 'p8', text: 'Sharp, analytical, logical, retains key concepts with clarity', dosha: 'Pitta' },
       { optionId: 'k8', text: 'Slow to learn but retains permanently once grasped; steady memory', dosha: 'Kapha' },
+      { optionId: 's8', text: 'Balanced / Good learning capacity with consistent memory retention', dosha: 'Sama' },
     ],
   },
 ];
@@ -269,9 +277,14 @@ function calculatePrakriti(answers) {
   if (Array.isArray(answers)) {
     for (const a of answers) {
       const d = a.doshaImpact || a.dosha;
-      if (d === 'Vata') vataCount++;
-      else if (d === 'Pitta') pittaCount++;
-      else if (d === 'Kapha') kaphaCount++;
+      if (d === 'Vata') vataCount += 2;
+      else if (d === 'Pitta') pittaCount += 2;
+      else if (d === 'Kapha') kaphaCount += 2;
+      else if (d === 'Sama') {
+        vataCount += 1;
+        pittaCount += 1;
+        kaphaCount += 1;
+      }
     }
   } else if (answers && typeof answers === 'object') {
     for (const q of PRAKRITI_QUESTIONS) {
@@ -279,9 +292,14 @@ function calculatePrakriti(answers) {
       if (selectedOptionId) {
         const match = q.options.find((opt) => opt.optionId === selectedOptionId);
         if (match) {
-          if (match.dosha === 'Vata') vataCount++;
-          else if (match.dosha === 'Pitta') pittaCount++;
-          else if (match.dosha === 'Kapha') kaphaCount++;
+          if (match.dosha === 'Vata') vataCount += 2;
+          else if (match.dosha === 'Pitta') pittaCount += 2;
+          else if (match.dosha === 'Kapha') kaphaCount += 2;
+          else if (match.dosha === 'Sama') {
+            vataCount += 1;
+            pittaCount += 1;
+            kaphaCount += 1;
+          }
         }
       }
     }

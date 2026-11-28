@@ -2,6 +2,42 @@
 
 All notable changes and architectural evolutions to this project are documented in this file.
 
+## [1.2.0] - 2026-11-28
+### Added & Enhanced
+- **Universal Ayurvedic Ailment & Wellness Solutions Directory**:
+  - Built an extensive clinical solutions compendium accessible via `/solutions` covering 11 widespread health conditions:
+    1. Sandhivata (Osteoarthritis & Joint Pains)
+    2. Sarvanga Ruja (Whole-Body Musculoskeletal Aches & Fibromyalgia)
+    3. Shirashoola (Vata-Pitta Headaches & Migraine)
+    4. Amlapitta & Anaha (Gastric Acidity, Heartburn & Stomach Ache)
+    5. Madhumeha (Type-2 Diabetes & Metabolic Wellness)
+    6. Raktagata Vata (Hypertension & Vascular Health)
+    7. Anidra & Chittodvega (Insomnia, Chronic Stress & Anxiety)
+    8. Kasa & Pratishyaya (Respiratory Congestion, Cough & Cold)
+    9. Twak Vikara (Skin Allergies, Urticaria & Eczema)
+    10. Sthaulya (Metabolic Weight Management & Obesity)
+    11. Stri Roga (Polycystic Ovarian Syndrome & Hormonal Harmony)
+  - Detailed 6 core dimensions for every condition:
+    - **Ayurvedic Pathology & Doshas**: Nidana, Dushya, and stage of pathogenesis.
+    - **Pathya Ahara (Required Consumable Foods)**: Healing culinary staples.
+    - **Specialized Healing Fruits**: Fruits tailored to each pathology with their specific Ayurvedic medicinal virtues (e.g., Pomegranate for Sandhivata/Amlapitta, Amla for Madhumeha, Fig & Papaya for digestion, Jamun for blood glucose, Bael fruit for irritable bowel).
+    - **Apathya (Foods & Habits to Avoid)**: Prohibited dietary triggers.
+    - **Classical Formulations & Dosages**: Classical medicines with quick 1-click "🛒 Add to Cart" integration.
+    - **Chikitsa Krama (4-Phase Step-by-Step Reduction Process)**: Deepana-Pachana (Detox), Shamana (Pacification), Shodhana (Elimination), and Rasayana (Rejuvenation).
+    - **Daily Lifestyle Regimen & Home Therapies**: Abhyanga, Pranayama, and hydrotherapies.
+- **Prakriti Assessment Constitutional Upgrade**:
+  - Solved forced-choice dilemma: Added a 4th neutral/balanced option ("Balanced / Normal / No specific issue - Sama") across all 8 assessment dimensions.
+  - Upgraded dosha calculation engine in `@e-ayurveda/shared`: Selecting balanced options adds balanced weights across Vata, Pitta, and Kapha, allowing neutral respondents to correctly resolve to Tridoshic (Sama Dosha).
+  - Added optional custom health notes field: Allows patients to describe any unlisted personal complaints or missing problems, generating personalized guidance in assessment results.
+- **Robust Authentication & Logout Fix**:
+  - Implemented `ApiClient.clearAuth()` and updated `Navbar.logout()` to safely wipe tokens and user state, avoiding TypeError exceptions and immediately redirecting to home.
+- **Full-Spectrum Multilingual Localization (English, Hindi, Kannada)**:
+  - Upgraded `I18n` engine to translate entire page workflows dynamically.
+  - Translated complete Prakriti questionnaire, all 4 choices per question, result badges, and personalized health recommendations.
+  - Translated Symptom Checker input forms, severity pickers, duration options, emergency protocols, and triage report cards.
+  - Translated Home page hero banners, all 7 feature cards, and clinical safety sections.
+  - Translated Solutions Directory categories, headers, and tabs across English, Hindi (हिन्दी), and Kannada (ಕನ್ನಡ).
+
 ## [1.1.0] - 2026-11-27
 ### Added & Enhanced
 - **Conversational AI Assistant & Immediate Emergency Triage Upgrade**:
