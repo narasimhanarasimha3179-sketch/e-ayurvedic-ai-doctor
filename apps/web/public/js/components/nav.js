@@ -11,7 +11,7 @@ window.Navbar = {
         <div class="container flex justify-between items-center" style="height: 70px;">
           <!-- Logo & Brand -->
           <div class="flex items-center gap-3 cursor-pointer" onclick="Router.navigate('home')">
-            <span style="font-size: 28px;">🌿</span>
+            <img src="assets/logo.svg" alt="E-Ayurveda Logo" style="width: 42px; height: 42px; border-radius: 10px; box-shadow: 0 2px 8px rgba(27,94,32,0.18);" />
             <div>
               <span style="font-size: 19px; font-weight: 800; color: #1b5e20; letter-spacing: -0.5px;">E-AYURVEDA</span>
               <span style="font-size: 11px; display: block; color: #526356; font-weight: 600; text-transform: uppercase;">AI Telemedicine & Hospital System</span>

@@ -2,6 +2,32 @@
 
 All notable changes and architectural evolutions to this project are documented in this file.
 
+## [1.2.2] - 2026-11-28
+### Added & Enhanced
+- **Official Brand Logo & Favicon Integration**:
+  - Designed official vector SVG logo with golden lotus, Ayush healing leaf, and caduceus rod motif ([logo.svg](file:///C:/Users/naras/.gemini/antigravity/scratch/e-ayurvedic-ai-doctor/apps/web/public/assets/logo.svg)).
+  - Generated matching favicon ([favicon.svg](file:///C:/Users/naras/.gemini/antigravity/scratch/e-ayurvedic-ai-doctor/apps/web/public/assets/favicon.svg)) and embedded into Next.js HTML head, navigation header, footer, and mobile app assets.
+- **Rich Ayurvedic Medicine Recommended Data in Symptom Checker**:
+  - Upgraded backend `AiService.analyzeSymptoms` to dynamically query pharmacopoeia database (`dbStore.medicines`) and match condition-specific classical formulations.
+  - In `symptoms.js`, added a prominent, dedicated section: **"🏺 Clinically Recommended Ayurvedic Medicines & Formulations"** right inside the triage report.
+  - Renders rich interactive medicine cards featuring:
+    - Formulation type badge (`CHURNA`, `VATI`, `ASAVA/ARISHTA`, `TAILA`)
+    - Medicine name & Sanskrit name
+    - Pricing with discount badge (`₹195`, Save 15%)
+    - Primary clinical indications tags
+    - Standard Dosage & *Anupana* (Vehicle) instructions
+    - Direct **"🛒 Add to Cart"** button connecting immediately to `Cart.addItem()`
+    - Direct **"🔍 View in Store"** button
+- **Condition-Curated Pharmacopoeia Browsing**:
+  - Connected the triage action button **"🏺 Browse Recommended Formulations in Pharmacy Store"**:
+    - Gathers evaluated complaints, matched formulations, and therapeutic category.
+    - Sets `window.MedicinesPage.recommendedFilter = { symptomQuery, symptomNames, category, recommendedNames, recommendedIds, onlyRecommended: true }`.
+    - Navigates seamlessly to the Medicines Store page.
+  - In `medicines.js`:
+    - Renders a prominent **Triage Prescription Match Banner** at the top of the pharmacy store: *"Recommended Formulations for: [Your Searched Problem]"*.
+    - Automatically filters and sorts the catalog so the exact formulations indicated for the reported problem appear front and center with a highlighted `🎯 Recommended for Your Condition` badge and emerald card border.
+    - Provides interactive controls to toggle between *"🎯 Show Recommended Only"* and *"👁️ Show All 16 Formulations"*, along with a 1-click *"✕ Clear Filter"* button.
+
 ## [1.2.1] - 2026-11-28
 ### Added & Enhanced
 - **Symptom Checker Categorized Presets & Interactive Triage**:

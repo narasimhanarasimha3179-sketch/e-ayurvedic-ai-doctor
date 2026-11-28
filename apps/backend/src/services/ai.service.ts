@@ -558,8 +558,26 @@ Instructions:
         apathyaAvoid.push('Icy cold drinks, excessive sour foods, high caffeine intake.');
       }
 
-      classicalFormulations.push('Triphala Churna (3g with warm water at bedtime for gentle cleansing)');
-      classicalFormulations.push('Sip Shadanga Paniya (herbal water infused with dry ginger and nutgrass)');
+      // Mild-Tier Targeted Classical Formulations
+      if (lower.includes('acid') || lower.includes('heartburn') || lower.includes('digest') || lower.includes('gas') || lower.includes('bloat') || lower.includes('belch') || lower.includes('constipat')) {
+        classicalFormulations.push('Triphala Churna: 3 to 6g with warm water at bedtime for gentle gut detox and bowel regulation.');
+        classicalFormulations.push('Avipattikar Churna: 2 to 3g before meals with tender coconut water for mild acid regulation.');
+      } else if (lower.includes('joint') || lower.includes('pain') || lower.includes('stiff') || lower.includes('knee') || lower.includes('back') || lower.includes('neck') || lower.includes('shoulder')) {
+        classicalFormulations.push('Mahanarayan Thailam: Warm soothing application over tired joints twice daily.');
+        classicalFormulations.push('Yograj Guggulu: 1 tablet after meals with lukewarm water.');
+      } else if (lower.includes('cough') || lower.includes('cold') || lower.includes('congest') || lower.includes('sinus') || lower.includes('throat')) {
+        classicalFormulations.push('Sitopaladi Churna: 2g mixed with honey twice daily for respiratory soothing.');
+        classicalFormulations.push('Anu Thailam (Nasal Drops): 2 drops in each nostril in morning.');
+      } else if (lower.includes('sleep') || lower.includes('insomnia') || lower.includes('anxiety') || lower.includes('stress') || lower.includes('headache')) {
+        classicalFormulations.push('Brahmi Vati: 1 tablet at bedtime with warm cow milk for restful sleep.');
+        classicalFormulations.push('Shankhapushpi Syrup: 10ml twice daily for mental relaxation.');
+      } else if (lower.includes('skin') || lower.includes('rash') || lower.includes('itch') || lower.includes('acne')) {
+        classicalFormulations.push('Kaishore Guggulu: 1 tablet twice daily with water.');
+        classicalFormulations.push('Khadirarishta: 15ml with equal warm water after meals.');
+      } else {
+        classicalFormulations.push('Triphala Churna (3g with warm water at bedtime for gentle cleansing)');
+        classicalFormulations.push('Sip Shadanga Paniya (herbal water infused with dry ginger and nutgrass)');
+      }
     } else if (severityTier === 'moderate') {
       stageDescription =
         '**Prasara / Sthana Samshraya Phase (Active Aggravation Stage)**: The doshas have overflowed from their primary sites into deeper bodily tissues (*Dhatus*), causing persistent functional disruption. Standardized classical Ayurvedic formulations (*Vati, Churna, Asava*) and a structured consultation are advised.';
@@ -637,8 +655,26 @@ Instructions:
         '**Vyakti / Bheda Phase (Manifest Structural Pathology Stage)**: Severe discomfort and acute disruption reported. In Ayurveda, this signifies deep penetration into Majja or Asthi Dhatus with high doshic vitiation. Requires urgent clinical evaluation and physician-supervised therapy.';
       urgency = 'PRIORITY CLINICAL EVALUATION: Book an urgent consultation with our Senior Ayurvedic Doctor today.';
 
-      classicalFormulations.push('Comprehensive prescription required following detailed Nadi Pariksha (Pulse Examination).');
-      classicalFormulations.push('Emergency stabilization under clinical supervision.');
+      if (lower.includes('joint') || lower.includes('pain') || lower.includes('stiff') || lower.includes('knee') || lower.includes('back')) {
+        classicalFormulations.push('Maharasnadi Kwath: 20ml with warm water twice daily before meals (Physician-supervised).');
+        classicalFormulations.push('Yograj Guggulu: 2 tablets twice daily after meals.');
+        classicalFormulations.push('Mahanarayan Thailam: Gentle external fomentation massage.');
+      } else if (lower.includes('acid') || lower.includes('heartburn') || lower.includes('digest')) {
+        classicalFormulations.push('Avipattikar Churna: 5g with lukewarm water before meals to suppress intense hyperacidity.');
+        classicalFormulations.push('Kamadudha Ras: 1 tablet twice daily to protect gastric mucosa.');
+      } else if (lower.includes('cough') || lower.includes('cold') || lower.includes('congest') || lower.includes('sinus')) {
+        classicalFormulations.push('Sitopaladi Churna: 3g with raw honey and ghee thrice daily.');
+        classicalFormulations.push('Chyawanprash Avaleha Special: 1 teaspoon morning and evening with warm milk.');
+      } else if (lower.includes('sleep') || lower.includes('insomnia') || lower.includes('anxiety') || lower.includes('headache')) {
+        classicalFormulations.push('Brahmi Vati (Medhya Rasayana): 2 tablets with warm milk at bedtime.');
+        classicalFormulations.push('Ashwagandharishta: 20ml with equal warm water after dinner.');
+      } else if (lower.includes('skin') || lower.includes('rash') || lower.includes('gout')) {
+        classicalFormulations.push('Kaishore Guggulu: 2 tablets twice daily with water.');
+        classicalFormulations.push('Khadirarishta: 20ml twice daily after meals.');
+      } else {
+        classicalFormulations.push('Comprehensive prescription required following detailed Nadi Pariksha (Pulse Examination).');
+        classicalFormulations.push('Emergency stabilization under clinical supervision.');
+      }
 
       homeRemedies.push('Rest completely in a quiet, temperature-controlled room.');
       homeRemedies.push('Take only light, easily digestible warm liquid gruel (Manda/Peya).');
@@ -683,6 +719,136 @@ Instructions:
       apathyaAvoid.push('Irregular meal timings, skipping meals, and sleeping immediately after eating (Divaswapna).');
     }
 
+    // =========================================================================
+    // 6. Match Authentic Classical Medicines from Pharmacopoeia Database
+    // =========================================================================
+    let recommendedMedicines: any[] = [];
+    try {
+      const allMeds = await dbStore.medicines.find();
+      const scored: { med: any; score: number }[] = [];
+
+      for (const m of allMeds) {
+        const mName = (m.name || '').toLowerCase();
+        const mSkt = (m.sanskritName || '').toLowerCase();
+        const mCmn = (m.commonName || '').toLowerCase();
+        const mInd = (m.classicalIndications || []).join(' ').toLowerCase();
+        const mUses = (m.traditionalUses || '').toLowerCase();
+        const fullMedStr = `${mName} ${mSkt} ${mCmn} ${mInd} ${mUses}`;
+
+        let score = 0;
+
+        // Acidity / Digestion
+        if (
+          (lower.includes('acid') || lower.includes('heartburn') || lower.includes('gerd') || lower.includes('gastric') || lower.includes('digest') || lower.includes('gas') || lower.includes('bloat') || lower.includes('belch') || lower.includes('constipat')) &&
+          (fullMedStr.includes('acid') || fullMedStr.includes('heartburn') || fullMedStr.includes('amlapitta') || fullMedStr.includes('constipation') || fullMedStr.includes('vibandha') || mName.includes('avipattikar') || mName.includes('triphala'))
+        ) {
+          score += 15;
+          if (mName.includes('avipattikar') && (lower.includes('acid') || lower.includes('heartburn') || lower.includes('gerd'))) score += 10;
+          if (mName.includes('triphala') && (lower.includes('constipat') || lower.includes('digest') || lower.includes('bloat'))) score += 10;
+        }
+
+        // Joints / Arthritis
+        if (
+          (lower.includes('joint') || lower.includes('pain') || lower.includes('stiff') || lower.includes('knee') || lower.includes('back') || lower.includes('sciatica') || lower.includes('spondyl') || lower.includes('arthrit') || lower.includes('ache') || lower.includes('lumbago')) &&
+          (fullMedStr.includes('joint') || fullMedStr.includes('sandhivata') || fullMedStr.includes('arthritis') || fullMedStr.includes('sciatica') || fullMedStr.includes('stiffness') || mName.includes('yograj') || mName.includes('maharasnadi') || mName.includes('mahanarayan'))
+        ) {
+          score += 15;
+          if (mName.includes('yograj')) score += 8;
+          if (mName.includes('maharasnadi')) score += 7;
+          if (mName.includes('mahanarayan')) score += 6;
+        }
+
+        // Respiratory / Cough / Cold / Sinus
+        if (
+          (lower.includes('cough') || lower.includes('cold') || lower.includes('congest') || lower.includes('sinus') || lower.includes('throat') || lower.includes('bronch') || lower.includes('rhinit') || lower.includes('sneeze') || lower.includes('phlegm')) &&
+          (fullMedStr.includes('cough') || fullMedStr.includes('kasa') || fullMedStr.includes('shwasa') || fullMedStr.includes('bronchitis') || fullMedStr.includes('sinus') || mName.includes('sitopaladi') || mName.includes('anu thailam') || mName.includes('chyawanprash'))
+        ) {
+          score += 15;
+          if (mName.includes('sitopaladi')) score += 10;
+          if (mName.includes('anu thailam') && lower.includes('sinus')) score += 8;
+          if (mName.includes('chyawanprash')) score += 6;
+        }
+
+        // Mind / Sleep / Stress / Headache
+        if (
+          (lower.includes('sleep') || lower.includes('insomnia') || lower.includes('stress') || lower.includes('anxiety') || lower.includes('memory') || lower.includes('fatigue') || lower.includes('headache') || lower.includes('migraine')) &&
+          (fullMedStr.includes('insomnia') || fullMedStr.includes('anxiety') || fullMedStr.includes('memory') || fullMedStr.includes('fatigue') || fullMedStr.includes('medhya') || mName.includes('brahmi') || mName.includes('ashwagandha') || mName.includes('shankhapushpi'))
+        ) {
+          score += 15;
+          if (mName.includes('brahmi')) score += 10;
+          if (mName.includes('ashwagandha')) score += 8;
+          if (mName.includes('shankhapushpi')) score += 7;
+        }
+
+        // Skin / Rashes / Acne / Eczema / Gout
+        if (
+          (lower.includes('skin') || lower.includes('rash') || lower.includes('itch') || lower.includes('acne') || lower.includes('eczema') || lower.includes('pimple') || lower.includes('psoriasis') || lower.includes('gout') || lower.includes('uric')) &&
+          (fullMedStr.includes('skin') || fullMedStr.includes('kushtha') || fullMedStr.includes('eczema') || fullMedStr.includes('acne') || fullMedStr.includes('gout') || fullMedStr.includes('vatarakta') || mName.includes('kaishore') || mName.includes('khadirarishta'))
+        ) {
+          score += 15;
+          if (mName.includes('kaishore')) score += 10;
+          if (mName.includes('khadirarishta')) score += 8;
+        }
+
+        // General Convalescence & Women's Health
+        if (
+          (lower.includes('period') || lower.includes('menstru') || lower.includes('cramp') || lower.includes('pcos') || lower.includes('weakness') || lower.includes('fatigue') || lower.includes('convalesc')) &&
+          (fullMedStr.includes('convalescence') || fullMedStr.includes('fatigue') || fullMedStr.includes('debility') || fullMedStr.includes('sutika') || mName.includes('dashamularishta'))
+        ) {
+          score += 15;
+          if (mName.includes('dashamularishta')) score += 10;
+        }
+
+        // Keyword overlap from symptom names
+        for (const s of symptoms) {
+          const sWords = (s.symptomName || '').toLowerCase().split(/[\s,/]+/);
+          for (const w of sWords) {
+            if (w.length > 3 && fullMedStr.includes(w)) {
+              score += 4;
+            }
+          }
+        }
+
+        if (score > 0) {
+          scored.push({ med: m, score });
+        }
+      }
+
+      scored.sort((a, b) => b.score - a.score);
+      recommendedMedicines = scored.slice(0, 3).map((item) => ({
+        _id: item.med._id,
+        name: item.med.name,
+        sanskritName: item.med.sanskritName,
+        commonName: item.med.commonName,
+        formulationType: item.med.formulationType,
+        price: item.med.discountPrice || item.med.price || 195,
+        packSize: item.med.packSize || 'Standard Pack',
+        standardDosageNotes: item.med.standardDosageNotes,
+        classicalIndications: item.med.classicalIndications,
+        traditionalUses: item.med.traditionalUses,
+        category: item.med.category || 'Classical Formulation',
+      }));
+
+      // Fallback if no specific condition scored
+      if (recommendedMedicines.length === 0 && allMeds.length > 0) {
+        recommendedMedicines = allMeds.slice(0, 2).map((m: any) => ({
+          _id: m._id,
+          name: m.name,
+          sanskritName: m.sanskritName,
+          commonName: m.commonName,
+          formulationType: m.formulationType,
+          price: m.discountPrice || m.price || 195,
+          packSize: m.packSize || 'Standard Pack',
+          standardDosageNotes: m.standardDosageNotes,
+          classicalIndications: m.classicalIndications,
+          traditionalUses: m.traditionalUses,
+          category: m.category || 'Classical Formulation',
+        }));
+      }
+    } catch (err) {
+      console.warn('[AiService.analyzeSymptoms] Pharmacopoeia query failed, continuing with standard formulations:', err);
+    }
+
     return {
       isEmergency: false,
       severityTier,
@@ -694,6 +860,7 @@ Instructions:
       )} dosha** impacting the **${affectedSrotas.join(', ')}**.`,
       homeRemedies,
       classicalFormulations,
+      recommendedMedicines,
       pathyaDiet,
       apathyaAvoid,
       urgency,

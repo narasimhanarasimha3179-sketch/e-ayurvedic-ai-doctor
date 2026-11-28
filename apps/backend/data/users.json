@@ -258,5 +258,35 @@
     "_id": "1fa4a72c-b39e-42c4-9766-0353fc45afff",
     "createdAt": "2026-11-28T04:31:51.737Z",
     "updatedAt": "2026-11-28T04:31:51.737Z"
+  },
+  {
+    "email": "test.patient.1795840420435@example.com",
+    "passwordHash": "$2a$12$nxoZQgLdYIMZlp1nCLuS7.4dPLZ6gJsNQDsZRGFhEGuXcFsCL7JOC",
+    "role": "patient",
+    "firstName": "Siddharth",
+    "lastName": "Rao",
+    "phoneNumber": "+91 99887 76655",
+    "isEmailVerified": true,
+    "verificationToken": "3055ac0d9cdf116806fdfb8bd211407b8240156b1a67cbc5a4eb4c1fe05c6a39",
+    "isActive": true,
+    "preferredLanguage": "en",
+    "_id": "fd0eaedc-57db-47a2-b42e-c1de1b55f6a0",
+    "createdAt": "2026-11-28T04:33:40.669Z",
+    "updatedAt": "2026-11-28T04:33:40.669Z"
+  },
+  {
+    "email": "test.patient.1795842550115@example.com",
+    "passwordHash": "$2a$12$297id8sAKlh5l0pTdkAsxOyBFkYLJMa.Oslb0WHVnZ1aciZ1Rwq9.",
+    "role": "patient",
+    "firstName": "Siddharth",
+    "lastName": "Rao",
+    "phoneNumber": "+91 99887 76655",
+    "isEmailVerified": true,
+    "verificationToken": "cf871441f62816511247860ffe5b3abd1c56e6cabb34b3108bf9a128b73c4be3",
+    "isActive": true,
+    "preferredLanguage": "en",
+    "_id": "cf794ed4-ea3e-430f-a44f-697b54069713",
+    "createdAt": "2026-11-28T05:09:10.989Z",
+    "updatedAt": "2026-11-28T05:09:10.989Z"
   }
 ]

@@ -483,5 +483,72 @@
     "_id": "f46b3948-7829-4da3-968d-5bc63795b143",
     "createdAt": "2026-11-28T04:31:51.739Z",
     "updatedAt": "2026-11-28T04:31:51.739Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "a4101b45-0ea3-4c86-be21-dbc9b0ab1450",
+    "ipAddress": "127.0.0.1",
+    "timestamp": "2026-11-28T04:33:40.432Z",
+    "_id": "f60508fe-aa03-4bc8-8db4-c7c655edae0e",
+    "createdAt": "2026-11-28T04:33:40.432Z",
+    "updatedAt": "2026-11-28T04:33:40.432Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "PATIENT_REGISTER",
+    "resourceType": "User",
+    "resourceId": "fd0eaedc-57db-47a2-b42e-c1de1b55f6a0",
+    "ipAddress": "127.0.0.1",
+    "timestamp": "2026-11-28T04:33:40.670Z",
+    "_id": "20964912-27e6-47c4-bc31-46109b380e34",
+    "createdAt": "2026-11-28T04:33:40.670Z",
+    "updatedAt": "2026-11-28T04:33:40.670Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "PLANT_IDENTIFY",
+    "resourceType": "MedicinalPlant",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "timestamp": "2026-11-28T04:47:15.027Z",
+    "_id": "814db83e-4708-48ee-b712-6885de81097a",
+    "createdAt": "2026-11-28T04:47:15.027Z",
+    "updatedAt": "2026-11-28T04:47:15.027Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "0dae691d-2402-4156-a8da-9e0bcda32b2a",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "timestamp": "2026-11-28T04:48:06.377Z",
+    "_id": "c1529448-cb21-4b90-b1c1-bb467546c15f",
+    "createdAt": "2026-11-28T04:48:06.377Z",
+    "updatedAt": "2026-11-28T04:48:06.377Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "a4101b45-0ea3-4c86-be21-dbc9b0ab1450",
+    "ipAddress": "127.0.0.1",
+    "timestamp": "2026-11-28T05:09:10.104Z",
+    "_id": "6cca7059-3c47-408f-9b9b-3f9592cd549f",
+    "createdAt": "2026-11-28T05:09:10.104Z",
+    "updatedAt": "2026-11-28T05:09:10.104Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "PATIENT_REGISTER",
+    "resourceType": "User",
+    "resourceId": "cf794ed4-ea3e-430f-a44f-697b54069713",
+    "ipAddress": "127.0.0.1",
+    "timestamp": "2026-11-28T05:09:10.995Z",
+    "_id": "6853a492-bb93-4c00-80a4-dffebe5e3db6",
+    "createdAt": "2026-11-28T05:09:10.995Z",
+    "updatedAt": "2026-11-28T05:09:10.995Z"
   }
 ]

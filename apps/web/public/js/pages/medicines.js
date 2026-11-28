@@ -385,6 +385,8 @@ window.Cart = {
 window.MedicinesPage = {
   medicinesList: [],
   selectedMedicine: null,
+  recommendedFilter: null,
+  spotlightId: null,
 
   async render() {
     const t = (k) => window.I18n.t(k);
@@ -409,6 +411,55 @@ window.MedicinesPage = {
             </div>
           </div>
         </div>
+
+        <!-- Triage Condition Recommendation Banner -->
+        ${
+          this.recommendedFilter
+            ? `
+          <div id="recommended-condition-banner" class="card mb-6" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border: 2px solid #10b981; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15);">
+            <div class="flex justify-between items-center flex-wrap gap-4">
+              <div class="flex items-center gap-3">
+                <div style="width: 48px; height: 48px; border-radius: 10px; background: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                  🎯
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="badge badge-success" style="font-size: 11px; text-transform: uppercase; font-weight: 700;">
+                      Clinical Triage Prescription Match
+                    </span>
+                    <span style="font-size: 12px; color: #047857; font-weight: 600;">&bull; Authentic Pharmacopoeia</span>
+                  </div>
+                  <h2 style="font-size: 20px; font-weight: 800; color: #064e3b; margin-top: 2px;">
+                    Recommended Formulations for: <span style="color: #047857;">"${this.recommendedFilter.symptomQuery}"</span>
+                  </h2>
+                  <p style="font-size: 13px; color: #065f46; margin-top: 2px;">
+                    Classical Ayurvedic formulations indicated for your reported condition, doshic profile, and affected channels.
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-2 items-center flex-wrap">
+                ${
+                  this.recommendedFilter.onlyRecommended
+                    ? `
+                  <button class="btn btn-sm btn-outline" style="border-color: #065f46; color: #064e3b; background: #ffffff; font-weight: 700; padding: 6px 14px;" onclick="MedicinesPage.showAllMedicines()">
+                    👁️ Show All 16 Formulations
+                  </button>
+                `
+                    : `
+                  <button class="btn btn-sm btn-outline" style="border-color: #065f46; color: #064e3b; background: #ffffff; font-weight: 700; padding: 6px 14px;" onclick="MedicinesPage.filterToRecommended()">
+                    🎯 Show Recommended Only
+                  </button>
+                `
+                }
+                <button class="btn btn-sm" style="background: #047857; color: #ffffff; font-weight: 700; padding: 6px 14px; border: none;" onclick="MedicinesPage.clearRecommendedFilter()">
+                  ✕ Clear Filter
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+            : ''
+        }
 
         <!-- Search & Filter Bar -->
         <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
@@ -460,7 +511,24 @@ window.MedicinesPage = {
     try {
       const res = await window.ApiClient.getMedicines();
       this.medicinesList = res.data || [];
-      this.renderGrid(this.medicinesList);
+
+      if (this.recommendedFilter) {
+        this.applyRecommendedScoring();
+        if (this.recommendedFilter.onlyRecommended) {
+          const recOnly = this.medicinesList.filter((m) => m._isRecommended);
+          this.renderGrid(recOnly.length > 0 ? recOnly : this.medicinesList);
+        } else {
+          this.renderGrid(this.medicinesList);
+        }
+      } else {
+        this.renderGrid(this.medicinesList);
+      }
+
+      if (this.spotlightId) {
+        const idToOpen = this.spotlightId;
+        this.spotlightId = null;
+        setTimeout(() => this.showMonograph(idToOpen), 150);
+      }
     } catch (err) {
       document.getElementById('medicines-grid').innerHTML = `
         <div class="card" style="grid-column: span 3; border-color: #ef4444; color: #b91c1c;">
@@ -468,6 +536,78 @@ window.MedicinesPage = {
         </div>
       `;
     }
+  },
+
+  applyRecommendedScoring() {
+    if (!this.recommendedFilter) return;
+    const filter = this.recommendedFilter;
+    const recNames = (filter.recommendedNames || []).map((n) => n.toLowerCase());
+    const recIds = filter.recommendedIds || [];
+    const sWords = (filter.symptomNames || []).join(' ').toLowerCase();
+
+    this.medicinesList.forEach((m) => {
+      const mName = (m.name || '').toLowerCase();
+      const mInd = (m.classicalIndications || []).join(' ').toLowerCase();
+      const mCat = (m.category || '').toLowerCase();
+
+      const isDirectName = recNames.some((rn) => mName.includes(rn) || rn.includes(mName));
+      const isDirectId = recIds.includes(m._id || m.id);
+      const isCat = filter.category && mCat.includes(filter.category.toLowerCase());
+
+      let keywordMatch = false;
+      if (sWords.includes('joint') || sWords.includes('pain') || sWords.includes('stiff') || sWords.includes('knee') || sWords.includes('back')) {
+        if (mName.includes('yograj') || mName.includes('maharasnadi') || mName.includes('mahanarayan')) keywordMatch = true;
+      }
+      if (sWords.includes('acid') || sWords.includes('heartburn') || sWords.includes('digest') || sWords.includes('gas') || sWords.includes('bloat') || sWords.includes('constipat')) {
+        if (mName.includes('avipattikar') || mName.includes('triphala')) keywordMatch = true;
+      }
+      if (sWords.includes('cough') || sWords.includes('cold') || sWords.includes('congest') || sWords.includes('sinus') || sWords.includes('throat')) {
+        if (mName.includes('sitopaladi') || mName.includes('anu thailam') || mName.includes('chyawanprash')) keywordMatch = true;
+      }
+      if (sWords.includes('sleep') || sWords.includes('insomnia') || sWords.includes('stress') || sWords.includes('anxiety') || sWords.includes('headache')) {
+        if (mName.includes('brahmi') || mName.includes('ashwagandha') || mName.includes('shankhapushpi')) keywordMatch = true;
+      }
+      if (sWords.includes('skin') || sWords.includes('rash') || sWords.includes('itch') || sWords.includes('acne') || sWords.includes('gout')) {
+        if (mName.includes('kaishore') || mName.includes('khadirarishta')) keywordMatch = true;
+      }
+
+      m._isRecommended = isDirectName || isDirectId || isCat || keywordMatch;
+    });
+
+    // Sort recommended to top
+    this.medicinesList.sort((a, b) => (b._isRecommended ? 1 : 0) - (a._isRecommended ? 1 : 0));
+  },
+
+  showAllMedicines() {
+    if (this.recommendedFilter) {
+      this.recommendedFilter.onlyRecommended = false;
+    }
+    this.render().then((html) => {
+      document.getElementById('main-root').innerHTML = html;
+      this.afterRender();
+    });
+  },
+
+  filterToRecommended() {
+    if (this.recommendedFilter) {
+      this.recommendedFilter.onlyRecommended = true;
+    }
+    this.render().then((html) => {
+      document.getElementById('main-root').innerHTML = html;
+      this.afterRender();
+    });
+  },
+
+  clearRecommendedFilter() {
+    this.recommendedFilter = null;
+    const banner = document.getElementById('recommended-condition-banner');
+    if (banner) banner.remove();
+    const searchInput = document.getElementById('med-search-input');
+    if (searchInput) searchInput.value = '';
+    const catFilter = document.getElementById('med-cat-filter');
+    if (catFilter) catFilter.value = '';
+    this.medicinesList.forEach((m) => (m._isRecommended = false));
+    this.filterMedicines();
   },
 
   filterMedicines() {
@@ -502,7 +642,7 @@ window.MedicinesPage = {
         <div class="card text-center" style="grid-column: span 3; padding: 50px;">
           <span style="font-size: 36px; display: block; margin-bottom: 8px;">🏺</span>
           <p style="color: #64748b; font-size: 15px;">No medicines found matching the search criteria.</p>
-          <button class="btn btn-sm btn-outline mt-3" onclick="document.getElementById('med-search-input').value=''; document.getElementById('med-cat-filter').value=''; document.getElementById('med-form-filter').value=''; MedicinesPage.filterMedicines();">
+          <button class="btn btn-sm btn-outline mt-3" onclick="document.getElementById('med-search-input').value=''; document.getElementById('med-cat-filter').value=''; document.getElementById('med-form-filter').value=''; MedicinesPage.clearRecommendedFilter();">
             Reset Filters
           </button>
         </div>
@@ -513,16 +653,31 @@ window.MedicinesPage = {
     container.innerHTML = list
       .map(
         (m, idx) => `
-      <div class="card flex flex-col justify-between" style="border: 1px solid #e2e8e3; box-shadow: 0 4px 16px rgba(0,0,0,0.03); transition: transform 0.2s ease;">
+      <div class="card flex flex-col justify-between" style="${
+        m._isRecommended
+          ? 'border: 2px solid #86efac; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 80px); box-shadow: 0 4px 20px rgba(22, 163, 74, 0.12);'
+          : 'border: 1px solid #e2e8e3; box-shadow: 0 4px 16px rgba(0,0,0,0.03);'
+      } transition: transform 0.2s ease;">
         <div>
           <!-- Top Badges -->
-          <div class="flex justify-between items-center mb-2">
-            <span class="badge badge-warning" style="font-size: 11px; text-transform: uppercase;">
-              ${m.formulationType}
-            </span>
-            <span class="badge badge-success" style="font-size: 11px;">
-              ⭐ ${m.rating || 4.8}
-            </span>
+          <div class="flex justify-between items-center mb-2 flex-wrap gap-1">
+            ${
+              m._isRecommended
+                ? `
+              <span class="badge" style="background: #16a34a; color: #ffffff; font-size: 10px; font-weight: 700; padding: 2px 8px; box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);">
+                🎯 Recommended for Your Condition
+              </span>
+            `
+                : ''
+            }
+            <div class="flex gap-1 items-center ml-auto">
+              <span class="badge badge-warning" style="font-size: 10.5px; text-transform: uppercase;">
+                ${m.formulationType}
+              </span>
+              <span class="badge badge-success" style="font-size: 10.5px;">
+                ⭐ ${m.rating || 4.8}
+              </span>
+            </div>
           </div>
 
           <h3 style="font-size: 17px; font-weight: 800; color: #1b5e20;">

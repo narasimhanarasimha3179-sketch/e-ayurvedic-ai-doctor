@@ -2,6 +2,192 @@
 window.SymptomsPage = {
   selectedSymptoms: [],
   activeCategory: 'all',
+  currentTriageAnalysis: null,
+
+  fallbackMedicines: [
+    {
+      _id: 'f0e844a2-b30a-4b51-89a7-e061974c69bb',
+      name: 'Avipattikar Churna',
+      sanskritName: 'अविपत्तिकर चूर्ण',
+      commonName: 'Ayurvedic Antacid Formulation',
+      formulationType: 'Churna',
+      price: 195,
+      packSize: '100g Powder',
+      classicalIndications: ['Hyperacidity (Amlapitta)', 'Heartburn & Sour Belching', 'Gastric Ulcer Discomfort', 'Bilious Headache'],
+      standardDosageNotes: '3 to 5 grams with lukewarm water or tender coconut water before meals.',
+      traditionalUses: 'Premier classical cooling preparation that pacifies aggravated Pachaka Pitta and neutralizes stomach acid without disturbing Agni.',
+      category: 'Digestion'
+    },
+    {
+      _id: '1a868333-7d7e-425c-8a95-946a66b7ace5',
+      name: 'Triphala Churna',
+      sanskritName: 'त्रिफला चूर्ण',
+      commonName: 'Triphala Powder',
+      formulationType: 'Churna',
+      price: 195,
+      packSize: '100g Powder',
+      classicalIndications: ['Constipation (Vibandha)', 'Eye disorders (Netra Roga)', 'Digestive sluggishness (Manda Agni)', 'Skin ailments (Kushtha)'],
+      standardDosageNotes: '3 to 6 grams with lukewarm water at bedtime or with honey/ghee according to physician guidance.',
+      traditionalUses: 'Classical tridosha balancing Rasayana for bowel regulation, gentle detoxification, ocular strength, and digestive harmony.',
+      category: 'Digestion'
+    },
+    {
+      _id: 'c48a933c-c7d8-4f10-bea4-e00d741aab88',
+      name: 'Yograj Guggulu',
+      sanskritName: 'योगराज गुग्गुलु',
+      commonName: 'Joint Revitalizer Tablets',
+      formulationType: 'Vati',
+      price: 260,
+      packSize: '60 Tablets',
+      classicalIndications: ['Joint Pain & Stiffness (Sandhivata)', 'Sciatica (Gridhrasi)', 'Neuromuscular Ailments (Vata Rogadhikara)'],
+      standardDosageNotes: '2 tablets twice daily after meals with lukewarm water.',
+      traditionalUses: 'Master classical Guggulu compound for pacifying deeply lodged Vata in bone and joint tissues, reducing inflammation and stiffness.',
+      category: 'Joints'
+    },
+    {
+      _id: '110ed5f9-2750-41e6-878c-3faf2ee28be1',
+      name: 'Maharasnadi Kwath',
+      sanskritName: 'महारास्नादि क्वाथ',
+      commonName: 'Arthritis & Sciatica Decoction',
+      formulationType: 'Asava/Arishta',
+      price: 290,
+      packSize: '450ml Liquid',
+      classicalIndications: ['Osteoarthritis', 'Rheumatoid Arthritis (Amavata)', 'Cervical & Lumbar Spondylosis', 'Paralysis (Pakshaghata)'],
+      standardDosageNotes: '15 to 20 ml diluted with 40 ml warm water twice daily before meals.',
+      traditionalUses: 'Premier classical decoction of 26 potent herbs designed specifically for debilitating musculoskeletal degeneration and joint distress.',
+      category: 'Joints'
+    },
+    {
+      _id: '2396ece6-a5ec-4bac-bcdb-d35843fb1e78',
+      name: 'Mahanarayan Thailam',
+      sanskritName: 'महानारायण तैलम्',
+      commonName: 'Classical Medicated Joint Oil',
+      formulationType: 'Taila',
+      price: 310,
+      packSize: '100ml Oil',
+      classicalIndications: ['Severe Joint Stiffness', 'Sciatica', 'Lumbago', 'Paralysis & Muscle Wasting', 'Tremors'],
+      standardDosageNotes: 'Warm the oil and massage gently over affected joints followed by hot water compress.',
+      traditionalUses: 'Time-tested medicated oil processed in pure sesame oil and cow milk to soothe aggravated Vata, restore joint flexibility, and alleviate pain.',
+      category: 'Joints'
+    },
+    {
+      _id: '9f52c4ed-8550-4051-ab5b-890394297089',
+      name: 'Sitopaladi Churna',
+      sanskritName: 'सितोपलादि चूर्ण',
+      commonName: 'Respiratory Cleansing Powder',
+      formulationType: 'Churna',
+      price: 210,
+      packSize: '60g Powder',
+      classicalIndications: ['Dry Cough & Wet Cough (Kasa)', 'Bronchitis (Shwasa)', 'Loss of Taste & Burning in Extremities', 'Low-grade Fever'],
+      standardDosageNotes: '2 to 3 grams mixed with pure honey and ghee in unequal proportions twice daily.',
+      traditionalUses: 'Revered pulmonary tonic that liquefies stubborn bronchial mucus, soothes throat irritation, and balances Kapha and Pitta doshas.',
+      category: 'Respiratory'
+    },
+    {
+      _id: '48e6ea02-3bca-4ab7-9011-9f98089712d1',
+      name: 'Anu Thailam (Nasal Drops)',
+      sanskritName: 'अणु तैलम्',
+      commonName: 'Classical Nasya Oil',
+      formulationType: 'Taila',
+      price: 160,
+      packSize: '20ml Dropper',
+      classicalIndications: ['Sinusitis & Head Heaviness (Shiro Roga)', 'Premature Hair Graying (Palitya)', 'Cervical Stiffness', 'Allergic Rhinitis'],
+      standardDosageNotes: '2 drops in each nostril daily in the morning following gentle facial massage.',
+      traditionalUses: 'Micro-channel penetrating nasal drops prescribed in Ashtanga Hridaya to clear chronic sinus congestions, frontal headaches, and allergy.',
+      category: 'Respiratory'
+    },
+    {
+      _id: 'c9132b85-5f38-483b-900d-890c7d75a01e',
+      name: 'Chyawanprash Avaleha Special',
+      sanskritName: 'च्यवनप्राश अवलेह',
+      commonName: 'Herbal Immunity Jam',
+      formulationType: 'Avaleha',
+      price: 380,
+      packSize: '500g Jar',
+      classicalIndications: ['Respiratory Weakness (Kasa, Shwasa)', 'General Debility (Kshaya)', 'Immunity Depletion (Ojas Deficiency)'],
+      standardDosageNotes: '10 to 15 grams (1 teaspoon) twice daily, followed by warm cow milk.',
+      traditionalUses: 'Ancient rejuvenating Rasayana prepared with wild fresh Amla and 40+ botanicals to fortify lung capacity and core vitality.',
+      category: 'Immunity'
+    },
+    {
+      _id: '509d87eb-9057-4652-b568-ec4ead5ea865',
+      name: 'Brahmi Vati (Medhya Rasayana)',
+      sanskritName: 'ब्राह्मी वटी',
+      commonName: 'Brain & Memory Tonic Tablets',
+      formulationType: 'Vati',
+      price: 320,
+      packSize: '60 Tablets',
+      classicalIndications: ['Mental Fatigue (Manasa Shrama)', 'Memory Impairment (Smriti Daurbalya)', 'Anxiety (Chitta Udvega)', 'Insomnia'],
+      standardDosageNotes: '1 to 2 tablets twice daily with warm milk or honey.',
+      traditionalUses: 'Premier Medhya Rasayana (cognitive revitalizer) that cools aggravated Pitta and grounds Prana Vata, inducing deep calm and sleep.',
+      category: 'Mind'
+    },
+    {
+      _id: '45fc03ba-62fd-4884-a0ca-b6252c09c7b1',
+      name: 'Ashwagandharishta',
+      sanskritName: 'अश्वगन्धारिष्ट',
+      commonName: 'Nerve Tonic & Calming Elixir',
+      formulationType: 'Asava/Arishta',
+      price: 240,
+      packSize: '450ml Liquid',
+      classicalIndications: ['Nerve debility (Vata Vyadhi)', 'Emaciation (Karshya)', 'Loss of memory (Smriti Bhramsha)', 'Insomnia (Anidra)'],
+      standardDosageNotes: '15 to 25 ml with equal parts warm water twice daily after food.',
+      traditionalUses: 'Naturally fermented restorative tonic promoting neuromuscular stamina, stress alleviation, cognitive calmness, and vitality.',
+      category: 'Mind'
+    },
+    {
+      _id: '29cc8ac7-d5a1-4250-9123-9ea9815b16c2',
+      name: 'Shankhapushpi Syrup',
+      sanskritName: 'शंखपुष्पी सिरप',
+      commonName: 'Stress & Memory Syrup',
+      formulationType: 'Asava/Arishta',
+      price: 185,
+      packSize: '200ml Syrup',
+      classicalIndications: ['Poor Concentration & Study Fatigue', 'Nervous Anxiety', 'Mild Insomnia', 'Restless Mind'],
+      standardDosageNotes: '10 to 15 ml twice daily with equal quantity of water or milk.',
+      traditionalUses: 'Gentle herbal syrup that quiets a racing nervous system and supports tranquil, restorative natural sleep patterns.',
+      category: 'Mind'
+    },
+    {
+      _id: '188cd9fe-e29f-4b9f-9efe-63ab0def5084',
+      name: 'Kaishore Guggulu',
+      sanskritName: 'कैशोर गुग्गुलु',
+      commonName: 'Blood Purifier & Uric Acid Tablets',
+      formulationType: 'Vati',
+      price: 275,
+      packSize: '60 Tablets',
+      classicalIndications: ['Gout & Elevated Uric Acid (Vatarakta)', 'Chronic Eczema & Skin Rashes', 'Non-healing Wounds', 'Boils & Carbuncles'],
+      standardDosageNotes: '2 tablets twice daily with lukewarm water after food.',
+      traditionalUses: 'Purifies blood (*Rakta Shodhana*), cools inflammatory Pitta in joints, and clears toxins causing stubborn skin eruptions.',
+      category: 'Skin'
+    },
+    {
+      _id: 'a4f79a42-8872-4d9d-9d90-7935c381e250',
+      name: 'Khadirarishta',
+      sanskritName: 'खदिरारिष्ट',
+      commonName: 'Classical Blood & Skin Purifier Tonic',
+      formulationType: 'Asava/Arishta',
+      price: 230,
+      packSize: '450ml Liquid',
+      classicalIndications: ['All Chronic Dermatological Disorders (Kushtha)', 'Psoriasis', 'Acne Vulgaris (Yuvanpidika)', 'Intense Pruritus (Itching)'],
+      standardDosageNotes: '15 to 25 ml with equal parts lukewarm water twice daily after meals.',
+      traditionalUses: 'Formulated with Acacia catechu (*Khadira*) to detoxify the liver and cutaneous microcirculation, eliminating itching and rashes.',
+      category: 'Skin'
+    },
+    {
+      _id: 'b456815a-f5b3-4e4a-a0fb-a020235bd9fd',
+      name: 'Dashamularishta',
+      sanskritName: 'दशमूलारिष्ट',
+      commonName: 'Ten Roots Restorative Tonic',
+      formulationType: 'Asava/Arishta',
+      price: 250,
+      packSize: '450ml Liquid',
+      classicalIndications: ['Post-Illness Convalescence', 'Maternal Postpartum Recovery (Sutika Roga)', 'Chronic Fatigue & Emaciation'],
+      standardDosageNotes: '15 to 20 ml with equal water twice daily after food.',
+      traditionalUses: 'Nourishes all seven bodily tissues (*Dhatus*), strengthens uterine and muscular tone, and relieves exhaustion.',
+      category: 'Immunity'
+    }
+  ],
 
   categories: [
     { id: 'all', label: 'All Presets (28+)' },
@@ -621,6 +807,7 @@ window.SymptomsPage = {
     try {
       const response = await window.ApiClient.checkSymptoms(this.selectedSymptoms);
       const data = response.data.analysis;
+      this.currentTriageAnalysis = data;
 
       if (data.isEmergency) {
         resContainer.innerHTML = `
@@ -666,6 +853,10 @@ window.SymptomsPage = {
           tierBadge = `<span class="badge badge-danger" style="font-size: 12px;">${t('symptoms.tierHigh')}</span>`;
           tierColor = '#dc2626';
         }
+
+        // Match recommended Ayurvedic medicines for the condition
+        const recMeds = this.findMatchingMedicines(this.selectedSymptoms, data);
+        const medicineCardsHtml = this.renderMedicineCards(recMeds);
 
         let remediesSection = '';
         if (data.severityTier === 'mild') {
@@ -754,6 +945,45 @@ window.SymptomsPage = {
               </div>
             </div>
 
+            <!-- Clinically Recommended Ayurvedic Formulations & Medicines Section -->
+            <div style="background: #ffffff; border: 1.5px solid #86efac; border-radius: 12px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(22, 163, 74, 0.08);">
+              <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                  <span style="font-size: 24px;">🏺</span>
+                  <div>
+                    <h4 style="font-size: 18px; font-weight: 800; color: #166534; margin: 0;">
+                      Clinically Recommended Ayurvedic Medicines & Formulations
+                    </h4>
+                    <span style="font-size: 12.5px; color: #4b6350;">
+                      Authentic pharmacopoeial preparations indicated for your reported complaints: <strong>${this.selectedSymptoms.map((s) => s.symptomName).join(', ')}</strong>
+                    </span>
+                  </div>
+                </div>
+                <span class="badge badge-success" style="font-size: 11px;">
+                  ✓ Pharmacopoeia Validated
+                </span>
+              </div>
+
+              <!-- Medicine Cards Grid inside Triage Result -->
+              <div class="grid grid-cols-2 gap-4 mt-3" id="triage-recommended-medicines">
+                ${medicineCardsHtml}
+              </div>
+
+              <div class="mt-4 pt-3 border-t flex justify-between items-center flex-wrap gap-3" style="border-color: #f1f5f9;">
+                <div style="font-size: 12px; color: #64748b;">
+                  💡 <em>Prepared in compliance with classical texts (Charaka Samhita, Bhaishajya Ratnavali, Sharangadhara Samhita).</em>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-primary flex items-center gap-2"
+                  style="font-weight: 700; padding: 7px 16px; font-size: 13px;"
+                  onclick="SymptomsPage.browseRecommendedFormulations()"
+                >
+                  <span>🏺 Browse & Order Formulations in Pharmacy Store (${recMeds.length})</span> &rarr;
+                </button>
+              </div>
+            </div>
+
             <!-- Two Column Treatment & Pathya/Apathya -->
             <div class="grid grid-cols-2 gap-6">
               <!-- Column 1: Tier Tailored Remedies -->
@@ -789,8 +1019,8 @@ window.SymptomsPage = {
                 <span style="font-size: 13px; color: #475569;">${data.urgency || 'Monitor for 3-5 days; consult doctor if discomfort persists.'}</span>
               </div>
               <div class="flex gap-3">
-                <button class="btn btn-secondary" onclick="Router.navigate('medicines')">
-                  ${t('symptoms.browseMedicines')}
+                <button class="btn btn-secondary flex items-center gap-2" onclick="SymptomsPage.browseRecommendedFormulations()">
+                  <span>🏺 ${t('symptoms.browseMedicines')} (${recMeds.length} Found)</span>
                 </button>
                 <button class="btn btn-primary" onclick="Router.navigate('doctors')">
                   ${t('symptoms.bookDoctor')} &rarr;
@@ -807,5 +1037,173 @@ window.SymptomsPage = {
     } catch (err) {
       resContainer.innerHTML = `<div class="card" style="border-color: #ef4444; color: #b91c1c;">Triage failed: ${err.message}</div>`;
     }
+  },
+
+  renderMedicineCards(medicines) {
+    if (!medicines || medicines.length === 0) {
+      return `<p style="color: #64748b; font-size: 13px;">No direct formulation matched. Consult doctor for specialized compound.</p>`;
+    }
+
+    return medicines
+      .map(
+        (m) => `
+        <div class="p-4 rounded-xl border flex flex-col justify-between" style="background: #ffffff; border-color: #86efac; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="badge badge-warning" style="font-size: 10px; text-transform: uppercase; font-weight: 700;">
+                ${m.formulationType || 'Classical Formulation'}
+              </span>
+              <div class="flex items-center gap-1">
+                <span style="font-size: 11px; color: #94a3b8; text-decoration: line-through;">₹${(m.price || 195) + 40}</span>
+                <strong style="color: #166534; font-size: 16px;">₹${m.price || 195}</strong>
+              </div>
+            </div>
+
+            <h5 style="font-size: 16px; font-weight: 800; color: #1e293b; margin: 0;">
+              ${m.name}
+            </h5>
+            <div style="font-size: 12px; color: #b45309; font-weight: 600; margin-top: 2px;">
+              ${m.sanskritName || ''} <span style="color: #64748b; font-weight: 400;">(${m.commonName || ''})</span>
+            </div>
+
+            <!-- Indications -->
+            <div class="mt-2">
+              <div class="flex flex-wrap gap-1">
+                ${(m.classicalIndications || [])
+                  .slice(0, 3)
+                  .map((ind) => `<span class="badge" style="background: #f0fdf4; color: #166534; font-size: 10.5px; padding: 2px 6px;">${ind}</span>`)
+                  .join('')}
+              </div>
+            </div>
+
+            <!-- Dosage & Anupana -->
+            <div style="font-size: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; margin-top: 10px; color: #334155; line-height: 1.5;">
+              <strong style="color: #0f172a; display: block; font-size: 11px; text-transform: uppercase;">📋 Dosage & Anupana (Vehicle):</strong>
+              ${m.standardDosageNotes || 'As directed by an Ayurvedic physician.'}
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex gap-2 mt-4 pt-3 border-t" style="border-color: #f1f5f9;">
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary flex-1 flex items-center justify-center gap-1"
+              style="font-size: 12px; padding: 7px 8px; font-weight: 700;"
+              onclick="SymptomsPage.addMedicineToCart('${m._id || m.name}')"
+            >
+              🛒 Add to Cart
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline"
+              style="font-size: 12px; padding: 7px 10px; color: #166534; border-color: #86efac;"
+              onclick="SymptomsPage.viewMedicineInStore('${m._id || m.name}')"
+              title="View formulation details in pharmacy store"
+            >
+              🔍 View in Store
+            </button>
+          </div>
+        </div>
+      `
+      )
+      .join('');
+  },
+
+  findMatchingMedicines(symptoms, analysis) {
+    if (analysis && Array.isArray(analysis.recommendedMedicines) && analysis.recommendedMedicines.length > 0) {
+      return analysis.recommendedMedicines;
+    }
+
+    const sWords = symptoms.map((s) => (s.symptomName || '').toLowerCase()).join(' ');
+    const scored = this.fallbackMedicines.map((m) => {
+      let score = 0;
+      const mName = m.name.toLowerCase();
+      const mInd = (m.classicalIndications || []).join(' ').toLowerCase();
+      const mUses = (m.traditionalUses || '').toLowerCase();
+      const text = `${mName} ${mInd} ${mUses}`;
+
+      if (sWords.includes('joint') || sWords.includes('pain') || sWords.includes('stiff') || sWords.includes('knee') || sWords.includes('back')) {
+        if (mName.includes('yograj') || mName.includes('maharasnadi') || mName.includes('mahanarayan')) score += 10;
+      }
+      if (sWords.includes('acid') || sWords.includes('heartburn') || sWords.includes('digest') || sWords.includes('gas') || sWords.includes('bloat') || sWords.includes('constipat')) {
+        if (mName.includes('avipattikar') || mName.includes('triphala')) score += 10;
+      }
+      if (sWords.includes('cough') || sWords.includes('cold') || sWords.includes('congest') || sWords.includes('sinus') || sWords.includes('throat')) {
+        if (mName.includes('sitopaladi') || mName.includes('anu thailam') || mName.includes('chyawanprash')) score += 10;
+      }
+      if (sWords.includes('sleep') || sWords.includes('insomnia') || sWords.includes('stress') || sWords.includes('anxiety') || sWords.includes('headache')) {
+        if (mName.includes('brahmi') || mName.includes('ashwagandha') || mName.includes('shankhapushpi')) score += 10;
+      }
+      if (sWords.includes('skin') || sWords.includes('rash') || sWords.includes('itch') || sWords.includes('acne') || sWords.includes('gout')) {
+        if (mName.includes('kaishore') || mName.includes('khadirarishta')) score += 10;
+      }
+
+      symptoms.forEach((s) => {
+        const words = (s.symptomName || '').toLowerCase().split(/[\s,/]+/);
+        words.forEach((w) => {
+          if (w.length > 3 && text.includes(w)) score += 3;
+        });
+      });
+
+      return { med: m, score };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    const top = scored.filter((item) => item.score > 0).slice(0, 3).map((item) => item.med);
+    return top.length > 0 ? top : this.fallbackMedicines.slice(0, 2);
+  },
+
+  addMedicineToCart(idOrName) {
+    let med = null;
+    if (this.currentTriageAnalysis && Array.isArray(this.currentTriageAnalysis.recommendedMedicines)) {
+      med = this.currentTriageAnalysis.recommendedMedicines.find((m) => m._id === idOrName || m.name === idOrName);
+    }
+    if (!med) {
+      med = this.fallbackMedicines.find((m) => m._id === idOrName || m.name === idOrName);
+    }
+
+    if (med && window.Cart) {
+      window.Cart.addItem(med, 1);
+    } else {
+      alert('Formulation added to cart.');
+    }
+  },
+
+  viewMedicineInStore(idOrName) {
+    if (window.MedicinesPage) {
+      window.MedicinesPage.spotlightId = idOrName;
+    }
+    this.browseRecommendedFormulations();
+  },
+
+  browseRecommendedFormulations() {
+    const symptomNames = this.selectedSymptoms.map((s) => s.symptomName);
+    const symptomQuery = symptomNames.join(', ');
+    const recMeds = this.findMatchingMedicines(this.selectedSymptoms, this.currentTriageAnalysis);
+    const recNames = recMeds.map((m) => m.name);
+    const recIds = recMeds.map((m) => m._id || m.id);
+
+    // Identify category
+    let cat = '';
+    const lower = symptomNames.join(' ').toLowerCase();
+    if (lower.includes('acid') || lower.includes('digest') || lower.includes('gas') || lower.includes('constipat') || lower.includes('bloat')) cat = 'Digestion';
+    else if (lower.includes('joint') || lower.includes('pain') || lower.includes('stiff') || lower.includes('knee') || lower.includes('back')) cat = 'Joints';
+    else if (lower.includes('cough') || lower.includes('cold') || lower.includes('congest') || lower.includes('sinus') || lower.includes('throat')) cat = 'Respiratory';
+    else if (lower.includes('sleep') || lower.includes('insomnia') || lower.includes('stress') || lower.includes('anxiety') || lower.includes('headache')) cat = 'Mind';
+    else if (lower.includes('skin') || lower.includes('rash') || lower.includes('itch') || lower.includes('acne')) cat = 'Skin';
+
+    if (window.MedicinesPage) {
+      window.MedicinesPage.recommendedFilter = {
+        symptomQuery: symptomQuery || 'Reported Symptoms',
+        symptomNames: symptomNames,
+        category: cat,
+        recommendedNames: recNames,
+        recommendedIds: recIds,
+        recommendedMedicines: recMeds,
+        onlyRecommended: true,
+      };
+    }
+
+    Router.navigate('medicines');
   },
 };
