@@ -25,6 +25,10 @@ class ApiClient {
     localStorage.removeItem('ayur_user');
   }
 
+  static clearAuth() {
+    this.clearTokens();
+  }
+
   static getUser() {
     const raw = localStorage.getItem('ayur_user');
     return raw ? JSON.parse(raw) : null;

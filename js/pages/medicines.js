@@ -387,6 +387,8 @@ window.MedicinesPage = {
   selectedMedicine: null,
 
   async render() {
+    const t = (k) => window.I18n.t(k);
+
     return `
       <div class="container" style="padding: 40px 20px;">
         <div class="card mb-6" style="border-left: 5px solid #1b5e20; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);">
@@ -394,10 +396,10 @@ window.MedicinesPage = {
             <div>
               <div class="flex items-center gap-2">
                 <span style="font-size: 32px;">🏺</span>
-                <h1 style="font-size: 28px; font-weight: 800; color: #1b5e20;">Authentic Classical Ayurvedic Pharmacy</h1>
+                <h1 style="font-size: 28px; font-weight: 800; color: #1b5e20;">${t('medicines.title')}</h1>
               </div>
               <p style="color: #4b6350; font-size: 15px; margin-top: 4px; line-height: 1.5;">
-                Standardized classical formulations prepared strictly according to the Ayurvedic Pharmacopoeia of India (API) & Charaka Samhita.
+                ${t('medicines.subtitle')}
               </p>
             </div>
             <div>
