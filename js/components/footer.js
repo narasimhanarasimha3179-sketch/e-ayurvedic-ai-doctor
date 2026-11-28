@@ -7,7 +7,7 @@ window.Footer = {
           <!-- Col 1: Brand & Purpose -->
           <div>
             <div class="flex items-center gap-2 mb-3">
-              <span style="font-size: 24px;">🌿</span>
+              <img src="assets/logo.svg" alt="E-Ayurveda Logo" style="width: 32px; height: 32px; border-radius: 8px;" />
               <strong style="color: #ffffff; font-size: 18px;">E-Ayurvedic AI Doctor</strong>
             </div>
             <p style="font-size: 13px; line-height: 1.6; color: #8a9c8e;">
