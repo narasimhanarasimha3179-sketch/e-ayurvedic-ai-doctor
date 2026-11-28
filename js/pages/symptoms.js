@@ -1,12 +1,78 @@
-// AI Symptom Checker & Clinical Triage Page
+// AI Symptom Checker & Clinical Triage Page with Categorized Presets & Interactive Tiers
 window.SymptomsPage = {
   selectedSymptoms: [],
+  activeCategory: 'all',
+
+  categories: [
+    { id: 'all', label: 'All Presets (28+)' },
+    { id: 'digestion', label: '🔥 Digestion & Acidity' },
+    { id: 'joints', label: '🦴 Joints & Body Pain' },
+    { id: 'mind', label: '🧠 Head, Mind & Sleep' },
+    { id: 'respiratory', label: '🌬️ Cough & Allergy' },
+    { id: 'skin', label: '🌿 Skin & Hair' },
+    { id: 'metabolism', label: '🩺 Metabolic & Vitals' },
+    { id: 'emergency', label: '🚨 Emergencies' },
+  ],
+
+  presetCatalog: [
+    // Digestion
+    { name: 'Acidity, Heartburn & Sour Belching', category: 'digestion', severity: 'mild', duration: '2 to 5 days' },
+    { name: 'Severe Acid Reflux & Gastric Burning', category: 'digestion', severity: 'severe', duration: '1 to 3 weeks' },
+    { name: 'Indigestion, Gas & Abdominal Bloating', category: 'digestion', severity: 'mild', duration: '2 to 5 days' },
+    { name: 'Chronic Constipation & Incomplete Evacuation', category: 'digestion', severity: 'moderate', duration: 'More than 1 month' },
+    { name: 'Loss of Appetite & Coated Tongue (Ama)', category: 'digestion', severity: 'mild', duration: '2 to 5 days' },
+    { name: 'IBS, Cramping & Loose Stools', category: 'digestion', severity: 'moderate', duration: '1 to 3 weeks' },
+
+    // Joints & Body Pain
+    { name: 'Knee Joint Pain & Morning Stiffness', category: 'joints', severity: 'moderate', duration: 'More than 1 month' },
+    { name: 'Lower Backache & Sciatica Radiating Pain', category: 'joints', severity: 'moderate', duration: '1 to 3 weeks' },
+    { name: 'Whole Body Musculoskeletal Aches & Soreness', category: 'joints', severity: 'moderate', duration: '2 to 5 days' },
+    { name: 'Frozen Shoulder & Neck Muscle Spasms', category: 'joints', severity: 'mild', duration: '1 to 3 weeks' },
+    { name: 'Calcaneal Heel Pain & Tendon Stiffness', category: 'joints', severity: 'mild', duration: 'More than 1 month' },
+    { name: 'Acute Inflammatory Joint Swelling & Redness', category: 'joints', severity: 'severe', duration: '2 to 5 days' },
+
+    // Head, Mind & Sleep
+    { name: 'Tension Headache & Forehead Heaviness', category: 'mind', severity: 'mild', duration: 'Less than 24 hours' },
+    { name: 'Throbbing Unilateral Migraine with Nausea', category: 'mind', severity: 'severe', duration: 'Less than 24 hours' },
+    { name: 'Insomnia, Racing Thoughts & Restlessness', category: 'mind', severity: 'moderate', duration: 'More than 1 month' },
+    { name: 'Chronic Stress, Anxiety & Mental Agitation', category: 'mind', severity: 'moderate', duration: '1 to 3 weeks' },
+    { name: 'Mental Exhaustion, Dizziness & Brain Fog', category: 'mind', severity: 'mild', duration: '2 to 5 days' },
+    { name: 'Postural Lightheadedness & Mild Vertigo', category: 'mind', severity: 'moderate', duration: '2 to 5 days' },
+
+    // Respiratory & Allergy
+    { name: 'Dry Persistent Cough & Scratchy Throat', category: 'respiratory', severity: 'mild', duration: '2 to 5 days' },
+    { name: 'Wet Productive Cough with Chest Congestion', category: 'respiratory', severity: 'mild', duration: '2 to 5 days' },
+    { name: 'Sinus Congestion & Throbbing Facial Pressure', category: 'respiratory', severity: 'moderate', duration: '1 to 3 weeks' },
+    { name: 'Frequent Morning Sneezing & Allergic Rhinitis', category: 'respiratory', severity: 'moderate', duration: 'More than 1 month' },
+    { name: 'Wheezing & Mild Breathlessness on Exertion', category: 'respiratory', severity: 'severe', duration: '2 to 5 days' },
+
+    // Skin & Hair
+    { name: 'Itchy Red Skin Rashes & Allergic Urticaria', category: 'skin', severity: 'moderate', duration: 'Less than 24 hours' },
+    { name: 'Dry Flaky Skin Patches & Eczema', category: 'skin', severity: 'moderate', duration: 'More than 1 month' },
+    { name: 'Facial Acne, Cystic Pimples & Excessive Oil', category: 'skin', severity: 'mild', duration: 'More than 1 month' },
+    { name: 'Excessive Hair Thinning & Scalp Dandruff', category: 'skin', severity: 'mild', duration: 'More than 1 month' },
+    { name: 'Burning Sensation in Palms & Soles of Feet', category: 'skin', severity: 'mild', duration: '1 to 3 weeks' },
+
+    // Metabolic & Vitals
+    { name: 'Excessive Thirst, Dry Mouth & Frequent Urination', category: 'metabolism', severity: 'moderate', duration: '1 to 3 weeks' },
+    { name: 'Chronic Daytime Fatigue & Low Stamina', category: 'metabolism', severity: 'mild', duration: 'More than 1 month' },
+    { name: 'Sudden Flushed Head & High Blood Pressure Feeling', category: 'metabolism', severity: 'moderate', duration: 'Less than 24 hours' },
+    { name: 'Burning Sensation during Micturition', category: 'metabolism', severity: 'moderate', duration: '2 to 5 days' },
+    { name: 'Water Retention, Puffy Eyes & Weight Heaviness', category: 'metabolism', severity: 'moderate', duration: '1 to 3 weeks' },
+
+    // Emergency Red-Flags
+    { name: 'Acute Radiating Chest Pain & Arm Heaviness', category: 'emergency', severity: 'severe', duration: 'Less than 24 hours' },
+    { name: 'Sudden Severe Breathlessness & Air Gasping', category: 'emergency', severity: 'severe', duration: 'Less than 24 hours' },
+    { name: 'Sudden Facial Numbness & Slurred Speech', category: 'emergency', severity: 'severe', duration: 'Less than 24 hours' },
+    { name: 'High Spiking Fever with Delirium or Stiff Neck', category: 'emergency', severity: 'severe', duration: 'Less than 24 hours' },
+  ],
 
   render() {
     const t = (k) => window.I18n.t(k);
 
     return `
       <div class="container" style="padding: 40px 20px;">
+        <!-- Header Banner -->
         <div class="card mb-6" style="border-left: 5px solid #0284c7; background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);">
           <div class="flex items-center gap-3">
             <span style="font-size: 32px;">🩺</span>
@@ -20,7 +86,7 @@ window.SymptomsPage = {
         </div>
 
         <div class="grid grid-cols-3 gap-6">
-          <!-- Left Column: Input Form -->
+          <!-- Left Column: Search Bar & Preset Library -->
           <div class="card" style="grid-column: span 1; border: 1px solid #e2e8f0;">
             <div class="flex items-center gap-2 mb-3">
               <span style="font-size: 20px;">➕</span>
@@ -28,44 +94,78 @@ window.SymptomsPage = {
             </div>
             
             <div class="flex flex-col gap-4">
-              <div>
-                <label style="font-size: 13px; font-weight: 600; color: #374151; display: block; margin-bottom: 6px;">${t('symptoms.symptomName')}</label>
-                <input type="text" id="symptom-name-input" class="input" placeholder="${t('symptoms.symptomName')} (e.g. Acidity, Joint pain, Cough)..." />
+              <!-- Symptom Search Input -->
+              <div style="position: relative;">
+                <label style="font-size: 13px; font-weight: 600; color: #374151; display: block; margin-bottom: 6px;">
+                  ${t('symptoms.symptomName')}
+                </label>
+                <div style="position: relative;">
+                  <input
+                    type="text"
+                    id="symptom-name-input"
+                    class="input"
+                    placeholder="Search or type symptom (e.g. Acidity, Blurry vision, Heel pain)..."
+                    style="width: 100%; padding-right: 30px; font-size: 14px;"
+                    oninput="SymptomsPage.onSearchInput(this.value)"
+                    onkeydown="if(event.key === 'Enter'){ event.preventDefault(); SymptomsPage.addSymptom(); }"
+                  />
+                  <span id="symptom-input-clear" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8; display: none; font-size: 14px;" onclick="SymptomsPage.clearInput()">✕</span>
+                </div>
+                <!-- Autocomplete Dropdown List -->
+                <div id="symptoms-autocomplete-dropdown" style="display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 50; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-height: 220px; overflow-y: auto; margin-top: 4px;"></div>
+                <div id="symptom-active-feedback" style="font-size: 11px; color: #166534; margin-top: 4px; display: none; font-weight: 600;"></div>
               </div>
 
-              <!-- Quick Symptom Category Presets -->
+              <!-- Categorized Quick Presets Filter Tabs -->
               <div>
-                <label style="font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 6px;">${t('symptoms.quickPresetsLabel')}</label>
-                <div class="flex flex-wrap gap-1">
-                  <span class="badge badge-info cursor-pointer" onclick="SymptomsPage.addPreset('Acidity, Heartburn & Sour Belching', 'mild')">+ Acidity (Mild)</span>
-                  <span class="badge badge-warning cursor-pointer" onclick="SymptomsPage.addPreset('Severe Acid Reflux & Gastric Burning', 'severe')">+ Acidity (Severe)</span>
-                  <span class="badge badge-info cursor-pointer" onclick="SymptomsPage.addPreset('Indigestion, Gas & Abdominal Bloating', 'mild')">+ Indigestion</span>
-                  <span class="badge badge-warning cursor-pointer" onclick="SymptomsPage.addPreset('Knee Joint Pain & Morning Stiffness', 'moderate')">+ Knee Pain (Mid)</span>
-                  <span class="badge badge-info cursor-pointer" onclick="SymptomsPage.addPreset('Insomnia, Racing Thoughts & Restlessness', 'moderate')">+ Insomnia</span>
-                  <span class="badge badge-info cursor-pointer" onclick="SymptomsPage.addPreset('Dry Persistent Cough & Throat Irritation', 'mild')">+ Dry Cough</span>
-                  <span class="badge badge-info cursor-pointer" onclick="SymptomsPage.addPreset('Itchy Red Skin Rashes & Eczema', 'moderate')">+ Skin Rashes</span>
-                  <span class="badge badge-danger cursor-pointer" onclick="SymptomsPage.addPreset('Acute Radiating Chest Pain & Heaviness', 'severe')">🚨 Chest Pain (Emergency)</span>
+                <label style="font-size: 12px; font-weight: 700; color: #475569; display: block; margin-bottom: 6px;">
+                  ${t('symptoms.quickPresetsLabel')}
+                </label>
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-1 mb-2" id="preset-category-tabs">
+                  ${this.categories
+                    .map(
+                      (c) => `
+                    <button
+                      type="button"
+                      class="btn btn-xs ${this.activeCategory === c.id ? 'btn-primary' : 'btn-outline'}"
+                      style="font-size: 10.5px; padding: 2px 7px; border-radius: 6px; ${this.activeCategory === c.id ? 'background: #1b5e20; border-color: #1b5e20;' : 'color: #334155; border-color: #cbd5e1;'}"
+                      onclick="SymptomsPage.filterCategory('${c.id}')"
+                    >
+                      ${c.label}
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+
+                <!-- Presets Badges List -->
+                <div class="flex flex-wrap gap-1" id="presets-badges-container" style="max-height: 180px; overflow-y: auto; padding: 4px; background: #f8fafc; border-radius: 6px; border: 1px solid #e2e8f0;">
+                  ${this.renderPresetsList()}
                 </div>
               </div>
 
               <!-- Severity Selector -->
               <div>
                 <label style="font-size: 13px; font-weight: 600; color: #374151; display: block; margin-bottom: 6px;">
-                  ${t('symptoms.severity')}
+                  ${t('symptoms.severity')} <span style="font-weight: 400; color: #6b7280;">(Alters remedies & urgency)</span>
                 </label>
-                <select id="symptom-severity-select" class="select" onchange="SymptomsPage.onSeverityChanged(this.value)">
+                <select id="symptom-severity-select" class="select" onchange="SymptomsPage.onSeverityDropdownChanged(this.value)">
                   <option value="mild">${t('symptoms.severityMild')}</option>
                   <option value="moderate" selected>${t('symptoms.severityModerate')}</option>
                   <option value="severe">${t('symptoms.severitySevere')}</option>
                 </select>
-                <div id="severity-explainer" style="font-size: 11px; margin-top: 4px; color: #64748b;">
+                <div id="severity-explainer" style="font-size: 11px; margin-top: 4px; color: #b45309; font-weight: 500;">
                   * Mid severity generates classical formulations (Churna, Vati) and recommends scheduled doctor visit.
                 </div>
               </div>
 
+              <!-- Duration Selector -->
               <div>
-                <label style="font-size: 13px; font-weight: 600; color: #374151; display: block; margin-bottom: 6px;">${t('symptoms.duration')}</label>
-                <select id="symptom-duration-select" class="select">
+                <label style="font-size: 13px; font-weight: 600; color: #374151; display: block; margin-bottom: 6px;">
+                  ${t('symptoms.duration')}
+                </label>
+                <select id="symptom-duration-select" class="select" onchange="SymptomsPage.onDurationDropdownChanged(this.value)">
                   <option value="Less than 24 hours">${t('symptoms.durationLess24')}</option>
                   <option value="2 to 5 days" selected>${t('symptoms.duration2to5')}</option>
                   <option value="1 to 3 weeks">${t('symptoms.duration1to3w')}</option>
@@ -73,17 +173,17 @@ window.SymptomsPage = {
                 </select>
               </div>
 
-              <button type="button" class="btn btn-secondary w-full" onclick="SymptomsPage.addSymptom()">
+              <button type="button" class="btn btn-secondary w-full" onclick="SymptomsPage.addSymptom()" style="font-weight: 700; padding: 10px;">
                 ${t('symptoms.addActiveBtn')}
               </button>
             </div>
           </div>
 
-          <!-- Right Column: Current List & Triage Trigger -->
+          <!-- Right Column: Reported Complaints & Triage Trigger -->
           <div class="card" style="grid-column: span 2; border: 1px solid #e2e8f0;" id="symptoms-list-area">
             <div class="flex justify-between items-center mb-3">
               <h3 style="font-size: 18px; font-weight: 700; color: #1b5e20;">
-                ${t('symptoms.reportedTitle')} (${this.selectedSymptoms.length})
+                ${t('symptoms.reportedTitle')} (<span id="symptoms-count-badge">${this.selectedSymptoms.length}</span>)
               </h3>
               ${this.selectedSymptoms.length > 0 ? `<button class="btn btn-sm btn-outline" onclick="SymptomsPage.clearAll()">${t('symptoms.clearAll')}</button>` : ''}
             </div>
@@ -96,7 +196,7 @@ window.SymptomsPage = {
               <span style="font-size: 13px; color: #64748b;">
                 ${t('symptoms.emptyHint')}
               </span>
-              <button class="btn btn-primary" onclick="SymptomsPage.runTriage()" id="run-triage-btn" style="padding: 10px 24px; font-size: 15px;">
+              <button class="btn btn-primary" onclick="SymptomsPage.runTriage()" id="run-triage-btn" style="padding: 10px 24px; font-size: 15px; font-weight: 700;">
                 ${t('symptoms.analyzeBtn')} &rarr;
               </button>
             </div>
@@ -109,28 +209,240 @@ window.SymptomsPage = {
     `;
   },
 
-  onSeverityChanged(val) {
-    const el = document.getElementById('severity-explainer');
-    if (!el) return;
-    if (val === 'mild') {
-      el.innerHTML = '* Low severity recommends kitchen teas, home herbal decoctions, and dietary adjustments.';
-      el.style.color = '#15803d';
-    } else if (val === 'moderate') {
-      el.innerHTML = '* Mid severity generates classical formulations (Churna, Vati) and recommends scheduled doctor visit.';
-      el.style.color = '#b45309';
-    } else {
-      el.innerHTML = '* High severity highlights urgent clinical alerts, emergency screening, and priority doctor consultation.';
-      el.style.color = '#b91c1c';
+  renderPresetsList() {
+    const list =
+      this.activeCategory === 'all'
+        ? this.presetCatalog
+        : this.presetCatalog.filter((p) => p.category === this.activeCategory);
+
+    return list
+      .map((preset) => {
+        let badgeClass = 'badge-info';
+        if (preset.severity === 'moderate') badgeClass = 'badge-warning';
+        if (preset.severity === 'severe') badgeClass = 'badge-danger';
+
+        const escapedName = preset.name.replace(/'/g, "\\'");
+        return `
+          <span
+            class="badge ${badgeClass} cursor-pointer"
+            style="font-size: 11px; padding: 4px 8px; margin: 2px; transition: transform 0.1s ease;"
+            onclick="SymptomsPage.selectPreset('${escapedName}', '${preset.severity}', '${preset.duration}')"
+            title="Click to select this preset and load into search bar"
+          >
+            + ${preset.name}
+          </span>
+        `;
+      })
+      .join('');
+  },
+
+  filterCategory(catId) {
+    this.activeCategory = catId;
+    const tabsContainer = document.getElementById('preset-category-tabs');
+    if (tabsContainer) {
+      tabsContainer.innerHTML = this.categories
+        .map(
+          (c) => `
+        <button
+          type="button"
+          class="btn btn-xs ${this.activeCategory === c.id ? 'btn-primary' : 'btn-outline'}"
+          style="font-size: 10.5px; padding: 2px 7px; border-radius: 6px; ${this.activeCategory === c.id ? 'background: #1b5e20; border-color: #1b5e20;' : 'color: #334155; border-color: #cbd5e1;'}"
+          onclick="SymptomsPage.filterCategory('${c.id}')"
+        >
+          ${c.label}
+        </button>
+      `
+        )
+        .join('');
+    }
+
+    const presetsContainer = document.getElementById('presets-badges-container');
+    if (presetsContainer) {
+      presetsContainer.innerHTML = this.renderPresetsList();
     }
   },
 
-  addPreset(name, defaultSev) {
-    document.getElementById('symptom-name-input').value = name;
-    if (defaultSev) {
-      document.getElementById('symptom-severity-select').value = defaultSev;
-      this.onSeverityChanged(defaultSev);
+  onSearchInput(val) {
+    const clearBtn = document.getElementById('symptom-input-clear');
+    if (clearBtn) clearBtn.style.display = val.trim() ? 'block' : 'none';
+
+    const dropdown = document.getElementById('symptoms-autocomplete-dropdown');
+    if (!dropdown) return;
+
+    if (!val || val.trim().length < 2) {
+      dropdown.style.display = 'none';
+      return;
     }
-    this.addSymptom();
+
+    const q = val.toLowerCase().trim();
+    const matches = this.presetCatalog.filter((p) => p.name.toLowerCase().includes(q));
+
+    if (matches.length === 0) {
+      dropdown.innerHTML = `
+        <div style="padding: 10px 14px; font-size: 12px; color: #64748b;">
+          No exact presets found for "<strong>${val}</strong>". 
+          <div style="margin-top: 4px; color: #166534; font-weight: 600;">Press Enter or click "+ Add" to analyze this custom symptom.</div>
+        </div>
+      `;
+      dropdown.style.display = 'block';
+      return;
+    }
+
+    dropdown.innerHTML = matches
+      .slice(0, 6)
+      .map((m) => {
+        const escaped = m.name.replace(/'/g, "\\'");
+        return `
+          <div
+            style="padding: 8px 12px; font-size: 13px; cursor: pointer; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;"
+            onmouseover="this.style.background='#f0fdf4'"
+            onmouseout="this.style.background='transparent'"
+            onclick="SymptomsPage.selectPreset('${escaped}', '${m.severity}', '${m.duration}'); document.getElementById('symptoms-autocomplete-dropdown').style.display='none';"
+          >
+            <span style="font-weight: 600; color: #1e293b;">${m.name}</span>
+            <span class="badge ${m.severity === 'severe' ? 'badge-danger' : m.severity === 'moderate' ? 'badge-warning' : 'badge-success'}" style="font-size: 10px;">
+              ${m.severity}
+            </span>
+          </div>
+        `;
+      })
+      .join('');
+    dropdown.style.display = 'block';
+  },
+
+  clearInput() {
+    const input = document.getElementById('symptom-name-input');
+    if (input) {
+      input.value = '';
+      input.focus();
+    }
+    const clearBtn = document.getElementById('symptom-input-clear');
+    if (clearBtn) clearBtn.style.display = 'none';
+    const dropdown = document.getElementById('symptoms-autocomplete-dropdown');
+    if (dropdown) dropdown.style.display = 'none';
+    const feedback = document.getElementById('symptom-active-feedback');
+    if (feedback) feedback.style.display = 'none';
+  },
+
+  selectPreset(name, defaultSev, defaultDur) {
+    // 1. Populate the Search Bar so user visibly sees what is selected
+    const input = document.getElementById('symptom-name-input');
+    if (input) {
+      input.value = name;
+      input.focus();
+    }
+
+    const clearBtn = document.getElementById('symptom-input-clear');
+    if (clearBtn) clearBtn.style.display = 'block';
+
+    const dropdown = document.getElementById('symptoms-autocomplete-dropdown');
+    if (dropdown) dropdown.style.display = 'none';
+
+    // 2. Set severity & duration selectors
+    const sevSelect = document.getElementById('symptom-severity-select');
+    if (sevSelect && defaultSev) {
+      sevSelect.value = defaultSev;
+      this.onSeverityDropdownChanged(defaultSev);
+    }
+
+    const durSelect = document.getElementById('symptom-duration-select');
+    if (durSelect && defaultDur) {
+      durSelect.value = defaultDur;
+    }
+
+    // 3. Add or update in selectedSymptoms
+    const existingIdx = this.selectedSymptoms.findIndex(
+      (s) => s.symptomName.toLowerCase() === name.toLowerCase()
+    );
+
+    if (existingIdx >= 0) {
+      this.selectedSymptoms[existingIdx].severity = defaultSev || this.selectedSymptoms[existingIdx].severity;
+      this.selectedSymptoms[existingIdx].duration = defaultDur || this.selectedSymptoms[existingIdx].duration;
+    } else {
+      this.selectedSymptoms.push({
+        symptomName: name,
+        severity: defaultSev || 'moderate',
+        duration: defaultDur || (durSelect ? durSelect.value : '2 to 5 days'),
+      });
+    }
+
+    // 4. Update feedback indicator
+    const feedback = document.getElementById('symptom-active-feedback');
+    if (feedback) {
+      feedback.innerHTML = `✓ Selected & Active in search: "<strong>${name}</strong>" (${defaultSev.toUpperCase()}, ${defaultDur})`;
+      feedback.style.display = 'block';
+    }
+
+    // 5. Re-render symptoms list
+    this.refreshSymptomsView();
+  },
+
+  onSeverityDropdownChanged(val) {
+    const el = document.getElementById('severity-explainer');
+    if (el) {
+      if (val === 'mild') {
+        el.innerHTML = '* Low severity recommends kitchen teas, home herbal decoctions, and dietary adjustments.';
+        el.style.color = '#15803d';
+      } else if (val === 'moderate') {
+        el.innerHTML = '* Mid severity generates classical formulations (Churna, Vati) and recommends scheduled doctor visit.';
+        el.style.color = '#b45309';
+      } else {
+        el.innerHTML = '* High severity highlights urgent clinical alerts, emergency screening, and priority doctor consultation.';
+        el.style.color = '#b91c1c';
+      }
+    }
+
+    // If an item matching the input bar exists, update its severity live
+    const inputVal = document.getElementById('symptom-name-input')?.value.trim();
+    if (inputVal && this.selectedSymptoms.length > 0) {
+      const idx = this.selectedSymptoms.findIndex(
+        (s) => s.symptomName.toLowerCase() === inputVal.toLowerCase()
+      );
+      if (idx >= 0) {
+        this.selectedSymptoms[idx].severity = val;
+        this.refreshSymptomsView();
+      }
+    }
+  },
+
+  onDurationDropdownChanged(val) {
+    const inputVal = document.getElementById('symptom-name-input')?.value.trim();
+    if (inputVal && this.selectedSymptoms.length > 0) {
+      const idx = this.selectedSymptoms.findIndex(
+        (s) => s.symptomName.toLowerCase() === inputVal.toLowerCase()
+      );
+      if (idx >= 0) {
+        this.selectedSymptoms[idx].duration = val;
+        this.refreshSymptomsView();
+      }
+    }
+  },
+
+  setSymptomSeverity(idx, newSev) {
+    if (this.selectedSymptoms[idx]) {
+      this.selectedSymptoms[idx].severity = newSev;
+      // Also sync left panel if this symptom matches the search bar
+      const input = document.getElementById('symptom-name-input');
+      if (input && input.value.trim().toLowerCase() === this.selectedSymptoms[idx].symptomName.toLowerCase()) {
+        const sevSelect = document.getElementById('symptom-severity-select');
+        if (sevSelect) sevSelect.value = newSev;
+        this.onSeverityDropdownChanged(newSev);
+      }
+      this.refreshSymptomsView();
+    }
+  },
+
+  setSymptomDuration(idx, newDur) {
+    if (this.selectedSymptoms[idx]) {
+      this.selectedSymptoms[idx].duration = newDur;
+      // Also sync left panel if this symptom matches the search bar
+      const input = document.getElementById('symptom-name-input');
+      if (input && input.value.trim().toLowerCase() === this.selectedSymptoms[idx].symptomName.toLowerCase()) {
+        const durSelect = document.getElementById('symptom-duration-select');
+        if (durSelect) durSelect.value = newDur;
+      }
+      this.refreshSymptomsView();
+    }
   },
 
   addSymptom() {
@@ -138,30 +450,61 @@ window.SymptomsPage = {
     const sevSelect = document.getElementById('symptom-severity-select');
     const durSelect = document.getElementById('symptom-duration-select');
 
-    if (!nameInput.value.trim()) {
+    if (!nameInput || !nameInput.value.trim()) {
       alert('Please enter a symptom description or choose a preset.');
       return;
     }
 
-    this.selectedSymptoms.push({
-      symptomName: nameInput.value.trim(),
-      severity: sevSelect.value,
-      duration: durSelect.value,
-    });
+    const name = nameInput.value.trim();
+    const severity = sevSelect ? sevSelect.value : 'moderate';
+    const duration = durSelect ? durSelect.value : '2 to 5 days';
 
-    nameInput.value = '';
-    document.getElementById('selected-symptoms-container').innerHTML = this.renderSymptomsList();
+    const existingIdx = this.selectedSymptoms.findIndex(
+      (s) => s.symptomName.toLowerCase() === name.toLowerCase()
+    );
+
+    if (existingIdx >= 0) {
+      this.selectedSymptoms[existingIdx].severity = severity;
+      this.selectedSymptoms[existingIdx].duration = duration;
+    } else {
+      this.selectedSymptoms.push({
+        symptomName: name,
+        severity,
+        duration,
+      });
+    }
+
+    const feedback = document.getElementById('symptom-active-feedback');
+    if (feedback) {
+      feedback.innerHTML = `✓ Added complaint: "<strong>${name}</strong>" (${severity.toUpperCase()}, ${duration})`;
+      feedback.style.display = 'block';
+    }
+
+    this.refreshSymptomsView();
   },
 
   removeSymptom(idx) {
     this.selectedSymptoms.splice(idx, 1);
-    document.getElementById('selected-symptoms-container').innerHTML = this.renderSymptomsList();
+    this.refreshSymptomsView();
   },
 
   clearAll() {
     this.selectedSymptoms = [];
-    document.getElementById('selected-symptoms-container').innerHTML = this.renderSymptomsList();
-    document.getElementById('triage-result-container').innerHTML = '';
+    this.clearInput();
+    this.refreshSymptomsView();
+    const res = document.getElementById('triage-result-container');
+    if (res) res.innerHTML = '';
+  },
+
+  refreshSymptomsView() {
+    const container = document.getElementById('selected-symptoms-container');
+    if (container) {
+      container.innerHTML = this.renderSymptomsList();
+    }
+    const badge = document.getElementById('symptoms-count-badge');
+    if (badge) {
+      badge.innerText = this.selectedSymptoms.length;
+    }
   },
 
   renderSymptomsList() {
@@ -169,8 +512,8 @@ window.SymptomsPage = {
       return `
         <div class="text-center" style="padding: 40px; background: #f8fafc; border-radius: 8px; border: 1.5px dashed #cbd5e1;">
           <span style="font-size: 32px; display: block; margin-bottom: 8px;">📋</span>
-          <p style="color: #64748b; font-size: 14px; font-weight: 500;">No symptoms added yet.</p>
-          <p style="color: #94a3b8; font-size: 13px; margin-top: 2px;">Use the left panel or click quick presets to add your complaints.</p>
+          <p style="color: #64748b; font-size: 14px; font-weight: 600;">No symptoms added yet.</p>
+          <p style="color: #94a3b8; font-size: 13px; margin-top: 2px;">Type any symptom in the search bar or select quick presets to begin triage.</p>
         </div>
       `;
     }
@@ -179,30 +522,76 @@ window.SymptomsPage = {
       <div class="flex flex-col gap-3">
         ${this.selectedSymptoms
           .map((s, idx) => {
-            let badgeClass = 'badge-success';
-            let sevLabel = '🟢 Low (Mild)';
-            if (s.severity === 'moderate') {
-              badgeClass = 'badge-warning';
-              sevLabel = '🟡 Mid (Moderate)';
-            } else if (s.severity === 'severe') {
-              badgeClass = 'badge-danger';
-              sevLabel = '🔴 High (Severe)';
-            }
+            const isMild = s.severity === 'mild';
+            const isMod = s.severity === 'moderate';
+            const isSev = s.severity === 'severe';
+
+            let cardBorder = '#e2e8f0';
+            if (isMild) cardBorder = '#bbf7d0';
+            if (isMod) cardBorder = '#fde68a';
+            if (isSev) cardBorder = '#fecaca';
 
             return `
-              <div class="flex justify-between items-center p-3 rounded-lg border" style="background: #ffffff; border-color: #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
-                <div>
-                  <strong style="color: #1e293b; font-size: 15px;">${s.symptomName}</strong>
-                  <div class="flex gap-2 mt-1 items-center">
-                    <span class="badge ${badgeClass}" style="font-size: 11px;">
-                      ${sevLabel}
-                    </span>
-                    <span style="font-size: 12px; color: #64748b;">Duration: ${s.duration}</span>
+              <div class="p-3 rounded-lg border flex flex-col gap-2" style="background: #ffffff; border-color: ${cardBorder}; box-shadow: 0 1px 4px rgba(0,0,0,0.03);">
+                <div class="flex justify-between items-start gap-2">
+                  <div style="flex: 1;">
+                    <strong style="color: #0f172a; font-size: 15px;">${s.symptomName}</strong>
+                  </div>
+                  <button
+                    class="btn btn-xs btn-outline"
+                    style="color: #ef4444; border-color: #fca5a5; padding: 2px 8px;"
+                    onclick="SymptomsPage.removeSymptom(${idx})"
+                    title="Remove this symptom"
+                  >
+                    ✕ Remove
+                  </button>
+                </div>
+
+                <!-- Interactive Severity Selector on Card -->
+                <div class="flex items-center gap-2 flex-wrap pt-1 border-t" style="border-color: #f1f5f9;">
+                  <span style="font-size: 11px; font-weight: 700; color: #475569;">Severity:</span>
+                  <div class="flex gap-1">
+                    <button
+                      type="button"
+                      class="btn btn-xs"
+                      style="font-size: 11px; padding: 2px 7px; border-radius: 4px; ${isMild ? 'background: #16a34a; color: #ffffff; font-weight: 700;' : 'background: #f1f5f9; color: #334155;'}"
+                      onclick="SymptomsPage.setSymptomSeverity(${idx}, 'mild')"
+                    >
+                      🟢 Low (Mild)
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-xs"
+                      style="font-size: 11px; padding: 2px 7px; border-radius: 4px; ${isMod ? 'background: #d97706; color: #ffffff; font-weight: 700;' : 'background: #f1f5f9; color: #334155;'}"
+                      onclick="SymptomsPage.setSymptomSeverity(${idx}, 'moderate')"
+                    >
+                      🟡 Mid (Moderate)
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-xs"
+                      style="font-size: 11px; padding: 2px 7px; border-radius: 4px; ${isSev ? 'background: #dc2626; color: #ffffff; font-weight: 700;' : 'background: #f1f5f9; color: #334155;'}"
+                      onclick="SymptomsPage.setSymptomSeverity(${idx}, 'severe')"
+                    >
+                      🔴 High (Severe)
+                    </button>
+                  </div>
+
+                  <!-- Interactive Duration Dropdown on Card -->
+                  <div class="flex items-center gap-1 ml-auto">
+                    <span style="font-size: 11px; font-weight: 700; color: #475569;">⏱️ Duration:</span>
+                    <select
+                      class="select"
+                      style="padding: 2px 6px; font-size: 11.5px; height: 26px; border-radius: 4px;"
+                      onchange="SymptomsPage.setSymptomDuration(${idx}, this.value)"
+                    >
+                      <option value="Less than 24 hours" ${s.duration.includes('24') ? 'selected' : ''}>&lt; 24h (Acute)</option>
+                      <option value="2 to 5 days" ${s.duration.includes('2 to 5') ? 'selected' : ''}>2 to 5 days</option>
+                      <option value="1 to 3 weeks" ${s.duration.includes('week') ? 'selected' : ''}>1 to 3 weeks</option>
+                      <option value="More than 1 month" ${s.duration.includes('month') ? 'selected' : ''}>&gt; 1 month (Chronic)</option>
+                    </select>
                   </div>
                 </div>
-                <button class="btn btn-sm btn-outline" style="color: #ef4444; border-color: #fca5a5;" onclick="SymptomsPage.removeSymptom(${idx})">
-                  ✕ Remove
-                </button>
               </div>
             `;
           })
@@ -215,7 +604,7 @@ window.SymptomsPage = {
     const t = (k) => window.I18n.t(k);
 
     if (this.selectedSymptoms.length === 0) {
-      alert('Please add at least one symptom to analyze.');
+      alert('Please enter or select at least one symptom to analyze.');
       return;
     }
 
@@ -269,16 +658,13 @@ window.SymptomsPage = {
         // Multi-tier output based on severity
         let tierBadge = `<span class="badge badge-success" style="font-size: 12px;">${t('symptoms.tierLow')}</span>`;
         let tierColor = '#16a34a';
-        let tierBg = '#f0fdf4';
 
         if (data.severityTier === 'moderate') {
           tierBadge = `<span class="badge badge-warning" style="font-size: 12px;">${t('symptoms.tierMid')}</span>`;
           tierColor = '#d97706';
-          tierBg = '#fffbeb';
         } else if (data.severityTier === 'severe') {
           tierBadge = `<span class="badge badge-danger" style="font-size: 12px;">${t('symptoms.tierHigh')}</span>`;
           tierColor = '#dc2626';
-          tierBg = '#fef2f2';
         }
 
         let remediesSection = '';
@@ -328,6 +714,14 @@ window.SymptomsPage = {
           `;
         }
 
+        // Render Reported Complaints Badges Summary inside Triage Report
+        const complaintsSummary = this.selectedSymptoms
+          .map((s) => {
+            const bClass = s.severity === 'severe' ? 'badge-danger' : s.severity === 'moderate' ? 'badge-warning' : 'badge-success';
+            return `<span class="badge ${bClass}" style="font-size: 11px;">${s.symptomName} (${s.severity.toUpperCase()} &bull; ⏱️ ${s.duration})</span>`;
+          })
+          .join(' ');
+
         resContainer.innerHTML = `
           <div class="card" style="border-top: 5px solid ${tierColor}; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
             <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
@@ -340,14 +734,22 @@ window.SymptomsPage = {
               </div>
             </div>
 
+            <!-- Reported Symptoms & Selected Levels Summary -->
+            <div style="padding: 10px 14px; background: #f1f5f9; border-radius: 8px; margin-bottom: 16px; font-size: 12px; color: #334155;">
+              <strong style="color: #0f172a;">📋 Evaluated Symptoms & Engaged Durations:</strong>
+              <div class="flex gap-2 flex-wrap mt-2">
+                ${complaintsSummary}
+              </div>
+            </div>
+
             <!-- Pathological Stage & Affected Srotas -->
             <div style="background: #f8fafc; border-radius: 8px; padding: 14px 18px; margin-bottom: 20px; border: 1px solid #e2e8f0;">
               <div style="font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase;">${t('symptoms.pathologyTitle')}</div>
               <p style="font-size: 14px; color: #334155; margin-top: 4px; line-height: 1.6;">${data.ayurvedicInterpretation}</p>
-              <div style="font-size: 13px; color: #64748b; margin-top: 6px;">
+              <div style="font-size: 13px; color: #475569; margin-top: 6px; line-height: 1.5; white-space: pre-line;">
                 ${data.pathologicalStage || ''}
               </div>
-              <div style="font-size: 12px; color: #0284c7; margin-top: 6px; font-weight: 600;">
+              <div style="font-size: 12px; color: #0284c7; margin-top: 8px; font-weight: 700;">
                 ${t('symptoms.channelInvolved')} ${data.affectedSrotas || 'Annavaha & Rasavaha Srotas'}
               </div>
             </div>
