@@ -550,5 +550,111 @@
     "_id": "6853a492-bb93-4c00-80a4-dffebe5e3db6",
     "createdAt": "2026-11-28T05:09:10.995Z",
     "updatedAt": "2026-11-28T05:09:10.995Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "a4101b45-0ea3-4c86-be21-dbc9b0ab1450",
+    "ipAddress": "127.0.0.1",
+    "timestamp": "2026-11-28T08:35:44.155Z",
+    "_id": "ee7c02b7-f5aa-488e-ab28-75a58f100b17",
+    "createdAt": "2026-11-28T08:35:44.155Z",
+    "updatedAt": "2026-11-28T08:35:44.155Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "PATIENT_REGISTER",
+    "resourceType": "User",
+    "resourceId": "a3bc7940-b8be-46a4-8b4e-d4ff8389a159",
+    "ipAddress": "127.0.0.1",
+    "timestamp": "2026-11-28T08:35:44.463Z",
+    "_id": "8332ff07-b7eb-4223-ba1a-08a4d7635d49",
+    "createdAt": "2026-11-28T08:35:44.463Z",
+    "updatedAt": "2026-11-28T08:35:44.463Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "0dae691d-2402-4156-a8da-9e0bcda32b2a",
+    "ipAddress": "::1",
+    "userAgent": "Python-urllib/3.12",
+    "timestamp": "2026-11-30T01:59:04.628Z",
+    "_id": "f5fda1fe-1c0f-4e07-8746-979f016e8dce",
+    "createdAt": "2026-11-30T01:59:04.629Z",
+    "updatedAt": "2026-11-30T01:59:04.629Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "de992305-b50d-4ca0-a2ff-78d71f1fe9f8",
+    "ipAddress": "::1",
+    "userAgent": "Python-urllib/3.12",
+    "timestamp": "2026-11-30T01:59:04.634Z",
+    "_id": "cbe1b1be-8124-4ead-b7f8-d460a07b2553",
+    "createdAt": "2026-11-30T01:59:04.634Z",
+    "updatedAt": "2026-11-30T01:59:04.634Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "078b2ff5-95e6-4bd5-bb65-2b1bd64facde",
+    "ipAddress": "::1",
+    "userAgent": "Python-urllib/3.12",
+    "timestamp": "2026-11-30T01:59:04.636Z",
+    "_id": "38a2f871-4510-4a26-bb08-0353853a719a",
+    "createdAt": "2026-11-30T01:59:04.636Z",
+    "updatedAt": "2026-11-30T01:59:04.636Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "pharma-user-001-static-id",
+    "ipAddress": "::1",
+    "userAgent": "Python-urllib/3.12",
+    "timestamp": "2026-11-30T01:59:04.638Z",
+    "_id": "3eac9a11-21b4-4ce8-a53d-3821f5fade32",
+    "createdAt": "2026-11-30T01:59:04.638Z",
+    "updatedAt": "2026-11-30T01:59:04.638Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "a4101b45-0ea3-4c86-be21-dbc9b0ab1450",
+    "ipAddress": "::1",
+    "userAgent": "Python-urllib/3.12",
+    "timestamp": "2026-11-30T01:59:04.641Z",
+    "_id": "cb11cff3-54b6-4f22-a698-f822b78d2c67",
+    "createdAt": "2026-11-30T01:59:04.641Z",
+    "updatedAt": "2026-11-30T01:59:04.641Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "de992305-b50d-4ca0-a2ff-78d71f1fe9f8",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "timestamp": "2026-11-30T02:23:32.958Z",
+    "_id": "879e468b-c546-4563-b347-d7620a611a96",
+    "createdAt": "2026-11-30T02:23:32.959Z",
+    "updatedAt": "2026-11-30T02:23:32.959Z"
+  },
+  {
+    "actorRole": "anonymous",
+    "action": "USER_LOGIN",
+    "resourceType": "User",
+    "resourceId": "a4101b45-0ea3-4c86-be21-dbc9b0ab1450",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "timestamp": "2026-11-30T02:23:49.304Z",
+    "_id": "4131f94d-fcc6-4b8e-8874-740335981bf5",
+    "createdAt": "2026-11-30T02:23:49.304Z",
+    "updatedAt": "2026-11-30T02:23:49.304Z"
   }
 ]

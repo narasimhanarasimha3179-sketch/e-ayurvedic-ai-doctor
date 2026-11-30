@@ -70,6 +70,7 @@ window.AuthModal = {
               <div class="flex gap-2 flex-wrap">
                 <span class="badge badge-info cursor-pointer" onclick="AuthModal.fill('patient@e-ayurveda.health', 'PatientSecure123!')">Demo Patient</span>
                 <span class="badge badge-success cursor-pointer" onclick="AuthModal.fill('dr.aarav@e-ayurveda.health', 'DoctorSecure123!')">Verified Doctor</span>
+                <span class="badge badge-warning cursor-pointer" onclick="AuthModal.fill('pharma@e-ayurveda.org', 'Pharma123!')">AyurPharmacist</span>
                 <span class="badge badge-danger cursor-pointer" onclick="AuthModal.fill('admin@e-ayurveda.health', 'AdminStrongSecurePassword2026!')">Administrator</span>
               </div>
             </div>
@@ -198,6 +199,7 @@ window.AuthModal = {
       // Navigate to respective dashboard
       if (user.role === 'admin') Router.navigate('admin-dashboard');
       else if (user.role === 'doctor') Router.navigate('doctor-dashboard');
+      else if (user.role === 'pharmacist') Router.navigate('medicines');
       else Router.navigate('patient-dashboard');
     } catch (err) {
       alert(`Login failed: ${err.message}`);

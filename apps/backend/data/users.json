@@ -288,5 +288,33 @@
     "_id": "cf794ed4-ea3e-430f-a44f-697b54069713",
     "createdAt": "2026-11-28T05:09:10.989Z",
     "updatedAt": "2026-11-28T05:09:10.989Z"
+  },
+  {
+    "email": "test.patient.1795854944160@example.com",
+    "passwordHash": "$2a$12$DM3C.pnrkQ2LZN.pxCnWieRM38VF668U/5NB6urB2dKFwluQ5hObq",
+    "role": "patient",
+    "firstName": "Siddharth",
+    "lastName": "Rao",
+    "phoneNumber": "+91 99887 76655",
+    "isEmailVerified": true,
+    "verificationToken": "be0c9592bfaf08dea6887f1e12a589d5e39e811a0bbed4021c54feb96dd74d82",
+    "isActive": true,
+    "preferredLanguage": "en",
+    "_id": "a3bc7940-b8be-46a4-8b4e-d4ff8389a159",
+    "createdAt": "2026-11-28T08:35:44.461Z",
+    "updatedAt": "2026-11-28T08:35:44.461Z"
+  },
+  {
+    "email": "pharma@e-ayurveda.org",
+    "passwordHash": "/.XPZ8Cs4Ieta17Etdspkye8x/Iel8FGGqxG.DOqzC",
+    "role": "pharmacist",
+    "firstName": "Chief",
+    "lastName": "AyurPharmacist",
+    "isEmailVerified": true,
+    "isActive": true,
+    "preferredLanguage": "en",
+    "_id": "pharma-user-001-static-id",
+    "createdAt": "2026-11-24T14:30:24.562Z",
+    "updatedAt": "2026-11-24T14:30:24.562Z"
   }
 ]

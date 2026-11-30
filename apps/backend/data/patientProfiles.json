@@ -148,5 +148,16 @@
     "_id": "c52e55cd-76b9-445a-ae60-528af31902cf",
     "createdAt": "2026-11-28T05:09:10.991Z",
     "updatedAt": "2026-11-28T05:09:10.991Z"
+  },
+  {
+    "userId": "a3bc7940-b8be-46a4-8b4e-d4ff8389a159",
+    "emergencyContact": {
+      "name": "",
+      "relationship": "",
+      "phoneNumber": ""
+    },
+    "_id": "5475e0a0-9eae-4b88-a06a-02feed97a4bc",
+    "createdAt": "2026-11-28T08:35:44.462Z",
+    "updatedAt": "2026-11-28T08:35:44.462Z"
   }
 ]

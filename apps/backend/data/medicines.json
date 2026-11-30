@@ -32,7 +32,8 @@
     "standardDosageNotes": "3 to 6 grams with lukewarm water at bedtime or with honey/ghee according to physician guidance.",
     "_id": "1a868333-7d7e-425c-8a95-946a66b7ace5",
     "createdAt": "2026-11-24T14:30:25.296Z",
-    "updatedAt": "2026-11-24T14:30:25.296Z"
+    "updatedAt": "2026-11-24T14:30:25.296Z",
+    "image": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Ashwagandharishta",
@@ -67,7 +68,8 @@
     "standardDosageNotes": "15 to 25 ml with equal parts warm water twice daily after food.",
     "_id": "45fc03ba-62fd-4884-a0ca-b6252c09c7b1",
     "createdAt": "2026-11-24T14:30:25.297Z",
-    "updatedAt": "2026-11-24T14:30:25.297Z"
+    "updatedAt": "2026-11-24T14:30:25.297Z",
+    "image": "https://images.unsplash.com/photo-1514733670139-4d87a1941d55?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Brahmi Vati",
@@ -102,7 +104,8 @@
     "standardDosageNotes": "1 to 2 tablets twice daily with milk, honey, or warm water.",
     "_id": "516b9f13-0440-43aa-aa2d-e5861a921853",
     "createdAt": "2026-11-24T14:30:25.297Z",
-    "updatedAt": "2026-11-24T14:30:25.297Z"
+    "updatedAt": "2026-11-24T14:30:25.297Z",
+    "image": "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Chyawanprash Avaleha",
@@ -138,7 +141,8 @@
     "standardDosageNotes": "10 to 15 grams (1 teaspoon) twice daily, preferably followed by warm milk.",
     "_id": "749bea46-5025-4b73-95cd-e48fcfaf8d1b",
     "createdAt": "2026-11-24T14:30:25.298Z",
-    "updatedAt": "2026-11-24T14:30:25.298Z"
+    "updatedAt": "2026-11-24T14:30:25.298Z",
+    "image": "https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Brahmi Vati (Medhya Rasayana)",
@@ -181,7 +185,8 @@
     "standardDosageNotes": "1 to 2 tablets twice daily with warm milk or honey.",
     "_id": "509d87eb-9057-4652-b568-ec4ead5ea865",
     "createdAt": "2026-11-27T15:49:36.485Z",
-    "updatedAt": "2026-11-27T15:49:36.485Z"
+    "updatedAt": "2026-11-27T15:49:36.485Z",
+    "image": "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Chyawanprash Avaleha Special",
@@ -225,7 +230,8 @@
     "standardDosageNotes": "10 to 15 grams (1 teaspoon) twice daily, followed by warm cow milk.",
     "_id": "c9132b85-5f38-483b-900d-890c7d75a01e",
     "createdAt": "2026-11-27T15:49:36.485Z",
-    "updatedAt": "2026-11-27T15:49:36.485Z"
+    "updatedAt": "2026-11-27T15:49:36.485Z",
+    "image": "https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Yograj Guggulu",
@@ -270,7 +276,8 @@
     "standardDosageNotes": "2 tablets twice daily after meals with lukewarm water.",
     "_id": "c48a933c-c7d8-4f10-bea4-e00d741aab88",
     "createdAt": "2026-11-27T15:49:36.486Z",
-    "updatedAt": "2026-11-27T15:49:36.486Z"
+    "updatedAt": "2026-11-27T15:49:36.486Z",
+    "image": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Avipattikar Churna",
@@ -317,7 +324,8 @@
     "standardDosageNotes": "3 to 5 grams with lukewarm water or tender coconut water before meals.",
     "_id": "f0e844a2-b30a-4b51-89a7-e061974c69bb",
     "createdAt": "2026-11-27T15:49:36.486Z",
-    "updatedAt": "2026-11-27T15:49:36.486Z"
+    "updatedAt": "2026-11-27T15:49:36.486Z",
+    "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Maharasnadi Kwath",
@@ -361,7 +369,8 @@
     "standardDosageNotes": "15 to 20 ml diluted with 40 ml warm water twice daily before meals.",
     "_id": "110ed5f9-2750-41e6-878c-3faf2ee28be1",
     "createdAt": "2026-11-27T15:49:36.487Z",
-    "updatedAt": "2026-11-27T15:49:36.487Z"
+    "updatedAt": "2026-11-27T15:49:36.487Z",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Sitopaladi Churna",
@@ -403,7 +412,8 @@
     "standardDosageNotes": "2 to 3 grams mixed with pure honey and ghee in unequal proportions twice daily.",
     "_id": "9f52c4ed-8550-4051-ab5b-890394297089",
     "createdAt": "2026-11-27T15:49:36.491Z",
-    "updatedAt": "2026-11-27T15:49:36.491Z"
+    "updatedAt": "2026-11-27T15:49:36.491Z",
+    "image": "https://images.unsplash.com/photo-1509358271058-acd22cc93898?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Kaishore Guggulu",
@@ -447,7 +457,8 @@
     "standardDosageNotes": "2 tablets twice daily with lukewarm water after food.",
     "_id": "188cd9fe-e29f-4b9f-9efe-63ab0def5084",
     "createdAt": "2026-11-27T15:49:36.491Z",
-    "updatedAt": "2026-11-27T15:49:36.491Z"
+    "updatedAt": "2026-11-27T15:49:36.491Z",
+    "image": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Khadirarishta",
@@ -491,7 +502,8 @@
     "standardDosageNotes": "15 to 25 ml with equal parts lukewarm water twice daily after meals.",
     "_id": "a4f79a42-8872-4d9d-9d90-7935c381e250",
     "createdAt": "2026-11-27T15:49:36.492Z",
-    "updatedAt": "2026-11-27T15:49:36.492Z"
+    "updatedAt": "2026-11-27T15:49:36.492Z",
+    "image": "https://images.unsplash.com/photo-1514733670139-4d87a1941d55?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Shankhapushpi Syrup",
@@ -532,7 +544,8 @@
     "standardDosageNotes": "10 to 15 ml twice daily with equal quantity of water or milk.",
     "_id": "29cc8ac7-d5a1-4250-9123-9ea9815b16c2",
     "createdAt": "2026-11-27T15:49:36.493Z",
-    "updatedAt": "2026-11-27T15:49:36.493Z"
+    "updatedAt": "2026-11-27T15:49:36.493Z",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Dashamularishta",
@@ -575,7 +588,8 @@
     "standardDosageNotes": "15 to 20 ml with equal water twice daily after food.",
     "_id": "b456815a-f5b3-4e4a-a0fb-a020235bd9fd",
     "createdAt": "2026-11-27T15:49:36.493Z",
-    "updatedAt": "2026-11-27T15:49:36.493Z"
+    "updatedAt": "2026-11-27T15:49:36.493Z",
+    "image": "https://images.unsplash.com/photo-1514733670139-4d87a1941d55?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Anu Thailam (Nasal Drops)",
@@ -624,7 +638,8 @@
     "standardDosageNotes": "2 drops in each nostril daily in the morning following gentle facial massage.",
     "_id": "48e6ea02-3bca-4ab7-9011-9f98089712d1",
     "createdAt": "2026-11-27T15:49:36.494Z",
-    "updatedAt": "2026-11-27T15:49:36.494Z"
+    "updatedAt": "2026-11-27T15:49:36.494Z",
+    "image": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500&auto=format&fit=crop&q=80"
   },
   {
     "name": "Mahanarayan Thailam",
@@ -671,6 +686,7 @@
     "standardDosageNotes": "Warm the oil and massage gently over affected joints followed by hot water compress.",
     "_id": "2396ece6-a5ec-4bac-bcdb-d35843fb1e78",
     "createdAt": "2026-11-27T15:49:36.494Z",
-    "updatedAt": "2026-11-27T15:49:36.494Z"
+    "updatedAt": "2026-11-27T15:49:36.494Z",
+    "image": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500&auto=format&fit=crop&q=80"
   }
 ]
