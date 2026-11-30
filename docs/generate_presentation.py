@@ -137,13 +137,14 @@ def create_presentation():
     p.font.color.rgb = RGBColor(204, 251, 241)
     p.alignment = PP_ALIGN.CENTER
 
-    # Team Box
-    team_box = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(1.5), Inches(4.3), Inches(4.8), Inches(2.1))
+    # Team Box (Card 1: Presented By)
+    team_box = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.9), Inches(4.3), Inches(3.7), Inches(2.2))
     team_box.fill.solid()
     team_box.fill.fore_color.rgb = RGBColor(27, 67, 50)
     team_box.line.color.rgb = ACCENT_GOLD
     tt = team_box.text_frame
-    tt.margin_left = Inches(0.3)
+    tt.margin_left = Inches(0.25)
+    tt.margin_right = Inches(0.2)
     tt.margin_top = Inches(0.2)
     p = tt.paragraphs[0]
     p.text = "PRESENTED BY:"
@@ -153,33 +154,34 @@ def create_presentation():
     p.space_after = Pt(6)
 
     p = tt.add_paragraph()
-    p.text = "• NARASIMHA  (USN: 3NA23CS073)"
-    p.font.size = Pt(13)
+    p.text = "• NARASIMHA (3NA23CS073)"
+    p.font.size = Pt(12)
     p.font.bold = True
     p.font.color.rgb = WHITE
 
     p = tt.add_paragraph()
-    p.text = "• NISHANT       (USN: 3NA23CS077)"
-    p.font.size = Pt(13)
+    p.text = "• NISHANT (3NA23CS077)"
+    p.font.size = Pt(12)
     p.font.bold = True
     p.font.color.rgb = WHITE
 
     p = tt.add_paragraph()
-    p.text = "Department of Computer Science & Engineering"
+    p.text = "Dept. of Computer Science & Engg."
     p.font.size = Pt(10)
     p.font.color.rgb = RGBColor(204, 251, 241)
     p.space_before = Pt(4)
 
-    # Guide Box
-    guide_box = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(7.0), Inches(4.3), Inches(4.8), Inches(2.1))
+    # Guide Box (Card 2: Guided By)
+    guide_box = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(4.85), Inches(4.3), Inches(3.7), Inches(2.2))
     guide_box.fill.solid()
     guide_box.fill.fore_color.rgb = RGBColor(27, 67, 50)
     guide_box.line.color.rgb = ACCENT_GOLD
     gt = guide_box.text_frame
-    gt.margin_left = Inches(0.3)
+    gt.margin_left = Inches(0.25)
+    gt.margin_right = Inches(0.2)
     gt.margin_top = Inches(0.2)
     p = gt.paragraphs[0]
-    p.text = "UNDER THE GUIDANCE OF:"
+    p.text = "GUIDED BY:"
     p.font.size = Pt(11)
     p.font.bold = True
     p.font.color.rgb = ACCENT_GOLD
@@ -187,7 +189,7 @@ def create_presentation():
 
     p = gt.add_paragraph()
     p.text = "Prof. AZARUDDIN"
-    p.font.size = Pt(15)
+    p.font.size = Pt(14)
     p.font.bold = True
     p.font.color.rgb = WHITE
 
@@ -197,11 +199,43 @@ def create_presentation():
     p.font.color.rgb = RGBColor(204, 251, 241)
 
     p = gt.add_paragraph()
-    p.text = "Dept. of Computer Science & Engineering"
+    p.text = "Dept. of Computer Science & Engg."
     p.font.size = Pt(10)
     p.font.color.rgb = RGBColor(204, 251, 241)
 
-    set_notes(s1, "Respected Guide Prof. Azaruddin, panel members, and fellow students: Good morning. Today, my teammate Nishant and I, Narasimha, present our major project: 'e-Ayurvedic AI Doctor System'. This project pioneers the synthesis of classical 5,000-year-old Ayurvedic medical wisdom with cutting-edge artificial intelligence, computer vision, and real-time WebRTC telemedicine.")
+    # Coordinator Box (Card 3: Project Coordinator)
+    coord_box = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.8), Inches(4.3), Inches(3.7), Inches(2.2))
+    coord_box.fill.solid()
+    coord_box.fill.fore_color.rgb = RGBColor(27, 67, 50)
+    coord_box.line.color.rgb = ACCENT_GOLD
+    ct = coord_box.text_frame
+    ct.margin_left = Inches(0.25)
+    ct.margin_right = Inches(0.2)
+    ct.margin_top = Inches(0.2)
+    p = ct.paragraphs[0]
+    p.text = "PROJECT COORDINATOR:"
+    p.font.size = Pt(11)
+    p.font.bold = True
+    p.font.color.rgb = ACCENT_GOLD
+    p.space_after = Pt(6)
+
+    p = ct.add_paragraph()
+    p.text = "Prof. MUSKAN A"
+    p.font.size = Pt(14)
+    p.font.bold = True
+    p.font.color.rgb = WHITE
+
+    p = ct.add_paragraph()
+    p.text = "Assistant Professor"
+    p.font.size = Pt(11)
+    p.font.color.rgb = RGBColor(204, 251, 241)
+
+    p = ct.add_paragraph()
+    p.text = "Dept. of Computer Science & Engg."
+    p.font.size = Pt(10)
+    p.font.color.rgb = RGBColor(204, 251, 241)
+
+    set_notes(s1, "Respected Guide Prof. Azaruddin, Project Coordinator Prof. Muskan A, panel members, and fellow students: Good morning. Today, my teammate Nishant and I, Narasimha, present our major project: 'e-Ayurvedic AI Doctor System'. This project pioneers the synthesis of classical 5,000-year-old Ayurvedic medical wisdom with cutting-edge artificial intelligence, computer vision, and real-time WebRTC telemedicine.")
 
     # =========================================================================
     # SLIDE 2: INTRODUCTION
@@ -702,7 +736,7 @@ def create_presentation():
     p.font.color.rgb = RGBColor(204, 251, 241)
     p.alignment = PP_ALIGN.CENTER
 
-    set_notes(s12, "Thank you very much, Prof. Azaruddin, and members of the evaluation panel. We are now open for questions, demonstration walkthrough, and feedback.")
+    set_notes(s12, "Thank you very much, Guide Prof. Azaruddin, Project Coordinator Prof. Muskan A, and members of the evaluation panel. We are now open for questions, demonstration walkthrough, and feedback.")
 
     output_dir = r"C:\Users\naras\.gemini\antigravity\scratch\e-ayurvedic-ai-doctor\docs"
     os.makedirs(output_dir, exist_ok=True)
