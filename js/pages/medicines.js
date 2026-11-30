@@ -124,8 +124,8 @@ window.Cart = {
                 .map(
                   (item) => `
                 <div style="display: flex; gap: 12px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff;">
-                  <div style="width: 44px; height: 44px; background: #eef7f0; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 20px;">
-                    🏺
+                  <div style="width: 48px; height: 48px; border-radius: 6px; overflow: hidden; background: #eef7f0; flex-shrink: 0;">
+                    <img src="${window.MedicinesPage ? window.MedicinesPage.getMedImage(item) : 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500&auto=format&fit=crop&q=80'}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500&auto=format&fit=crop&q=80'" />
                   </div>
                   <div style="flex: 1;">
                     <div style="font-weight: 700; color: #1e293b; font-size: 14px;">${item.name}</div>
@@ -387,6 +387,22 @@ window.MedicinesPage = {
   selectedMedicine: null,
   recommendedFilter: null,
   spotlightId: null,
+
+  getMedImage(m) {
+    if (m && m.image && typeof m.image === 'string' && m.image.startsWith('http')) return m.image;
+    const name = (m?.name || '').toLowerCase();
+    const type = (m?.formulationType || m?.category || '').toLowerCase();
+    if (name.includes('triphala')) return 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500&auto=format&fit=crop&q=80';
+    if (name.includes('ashwagandha')) return 'https://images.unsplash.com/photo-1514733670139-4d87a1941d55?w=500&auto=format&fit=crop&q=80';
+    if (name.includes('brahmi')) return 'https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=500&auto=format&fit=crop&q=80';
+    if (name.includes('chyawanprash')) return 'https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=500&auto=format&fit=crop&q=80';
+    if (name.includes('yograj') || name.includes('kaishore') || type.includes('vati') || type.includes('guggulu')) return 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80';
+    if (name.includes('avipattikar')) return 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&auto=format&fit=crop&q=80';
+    if (name.includes('sitopaladi') || type.includes('churna')) return 'https://images.unsplash.com/photo-1509358271058-acd22cc93898?w=500&auto=format&fit=crop&q=80';
+    if (name.includes('thailam') || name.includes('taila') || type.includes('taila')) return 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500&auto=format&fit=crop&q=80';
+    if (name.includes('kwath') || type.includes('arishta') || type.includes('asava')) return 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&auto=format&fit=crop&q=80';
+    return 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500&auto=format&fit=crop&q=80';
+  },
 
   async render() {
     const t = (k) => window.I18n.t(k);
@@ -680,6 +696,11 @@ window.MedicinesPage = {
             </div>
           </div>
 
+          <!-- Medicine Formulation Image -->
+          <div style="width: 100%; height: 160px; border-radius: 8px; overflow: hidden; margin-top: 6px; margin-bottom: 12px; background: #f1f5f9; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+            <img src="${MedicinesPage.getMedImage(m)}" alt="${m.name}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500&auto=format&fit=crop&q=80'" />
+          </div>
+
           <h3 style="font-size: 17px; font-weight: 800; color: #1b5e20;">
             ${m.name}
           </h3>
@@ -772,6 +793,11 @@ window.MedicinesPage = {
               <div style="font-size: 13px; color: #b45309; font-weight: 600;">${m.sanskritName || ''} (${m.commonName || ''})</div>
             </div>
             <button class="btn btn-sm btn-outline" onclick="this.closest('.modal-overlay').remove()">✕</button>
+          </div>
+
+          <!-- Product Monograph Image -->
+          <div style="width: 100%; height: 200px; border-radius: 8px; overflow: hidden; margin-bottom: 16px; background: #f1f5f9; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+            <img src="${MedicinesPage.getMedImage(m)}" alt="${m.name}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=500&auto=format&fit=crop&q=80'" />
           </div>
 
           <div style="background: #f0fdf4; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; border: 1px solid #bbf7d0; font-size: 13px;">

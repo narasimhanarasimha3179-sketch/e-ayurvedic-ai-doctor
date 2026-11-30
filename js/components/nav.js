@@ -78,6 +78,10 @@ window.Navbar = {
       dashboardPage = 'doctor-dashboard';
       roleLabel = 'Doctor';
       roleClass = 'badge-info';
+    } else if (user.role === 'pharmacist') {
+      dashboardPage = 'medicines';
+      roleLabel = 'Pharmacist';
+      roleClass = 'badge-warning';
     } else if (user.role === 'admin') {
       dashboardPage = 'admin-dashboard';
       roleLabel = 'Admin';
