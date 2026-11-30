@@ -29,6 +29,8 @@ out/
 uploads/
 temp/
 *.log
+*.pptx
+docs/*.pptx
 
 # OS Metadata
 .DS_Store

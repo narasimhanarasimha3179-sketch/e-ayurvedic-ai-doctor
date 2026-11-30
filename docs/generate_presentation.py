@@ -112,16 +112,24 @@ def create_presentation():
     decor.line.width = Pt(2)
 
     # Title box
-    tbox = s1.shapes.add_textbox(Inches(1.0), Inches(1.1), Inches(11.333), Inches(3.0))
+    tbox = s1.shapes.add_textbox(Inches(0.8), Inches(0.85), Inches(11.733), Inches(3.2))
     tf1 = tbox.text_frame
     tf1.word_wrap = True
 
     p = tf1.paragraphs[0]
-    p.text = "MAJOR PROJECT PRESENTATION"
-    p.font.size = Pt(13)
+    p.text = "NAVODAYA INSTITUTE OF TECHNOLOGY, RAICHUR"
+    p.font.size = Pt(17)
     p.font.bold = True
     p.font.color.rgb = ACCENT_GOLD
     p.alignment = PP_ALIGN.CENTER
+
+    p = tf1.add_paragraph()
+    p.text = "DEPARTMENT OF COMPUTER SCIENCE & ENGINEERING"
+    p.font.size = Pt(12)
+    p.font.bold = True
+    p.font.color.rgb = RGBColor(204, 251, 241)
+    p.alignment = PP_ALIGN.CENTER
+    p.space_after = Pt(10)
 
     p = tf1.add_paragraph()
     p.text = "e-Ayurvedic AI Doctor System"
@@ -129,29 +137,29 @@ def create_presentation():
     p.font.bold = True
     p.font.color.rgb = WHITE
     p.alignment = PP_ALIGN.CENTER
-    p.space_after = Pt(10)
+    p.space_after = Pt(8)
 
     p = tf1.add_paragraph()
     p.text = "An Intelligent Telemedicine, Tridosha Diagnostics & Botanical AI Ecosystem"
-    p.font.size = Pt(17)
+    p.font.size = Pt(16)
     p.font.color.rgb = RGBColor(204, 251, 241)
     p.alignment = PP_ALIGN.CENTER
 
     # Team Box (Card 1: Presented By)
-    team_box = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.9), Inches(4.3), Inches(3.7), Inches(2.2))
+    team_box = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.9), Inches(4.3), Inches(3.7), Inches(2.35))
     team_box.fill.solid()
     team_box.fill.fore_color.rgb = RGBColor(27, 67, 50)
     team_box.line.color.rgb = ACCENT_GOLD
     tt = team_box.text_frame
     tt.margin_left = Inches(0.25)
     tt.margin_right = Inches(0.2)
-    tt.margin_top = Inches(0.2)
+    tt.margin_top = Inches(0.18)
     p = tt.paragraphs[0]
     p.text = "PRESENTED BY:"
     p.font.size = Pt(11)
     p.font.bold = True
     p.font.color.rgb = ACCENT_GOLD
-    p.space_after = Pt(6)
+    p.space_after = Pt(5)
 
     p = tt.add_paragraph()
     p.text = "• NARASIMHA (3NA23CS073)"
@@ -169,23 +177,29 @@ def create_presentation():
     p.text = "Dept. of Computer Science & Engg."
     p.font.size = Pt(10)
     p.font.color.rgb = RGBColor(204, 251, 241)
-    p.space_before = Pt(4)
+    p.space_before = Pt(3)
+
+    p = tt.add_paragraph()
+    p.text = "Navodaya Institute of Tech., Raichur"
+    p.font.size = Pt(10)
+    p.font.bold = True
+    p.font.color.rgb = ACCENT_GOLD
 
     # Guide Box (Card 2: Guided By)
-    guide_box = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(4.85), Inches(4.3), Inches(3.7), Inches(2.2))
+    guide_box = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(4.85), Inches(4.3), Inches(3.7), Inches(2.35))
     guide_box.fill.solid()
     guide_box.fill.fore_color.rgb = RGBColor(27, 67, 50)
     guide_box.line.color.rgb = ACCENT_GOLD
     gt = guide_box.text_frame
     gt.margin_left = Inches(0.25)
     gt.margin_right = Inches(0.2)
-    gt.margin_top = Inches(0.2)
+    gt.margin_top = Inches(0.18)
     p = gt.paragraphs[0]
     p.text = "GUIDED BY:"
     p.font.size = Pt(11)
     p.font.bold = True
     p.font.color.rgb = ACCENT_GOLD
-    p.space_after = Pt(6)
+    p.space_after = Pt(5)
 
     p = gt.add_paragraph()
     p.text = "Prof. AZARUDDIN"
@@ -203,21 +217,27 @@ def create_presentation():
     p.font.size = Pt(10)
     p.font.color.rgb = RGBColor(204, 251, 241)
 
+    p = gt.add_paragraph()
+    p.text = "Navodaya Institute of Tech., Raichur"
+    p.font.size = Pt(10)
+    p.font.bold = True
+    p.font.color.rgb = ACCENT_GOLD
+
     # Coordinator Box (Card 3: Project Coordinator)
-    coord_box = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.8), Inches(4.3), Inches(3.7), Inches(2.2))
+    coord_box = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.8), Inches(4.3), Inches(3.7), Inches(2.35))
     coord_box.fill.solid()
     coord_box.fill.fore_color.rgb = RGBColor(27, 67, 50)
     coord_box.line.color.rgb = ACCENT_GOLD
     ct = coord_box.text_frame
     ct.margin_left = Inches(0.25)
     ct.margin_right = Inches(0.2)
-    ct.margin_top = Inches(0.2)
+    ct.margin_top = Inches(0.18)
     p = ct.paragraphs[0]
     p.text = "PROJECT COORDINATOR:"
     p.font.size = Pt(11)
     p.font.bold = True
     p.font.color.rgb = ACCENT_GOLD
-    p.space_after = Pt(6)
+    p.space_after = Pt(5)
 
     p = ct.add_paragraph()
     p.text = "Prof. MUSKAN A"
@@ -235,7 +255,13 @@ def create_presentation():
     p.font.size = Pt(10)
     p.font.color.rgb = RGBColor(204, 251, 241)
 
-    set_notes(s1, "Respected Guide Prof. Azaruddin, Project Coordinator Prof. Muskan A, panel members, and fellow students: Good morning. Today, my teammate Nishant and I, Narasimha, present our major project: 'e-Ayurvedic AI Doctor System'. This project pioneers the synthesis of classical 5,000-year-old Ayurvedic medical wisdom with cutting-edge artificial intelligence, computer vision, and real-time WebRTC telemedicine.")
+    p = ct.add_paragraph()
+    p.text = "Navodaya Institute of Tech., Raichur"
+    p.font.size = Pt(10)
+    p.font.bold = True
+    p.font.color.rgb = ACCENT_GOLD
+
+    set_notes(s1, "Respected Guide Prof. Azaruddin, Project Coordinator Prof. Muskan A, faculty of Navodaya Institute of Technology Raichur, panel members, and fellow students: Good morning. Today, my teammate Nishant and I, Narasimha, present our major project: 'e-Ayurvedic AI Doctor System'. This project pioneers the synthesis of classical 5,000-year-old Ayurvedic medical wisdom with cutting-edge artificial intelligence, computer vision, and real-time WebRTC telemedicine.")
 
     # =========================================================================
     # SLIDE 2: INTRODUCTION
@@ -714,6 +740,14 @@ def create_presentation():
     p.font.color.rgb = WHITE
     p.alignment = PP_ALIGN.CENTER
     p.space_after = Pt(20)
+
+    p = tf12.add_paragraph()
+    p.text = "NAVODAYA INSTITUTE OF TECHNOLOGY, RAICHUR"
+    p.font.size = Pt(13)
+    p.font.bold = True
+    p.font.color.rgb = ACCENT_GOLD
+    p.alignment = PP_ALIGN.CENTER
+    p.space_after = Pt(14)
 
     p = tf12.add_paragraph()
     p.text = "🌐 Live Web App: https://narasimhanarasimha3179-sketch.github.io/e-ayurvedic-ai-doctor/"
