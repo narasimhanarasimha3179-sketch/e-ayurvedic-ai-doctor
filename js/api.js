@@ -1,7 +1,9 @@
 // Centralized API Client for E-Ayurvedic AI Doctor System
 const API_BASE_URL =
   window.API_BASE_URL ||
-  (typeof window !== 'undefined' && window.location.port === '3001'
+  (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1'
+    ? 'https://e-ayurveda-api.loca.lt/api/v1'
+    : typeof window !== 'undefined' && window.location.port === '3001'
     ? 'http://localhost:5001/api/v1'
     : 'http://localhost:5000/api/v1');
 
@@ -42,6 +44,7 @@ class ApiClient {
     const url = `${API_BASE_URL}${endpoint}`;
     const headers = {
       'Content-Type': 'application/json',
+      'Bypass-Tunnel-Reminder': 'true',
       ...options.headers,
     };
 
