@@ -1611,7 +1611,7 @@ const [currentUser, setCurrentUser] = useState({
       <View style={styles.header}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
           <View style={styles.logoCircle}>
-            <Image source={require('./assets/icon.png')} style={{ width: 28, height: 28, borderRadius: 6 }} resizeMode="contain" />
+            <Image source={require('./assets/icon.png')} style={{ width: 34, height: 34, borderRadius: 17 }} resizeMode="cover" />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.headerTitle}>{t.appTitle}</Text>
