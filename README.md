@@ -9,8 +9,8 @@
 - **🌍 Live Web Portal (GitHub Pages)**: [https://narasimhanarasimha3179-sketch.github.io/e-ayurvedic-ai-doctor/](https://narasimhanarasimha3179-sketch.github.io/e-ayurvedic-ai-doctor/)
 - **🚀 Live Cloud Portal (Direct Tunnel)**: [https://e-ayurveda-portal.loca.lt](https://e-ayurveda-portal.loca.lt)
 - **📡 Central API Backend**: [https://e-ayurveda-api.loca.lt/api/v1](https://e-ayurveda-api.loca.lt/api/v1)
-- **📱 Standalone Android APK Direct Download**: [Download E-Ayurveda APK (v1.0.0)](https://expo.dev/artifacts/eas/-on3o0KsBcqaAvI2caLPjPGsXEp3r0hOlEINLmBU2No.apk)
-- **📋 EAS Cloud Build Details**: [https://expo.dev/accounts/narasimha3179/projects/e-ayurvedic-ai-doctor/builds/1f373bd9-d334-461d-86e2-659fb96effdb](https://expo.dev/accounts/narasimha3179/projects/e-ayurvedic-ai-doctor/builds/1f373bd9-d334-461d-86e2-659fb96effdb)
+- **📱 Standalone Android APK Direct Download**: [Download E-Ayurveda APK (v1.0.0)](https://expo.dev/artifacts/eas/d-AcK4jbEmlD6DgrYpeQNEoYW2szLOACOGmeRQnlA3I.apk)
+- **📋 EAS Cloud Build Details**: [https://expo.dev/accounts/narasimha3179/projects/e-ayurvedic-ai-doctor/builds/ca02162c-0e69-45cc-a87e-51e9b684c892](https://expo.dev/accounts/narasimha3179/projects/e-ayurvedic-ai-doctor/builds/ca02162c-0e69-45cc-a87e-51e9b684c892)
 - **⚡ Instant Mobile App (Expo Go)**: `exp://10.173.71.144:8085`
 
 ---
