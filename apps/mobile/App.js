@@ -21,10 +21,11 @@ const ARTICLES_DATA = require('./articles_data');
 const SYMPTOMS_DATA = require('./symptoms_data');
 
 
-// Dynamically resolve server IP: use Metro host IP if available, or fallback to PC LAN IP
+// Resolve API endpoint: use 24/7 Render Cloud Backend in standalone builds, or local dev server when running inside Metro dev client
 const debuggerHost = Constants.expoConfig?.hostUri || '';
-const hostIp = debuggerHost ? debuggerHost.split(':')[0] : '10.173.71.144';
-const API_BASE_URL = `http://${hostIp}:5000/api/v1`;
+const hostIp = debuggerHost ? debuggerHost.split(':')[0] : '';
+const CLOUD_API_URL = 'https://e-ayurvedic-ai-backend.onrender.com/api/v1';
+const API_BASE_URL = __DEV__ && hostIp ? `http://${hostIp}:5000/api/v1` : CLOUD_API_URL;
 
 // ==========================================
 // TRILINGUAL LOCALIZATION DICTIONARY
