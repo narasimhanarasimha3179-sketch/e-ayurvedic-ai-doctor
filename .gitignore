@@ -19,6 +19,7 @@ lerna-debug.log*
 
 # Build outputs
 dist/
+!apps/backend/dist/
 build/
 .next/
 out/
